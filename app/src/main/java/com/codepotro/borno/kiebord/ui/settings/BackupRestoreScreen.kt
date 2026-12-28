@@ -101,7 +101,7 @@ fun BackupRestoreScreen(
                 }
                 withContext(Dispatchers.Main) {
                     if (result != null && result.isSuccess) {
-                        val res = result.getOrNull()!!
+                        val res = result.getOrThrow()
                         val msg = if (res.importedCount > 0) {
                             "Imported ${res.importedCount} words" +
                                     if (res.skippedDuplicates > 0) " (${res.skippedDuplicates} duplicates skipped)" else ""
@@ -225,7 +225,7 @@ fun BackupRestoreScreen(
                 }
                 withContext(Dispatchers.Main) {
                     if (result != null && result.isSuccess) {
-                        val res = result.getOrNull()!!
+                        val res = result.getOrThrow()
                         val msg = if (res.importedCount > 0) {
                             "Imported ${res.importedCount} words" +
                                     if (res.skippedDuplicates > 0) " (${res.skippedDuplicates} duplicates skipped)" else ""
@@ -262,7 +262,8 @@ fun BackupRestoreScreen(
                     SwadhinSuggestionChoiceRepository.getPhoneticInstance(context),
                     SwadhinSuggestionChoiceRepository.getAvroInstance(context)
                 )
-                context.contentResolver.openOutputStream(uri, "wt")!!.use {
+                (context.contentResolver.openOutputStream(uri, "wt")
+                        ?: throw java.io.IOException("Could not open output stream")).use {
                     it.write(backup.encode().toByteArray(Charsets.UTF_8))
                 }
                 "Saved ${backup.itemCount} learned words"
@@ -330,7 +331,7 @@ fun BackupRestoreScreen(
             },
             text = {
                 Text(
-                    text = pendingError!!,
+                    text = pendingError.orEmpty(),
                     fontSize = 13.sp,
                     lineHeight = 18.sp,
                     color = colors.textSecondary

@@ -49,6 +49,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -87,16 +88,16 @@ fun SettingsMainScreen(
             ) {
                 Column(modifier = Modifier.padding(18.dp)) {
                     Text(
-                        text = if (!isImeEnabled) "Keyboard Disabled" else "Keyboard Not Active",
+                        text = if (!isImeEnabled) stringResource(R.string.keyboard_disabled) else stringResource(R.string.keyboard_not_active),
                         fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.warningCardText
                     )
                     Text(
                         text = if (!isImeEnabled) {
-                            "Enable NBoard Plus in Android system settings to begin typing."
+                            stringResource(R.string.ime_enable_hint)
                         } else {
-                            "NBoard Plus is enabled, but not set as your active input method."
+                            stringResource(R.string.ime_not_active_hint)
                         },
                         fontSize = 13.sp,
                         lineHeight = 18.sp,
@@ -126,7 +127,7 @@ fun SettingsMainScreen(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = if (!isImeEnabled) "Turn On" else "Switch Back",
+                                text = if (!isImeEnabled) stringResource(R.string.turn_on) else stringResource(R.string.switch_back),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 13.sp
                             )
@@ -143,7 +144,7 @@ fun SettingsMainScreen(
                             border = BorderStroke(1.dp, colors.warningSecondaryBtnBorder)
                         ) {
                             Text(
-                                text = "Setup Wizard",
+                                text = stringResource(R.string.setup_wizard),
                                 fontWeight = FontWeight.SemiBold,
                                 fontSize = 13.sp
                             )
@@ -157,28 +158,28 @@ fun SettingsMainScreen(
 
         SettingsGroup {
             SettingsNavigationItem(
-                title = "Appearance & Themes",
+                title = stringResource(R.string.nav_appearance_themes),
                 icon = Icons.Outlined.Palette,
                 position = GroupPosition.TOP,
                 onClick = { onNavigate(SettingsScreen.AppearanceThemes) }
             )
 
             SettingsNavigationItem(
-                title = "Keyboard Layouts",
+                title = stringResource(R.string.nav_keyboard_layouts),
                 icon = Icons.Outlined.Keyboard,
                 position = GroupPosition.MIDDLE,
                 onClick = { onNavigate(SettingsScreen.KeyboardLayouts) }
             )
 
             SettingsNavigationItem(
-                title = "Language Extensions",
+                title = stringResource(R.string.nav_language_extensions),
                 icon = Icons.Outlined.Language,
                 position = GroupPosition.MIDDLE,
                 onClick = { onNavigate(SettingsScreen.LanguageExtensions) }
             )
 
             SettingsNavigationItem(
-                title = "Preferences",
+                title = stringResource(R.string.nav_preferences),
                 icon = Icons.Outlined.Tune,
                 position = GroupPosition.BOTTOM,
                 onClick = { onNavigate(SettingsScreen.Preferences) }
@@ -189,28 +190,28 @@ fun SettingsMainScreen(
 
         SettingsGroup {
             SettingsNavigationItem(
-                title = "Corrections & Suggestions",
+                title = stringResource(R.string.nav_corrections_suggestions),
                 icon = Icons.Outlined.Spellcheck,
                 position = GroupPosition.TOP,
                 onClick = { onNavigate(SettingsScreen.CorrectionsSuggestions) }
             )
 
             SettingsNavigationItem(
-                title = "Smart Gestures",
+                title = stringResource(R.string.nav_smart_gestures),
                 icon = Icons.Outlined.Gesture,
                 position = GroupPosition.MIDDLE,
                 onClick = { onNavigate(SettingsScreen.SmartGestures) }
             )
 
             SettingsNavigationItem(
-                title = "Quick Actions",
+                title = stringResource(R.string.pref_quick_actions),
                 icon = Icons.Outlined.Bolt,
                 position = GroupPosition.MIDDLE,
                 onClick = { onNavigate(SettingsScreen.QuickActions) }
             )
 
             SettingsNavigationItem(
-                title = "Voice Typing",
+                title = stringResource(R.string.nav_voice_typing),
                 icon = Icons.Outlined.Mic,
                 position = GroupPosition.BOTTOM,
                 onClick = { onNavigate(SettingsScreen.VoiceTyping) }
@@ -221,35 +222,35 @@ fun SettingsMainScreen(
 
         SettingsGroup {
             SettingsNavigationItem(
-                title = "Clipboard",
+                title = stringResource(R.string.nav_clipboard),
                 icon = Icons.Outlined.ContentPaste,
                 position = GroupPosition.TOP,
                 onClick = { onNavigate(SettingsScreen.Clipboard) }
             )
 
             SettingsNavigationItem(
-                title = "Translator",
+                title = stringResource(R.string.nav_translator),
                 icon = Icons.Outlined.Translate,
                 position = GroupPosition.MIDDLE,
                 onClick = { onNavigate(SettingsScreen.Translator) }
             )
 
             SettingsNavigationItem(
-                title = "API",
+                title = stringResource(R.string.nav_api),
                 icon = Icons.Outlined.Key,
                 position = GroupPosition.MIDDLE,
                 onClick = { onNavigate(SettingsScreen.Api) }
             )
 
             SettingsNavigationItem(
-                title = "Personal Dictionary",
+                title = stringResource(R.string.nav_personal_dictionary),
                 icon = Icons.AutoMirrored.Outlined.MenuBook,
                 position = GroupPosition.MIDDLE,
                 onClick = { onNavigate(SettingsScreen.PersonalDictionary) }
             )
 
             SettingsNavigationItem(
-                title = "Backup & Restore",
+                title = stringResource(R.string.nav_backup_restore),
                 icon = Icons.Outlined.SettingsBackupRestore,
                 position = GroupPosition.BOTTOM,
                 onClick = { onNavigate(SettingsScreen.BackupRestore) }
@@ -260,7 +261,7 @@ fun SettingsMainScreen(
 
         SettingsGroup {
             SettingsNavigationItem(
-                title = "About NBoard Plus",
+                title = stringResource(R.string.nav_about),
                 iconResId = R.drawable.ic_settings_brand,
                 position = GroupPosition.BOTTOM,
                 onClick = { onNavigate(SettingsScreen.About) }

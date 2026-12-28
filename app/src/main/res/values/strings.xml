@@ -11,4 +11,24 @@
     <string name="qa_one_handed">One-handed mode</string>
     <string name="qa_disabled">Disabled</string>
     <string name="qa_default">Default</string>
+    <string name="keyboard_disabled">Keyboard Disabled</string>
+    <string name="keyboard_not_active">Keyboard Not Active</string>
+    <string name="ime_enable_hint">Enable NBoard Plus in Android system settings to begin typing.</string>
+    <string name="ime_not_active_hint">NBoard Plus is enabled, but not set as your active input method.</string>
+    <string name="turn_on">Turn On</string>
+    <string name="switch_back">Switch Back</string>
+    <string name="setup_wizard">Setup Wizard</string>
+    <string name="nav_appearance_themes">Appearance &amp; Themes</string>
+    <string name="nav_keyboard_layouts">Keyboard Layouts</string>
+    <string name="nav_language_extensions">Language Extensions</string>
+    <string name="nav_preferences">Preferences</string>
+    <string name="nav_corrections_suggestions">Corrections &amp; Suggestions</string>
+    <string name="nav_smart_gestures">Smart Gestures</string>
+    <string name="nav_voice_typing">Voice Typing</string>
+    <string name="nav_clipboard">Clipboard</string>
+    <string name="nav_translator">Translator</string>
+    <string name="nav_api">API</string>
+    <string name="nav_personal_dictionary">Personal Dictionary</string>
+    <string name="nav_backup_restore">Backup &amp; Restore</string>
+    <string name="nav_about">About NBoard Plus</string>
 </resources>
