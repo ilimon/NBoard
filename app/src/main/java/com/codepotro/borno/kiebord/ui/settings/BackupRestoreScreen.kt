@@ -262,8 +262,8 @@ fun BackupRestoreScreen(
                     SwadhinSuggestionChoiceRepository.getPhoneticInstance(context),
                     SwadhinSuggestionChoiceRepository.getAvroInstance(context)
                 )
-                context.contentResolver.openOutputStream(uri, "wt")
-                        ?: throw java.io.IOException("Could not open output stream").use {
+                (context.contentResolver.openOutputStream(uri, "wt")
+                        ?: throw java.io.IOException("Could not open output stream")).use {
                     it.write(backup.encode().toByteArray(Charsets.UTF_8))
                 }
                 "Saved ${backup.itemCount} learned words"
