@@ -72,6 +72,7 @@ import com.codepotro.borno.kiebord.ui.settings.LanguageExtensionsScreen
 import com.codepotro.borno.kiebord.ui.settings.LightSettingsColors
 import com.codepotro.borno.kiebord.ui.settings.LocalSettingsColors
 import com.codepotro.borno.kiebord.ui.settings.PreferencesScreen
+import com.codepotro.borno.kiebord.ui.settings.QuickActionsSettingsScreen
 import com.codepotro.borno.kiebord.ui.settings.SettingsMainScreen
 import com.codepotro.borno.kiebord.ui.settings.SettingsScreen
 import com.codepotro.borno.kiebord.ui.settings.SettingsUnifiedTopBar
@@ -862,6 +863,18 @@ fun KiebordSettingsApp(
                             },
                             onUpdateVoiceTypingProvider = { provider ->
                                 scope.launch { preferencesRepo.updateVoiceTypingProvider(provider) }
+                            }
+                        )
+                    }
+
+                    is SettingsScreen.QuickActions -> {
+                        QuickActionsSettingsScreen(
+                            preferences = preferences,
+                            onOverrideChanged = { actionId, replacement ->
+                                scope.launch { preferencesRepo.setQuickActionOverride(actionId, replacement) }
+                            },
+                            onClearOverride = { actionId ->
+                                scope.launch { preferencesRepo.clearQuickActionOverride(actionId) }
                             }
                         )
                     }

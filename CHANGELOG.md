@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Landing page at `docs/index.html`, built on the brand assets in `docs/brand/`
   for serving via GitHub Pages
+- Quick Actions settings screen, now reachable from the main settings list
 
 ### Changed
 - Language pack catalog and all pack download URLs now point to `ilimon/NBoard`
@@ -17,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   files are bundled in `language-packs/releases/` with matching SHA-256 hashes
 - Default pack catalog URL in `LanguagePackRepository` repointed to this repository
 - About screen update check identifies itself as `NBoard-Plus-UpdateCheck`
+- OpenRouter requests identify the app as `NBoard Plus`
 
 ### Removed
 - `bergamot-spike.yml` workflow (leftover experiment on a deleted branch)
@@ -29,6 +31,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README no longer claims per-app privacy profiles or a scheduled upstream-check
   workflow; neither is implemented
 - CONTRIBUTING.md clone URL corrected to `ilimon/NBoard`
+- IME module build fallback for REPO_SLUG corrected from `Aapan19/Kiebord`
+  to `ilimon/NBoard` (affected local builds' OpenRouter referer)
 
 ## [1.5.0] — 2026-12-26
 

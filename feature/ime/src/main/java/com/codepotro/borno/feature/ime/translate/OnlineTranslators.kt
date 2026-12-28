@@ -188,7 +188,7 @@ object OnlineTranslators {
         )
         val headers = HashMap<String, String>().apply {
             put("Authorization", "Bearer $key")
-            if (engine == TranslatorEngine.OPENROUTER) { put("HTTP-Referer", "https://github.com/" + com.codepotro.borno.feature.ime.BuildConfig.REPO_SLUG); put("X-Title", "KieBoard+") }
+            if (engine == TranslatorEngine.OPENROUTER) { put("HTTP-Referer", "https://github.com/" + com.codepotro.borno.feature.ime.BuildConfig.REPO_SLUG); put("X-Title", "NBoard Plus") }
         }
         val reply = post(chatBase(engine) + "/chat/completions", body.toString(), headers)
         return JSONObject(reply).getJSONArray("choices").getJSONObject(0).getJSONObject("message").getString("content").trim()

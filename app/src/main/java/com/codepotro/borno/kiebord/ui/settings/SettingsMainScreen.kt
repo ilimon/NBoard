@@ -32,6 +32,7 @@ import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.SettingsBackupRestore
 import androidx.compose.material.icons.outlined.Spellcheck
 import androidx.compose.material.icons.outlined.Gesture
+import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.Translate
@@ -199,6 +200,13 @@ fun SettingsMainScreen(
                 icon = Icons.Outlined.Gesture,
                 position = GroupPosition.MIDDLE,
                 onClick = { onNavigate(SettingsScreen.SmartGestures) }
+            )
+
+            SettingsNavigationItem(
+                title = "Quick Actions",
+                icon = Icons.Outlined.Bolt,
+                position = GroupPosition.MIDDLE,
+                onClick = { onNavigate(SettingsScreen.QuickActions) }
             )
 
             SettingsNavigationItem(
