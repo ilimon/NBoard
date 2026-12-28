@@ -48,6 +48,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -209,7 +210,7 @@ fun SettingsUnifiedTopBar(
     }
 
     val subtitle: String? = when (screen) {
-        is SettingsScreen.Main -> null
+        is SettingsScreen.Main -> "Bangla-first · No telemetry"
         is SettingsScreen.AppearanceThemes -> "Themes & key styling"
         is SettingsScreen.ThemeDesigner -> if (screen.editingThemeId != null) "Edit custom theme" else "Create & customize theme"
         is SettingsScreen.KeyboardLayouts -> "Active layouts & preview"
@@ -234,31 +235,43 @@ fun SettingsUnifiedTopBar(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 20.dp, end = 20.dp, top = 26.dp, bottom = 12.dp),
+            .padding(start = Spacing.xl, top = Spacing.xl, end = Spacing.xl, bottom = Spacing.md),
         verticalAlignment = Alignment.CenterVertically
     ) {
         AnimatedContent(
             targetState = isMain,
-            transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(180)) },
+            transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(200)) },
             label = "TopBarIconTransition"
         ) { mainState ->
             if (mainState) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_nboard_mark),
-                    contentDescription = "NBoard Plus",
-                    tint = colors.textPrimary,
-                    modifier = Modifier.size(28.dp)
-                )
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(RoundedCornerShape(AppRadius.lg))
+                        .background(colors.iconBackground),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_nboard_mark),
+                        contentDescription = "NBoard Plus",
+                        tint = colors.textPrimary,
+                        modifier = Modifier.size(28.dp)
+                    )
+                }
             } else {
-                IconButton(
-                    onClick = onBack,
-                    modifier = Modifier.size(48.dp)
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(RoundedCornerShape(AppRadius.pill))
+                        .background(colors.iconBackground)
+                        .clickable(onClick = onBack),
+                    contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = "Back",
                         tint = colors.textPrimary,
-                        modifier = Modifier.size(26.dp)
+                        modifier = Modifier.size(22.dp)
                     )
                 }
             }
@@ -268,7 +281,7 @@ fun SettingsUnifiedTopBar(
 
         AnimatedContent(
             targetState = title to subtitle,
-            transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(180)) },
+            transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(200)) },
             label = "TopBarTitleTransition",
             modifier = Modifier.weight(1f)
         ) { (t, s) ->
@@ -277,8 +290,8 @@ fun SettingsUnifiedTopBar(
                     MorphGreetingText(
                         words = listOf("NBoard Plus"),
                         textColor = colors.textPrimary,
-                        fontSize = 28.sp,
-                        height = 36.dp,
+                        fontSize = 26.sp,
+                        height = 34.dp,
                         centerAligned = false,
                         holdDurationMs = 2600L
                     )
@@ -286,7 +299,7 @@ fun SettingsUnifiedTopBar(
                     Text(
                         text = t,
                         fontSize = 22.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         color = colors.textPrimary,
                         lineHeight = 28.sp
                     )
@@ -296,7 +309,8 @@ fun SettingsUnifiedTopBar(
                         text = s,
                         fontSize = 13.sp,
                         color = colors.textSecondary,
-                        lineHeight = 18.sp
+                        lineHeight = 18.sp,
+                        modifier = Modifier.padding(top = Spacing.xs)
                     )
                 }
             }
@@ -305,49 +319,51 @@ fun SettingsUnifiedTopBar(
 }
 
 @Composable
-fun SettingsTopAppBar(
-    title: String,
-    subtitle: String? = null,
-    onBack: () -> Unit
-) {
+fun SettingsFooter() {
     val colors = LocalSettingsColors.current
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(start = 20.dp, end = 20.dp, top = 26.dp, bottom = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
+    val context = LocalContext.current
+    val version = remember {
+        runCatching {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName
+        }.getOrNull().orEmpty()
+    }
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        IconButton(
-            onClick = onBack,
-            modifier = Modifier.size(48.dp)
-        ) {
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = "Back",
-                tint = colors.textPrimary,
-                modifier = Modifier.size(26.dp)
-            )
-        }
-
-        Spacer(modifier = Modifier.width(Spacing.lg))
-
-        Column {
+        Icon(
+            painter = painterResource(R.drawable.ic_nboard_mark),
+            contentDescription = null,
+            tint = colors.textSecondary,
+            modifier = Modifier.size(28.dp)
+        )
+        Spacer(modifier = Modifier.height(Spacing.sm))
+        Text(
+            text = "NBoard Plus",
+            fontSize = 14.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = colors.textPrimary
+        )
+        if (version.isNotBlank()) {
             Text(
-                text = title,
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Bold,
-                color = colors.textPrimary,
-                lineHeight = 28.sp
+                text = "Version $version",
+                fontSize = 11.sp,
+                color = colors.textSecondary,
+                modifier = Modifier.padding(top = Spacing.xs)
             )
-            if (subtitle != null) {
-                Text(
-                    text = subtitle,
-                    fontSize = 13.sp,
-                    color = colors.textSecondary,
-                    lineHeight = 18.sp
-                )
-            }
         }
+        Text(
+            text = "Crafted with \u2665 by ilimon",
+            fontSize = 12.sp,
+            color = colors.textSecondary,
+            modifier = Modifier.padding(top = Spacing.sm)
+        )
+        Text(
+            text = "Bangla-first · Open source · No telemetry",
+            fontSize = 11.sp,
+            color = colors.textSecondary.copy(alpha = 0.7f),
+            modifier = Modifier.padding(top = Spacing.xs)
+        )
     }
 }
 

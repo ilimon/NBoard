@@ -81,6 +81,7 @@ import com.codepotro.borno.feature.ime.ui.KeyboardRootView
 import com.codepotro.borno.feature.ime.ui.ScaledKeyboardPreview
 import com.codepotro.borno.theme.KiebordTheme
 import com.codepotro.borno.theme.ThemeCategory
+import com.codepotro.borno.theme.KeyboardColorScheme
 import com.codepotro.borno.theme.ThemeColorUtils
 import com.codepotro.borno.theme.ThemeOptionItem
 import com.codepotro.borno.theme.ThemeRepository
@@ -193,24 +194,18 @@ fun AppearanceThemesScreen(
         // 1. Originals Section
         val originalThemes = allThemes.filter { it.category == ThemeCategory.ORIGINALS }
         if (originalThemes.isNotEmpty()) {
-            Text(
-                text = "Originals",
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold,
-                color = colors.textPrimary,
-                modifier = Modifier.padding(start = 18.dp, top = 22.dp, bottom = 14.dp)
-            )
+            SettingsCategoryHeader(title = "Originals")
 
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
+                    .padding(horizontal = Spacing.lg),
+                verticalArrangement = Arrangement.spacedBy(Spacing.md)
             ) {
-                originalThemes.chunked(3).forEach { rowThemes ->
+                originalThemes.chunked(2).forEach { rowThemes ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(14.dp)
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.md)
                     ) {
                         rowThemes.forEach { themeOption ->
                             val isSelected = preferences.theme == themeOption.id
@@ -223,7 +218,7 @@ fun AppearanceThemesScreen(
                                 onSelect = { previewThemeOption = themeOption }
                             )
                         }
-                        repeat(3 - rowThemes.size) {
+                        repeat(2 - rowThemes.size) {
                             Spacer(modifier = Modifier.weight(1f))
                         }
                     }
@@ -234,24 +229,18 @@ fun AppearanceThemesScreen(
         // 2. NBoard Exclusive Section
         val nboardExclusiveThemes = allThemes.filter { it.category == ThemeCategory.NBOARD_EXCLUSIVE }
         if (nboardExclusiveThemes.isNotEmpty()) {
-            Text(
-                text = "NBoard Exclusive",
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold,
-                color = colors.textPrimary,
-                modifier = Modifier.padding(start = 18.dp, top = 22.dp, bottom = 14.dp)
-            )
+            SettingsCategoryHeader(title = "NBoard Exclusive")
 
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
+                    .padding(horizontal = Spacing.lg),
+                verticalArrangement = Arrangement.spacedBy(Spacing.md)
             ) {
-                nboardExclusiveThemes.chunked(3).forEach { rowThemes ->
+                nboardExclusiveThemes.chunked(2).forEach { rowThemes ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(14.dp)
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.md)
                     ) {
                         rowThemes.forEach { themeOption ->
                             val isSelected = preferences.theme == themeOption.id
@@ -264,7 +253,7 @@ fun AppearanceThemesScreen(
                                 onSelect = { previewThemeOption = themeOption }
                             )
                         }
-                        repeat(3 - rowThemes.size) {
+                        repeat(2 - rowThemes.size) {
                             Spacer(modifier = Modifier.weight(1f))
                         }
                     }
@@ -274,28 +263,22 @@ fun AppearanceThemesScreen(
 
         // 3. Custom Themes Section (Right Below Originals!)
         val customThemes = allThemes.filter { it.category == ThemeCategory.CUSTOM }
-        Text(
-            text = "Custom Themes",
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Bold,
-            color = colors.textPrimary,
-            modifier = Modifier.padding(start = 18.dp, top = 22.dp, bottom = 14.dp)
-        )
+        SettingsCategoryHeader(title = "Custom Themes")
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+                .padding(horizontal = Spacing.lg),
+            verticalArrangement = Arrangement.spacedBy(Spacing.md)
         ) {
             val totalItems = 1 + customThemes.size
-            val numRows = (totalItems + 2) / 3
+            val numRows = (totalItems + 1) / 2
             for (rowIndex in 0 until numRows) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(14.dp)
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.md)
                 ) {
-                    for (colIndex in 0 until 3) {
-                        val itemIndex = rowIndex * 3 + colIndex
+                    for (colIndex in 0 until 2) {
+                        val itemIndex = rowIndex * 2 + colIndex
                         if (itemIndex == 0) {
                             BlankThemePlusCard(
                                 modifier = Modifier.weight(1f),
@@ -328,24 +311,18 @@ fun AppearanceThemesScreen(
 
         val adaptiveThemes = allThemes.filter { it.category == ThemeCategory.ADAPTIVE }
         if (adaptiveThemes.isNotEmpty()) {
-            Text(
-                text = "Adaptive",
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold,
-                color = colors.textPrimary,
-                modifier = Modifier.padding(start = 18.dp, top = 22.dp, bottom = 14.dp)
-            )
+            SettingsCategoryHeader(title = "Adaptive")
 
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
+                    .padding(horizontal = Spacing.lg),
+                verticalArrangement = Arrangement.spacedBy(Spacing.md)
             ) {
-                adaptiveThemes.chunked(3).forEach { rowThemes ->
+                adaptiveThemes.chunked(2).forEach { rowThemes ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(14.dp)
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.md)
                     ) {
                         rowThemes.forEach { themeOption ->
                             val isSelected = preferences.theme == themeOption.id
@@ -358,7 +335,7 @@ fun AppearanceThemesScreen(
                                 onSelect = { previewThemeOption = themeOption }
                             )
                         }
-                        repeat(3 - rowThemes.size) {
+                        repeat(2 - rowThemes.size) {
                             Spacer(modifier = Modifier.weight(1f))
                         }
                     }
@@ -370,24 +347,18 @@ fun AppearanceThemesScreen(
         for (category in otherCategories) {
             val categoryThemes = allThemes.filter { it.category == category }
             if (categoryThemes.isNotEmpty()) {
-                Text(
-                    text = category.title,
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.textPrimary,
-                    modifier = Modifier.padding(start = 18.dp, top = 22.dp, bottom = 14.dp)
-                )
+                SettingsCategoryHeader(title = category.title)
 
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                        .padding(horizontal = Spacing.lg),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.md)
                 ) {
-                    categoryThemes.chunked(3).forEach { rowThemes ->
+                    categoryThemes.chunked(2).forEach { rowThemes ->
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(14.dp)
+                            horizontalArrangement = Arrangement.spacedBy(Spacing.md)
                         ) {
                             rowThemes.forEach { themeOption ->
                                 val isSelected = preferences.theme == themeOption.id
@@ -400,7 +371,7 @@ fun AppearanceThemesScreen(
                                     onSelect = { previewThemeOption = themeOption }
                                 )
                             }
-                            repeat(3 - rowThemes.size) {
+                            repeat(2 - rowThemes.size) {
                                 Spacer(modifier = Modifier.weight(1f))
                             }
                         }
@@ -716,13 +687,13 @@ private fun BlankThemePlusCard(
     onClick: () -> Unit
 ) {
     val colors = LocalSettingsColors.current
-    val cardShape = RoundedCornerShape(20.dp)
+    val cardShape = RoundedCornerShape(AppRadius.xl)
     val borderColor = if (colors.isDark) Color(0x18FFFFFF) else Color(0x0E000000)
 
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .aspectRatio(1.3f)
+            .aspectRatio(1.15f)
             .shadow(
                 elevation = 2.dp,
                 shape = cardShape,
@@ -746,6 +717,72 @@ private fun BlankThemePlusCard(
 }
 
 @Composable
+private fun MiniKeyboardPreview(
+    scheme: KeyboardColorScheme,
+    showKeyBorders: Boolean,
+    showKeyShadows: Boolean,
+    modifier: Modifier = Modifier
+) {
+    val keyShape = RoundedCornerShape(3.dp)
+    val borderColor = scheme.keyBorder
+    val hasStroke = showKeyBorders && borderColor.alpha > 0.05f
+    val shadowColor = scheme.keyShadow
+    val hasShadow = showKeyShadows && shadowColor.alpha > 0.05f
+
+    fun keyStyle(bg: Color): Modifier = Modifier
+        .fillMaxHeight()
+        .then(
+            if (hasShadow) {
+                Modifier.shadow(1.dp, keyShape, clip = false, ambientColor = shadowColor, spotColor = shadowColor)
+            } else Modifier
+        )
+        .then(if (hasStroke) Modifier.border(0.75.dp, borderColor, keyShape) else Modifier)
+        .clip(keyShape)
+        .background(bg)
+
+    val spaceBg = scheme.themeSpec?.spaceKey?.background
+    val spaceColor = if (spaceBg != null) {
+        ThemeColorUtils.parseHexColor(spaceBg, scheme.keyBackground)
+    } else scheme.keyBackground
+
+    val actionBg = scheme.themeSpec?.actionKey?.background
+    val enterColor = when {
+        actionBg != null -> ThemeColorUtils.parseHexColor(actionBg, scheme.accentColor)
+        scheme.isAdaptive -> scheme.actionKeyBackground
+        else -> scheme.accentColor
+    }
+
+    Column(
+        modifier = modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.spacedBy(3.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().weight(1f),
+            horizontalArrangement = Arrangement.spacedBy(3.dp)
+        ) {
+            repeat(10) {
+                Box(modifier = Modifier.weight(1f).then(keyStyle(scheme.keyBackground)))
+            }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth().weight(1f),
+            horizontalArrangement = Arrangement.spacedBy(3.dp)
+        ) {
+            repeat(9) {
+                Box(modifier = Modifier.weight(1f).then(keyStyle(scheme.keyBackground)))
+            }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth().weight(1f),
+            horizontalArrangement = Arrangement.spacedBy(3.dp)
+        ) {
+            Box(modifier = Modifier.weight(3f).then(keyStyle(spaceColor)))
+            Box(modifier = Modifier.weight(1f).then(keyStyle(enterColor)))
+        }
+    }
+}
+
+@Composable
 private fun AbstractThemeCard(
     themeOption: ThemeOptionItem,
     isSelected: Boolean,
@@ -761,7 +798,7 @@ private fun AbstractThemeCard(
         scheme.themeSpec?.background?.gradient?.toBrush(androidx.compose.ui.geometry.Size(200f, 150f))
     }
 
-    val cardShape = RoundedCornerShape(20.dp)
+    val cardShape = RoundedCornerShape(AppRadius.xl)
     val cardBorderColor by animateColorAsState(
         targetValue = if (isSelected) colors.accent else if (colors.isDark) Color(0x18FFFFFF) else Color(0x0E000000),
         animationSpec = tween(durationMillis = 200),
@@ -771,7 +808,7 @@ private fun AbstractThemeCard(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .aspectRatio(1.3f)
+            .aspectRatio(1.15f)
             .shadow(
                 elevation = if (isSelected) 4.dp else 2.dp,
                 shape = cardShape,
@@ -804,110 +841,36 @@ private fun AbstractThemeCard(
 
         val cardWidth = maxWidth
         val cardHeight = maxHeight
+        val sideMargin = cardWidth * 0.10f
+        val bottomMargin = cardHeight * 0.10f
 
-        val keyHeight = cardHeight * 0.15f
-        val bottomMargin = cardHeight * 0.14f
-        val sideMargin = cardWidth * 0.14f
-        val keyGap = 6.dp
-
-        val keyShape = RoundedCornerShape(4.dp)
-        val keyBorderColor = scheme.keyBorder
-        val hasStroke = showKeyBorders && keyBorderColor != Color.Transparent && keyBorderColor.alpha > 0.05f
-
-        val keyShadowColor = scheme.keyShadow
-        val hasShadow = showKeyShadows && keyShadowColor != Color.Transparent && keyShadowColor.alpha > 0.05f
-
-        val spaceHex = scheme.themeSpec?.spaceKey?.background ?: scheme.themeSpec?.characterKey?.background
-        val spaceColor = if (spaceHex != null) ThemeColorUtils.parseHexColor(spaceHex, scheme.keyBackground) else scheme.keyBackground
-
-        val enterHex = scheme.themeSpec?.actionKey?.background
-        val enterColor = when {
-            enterHex != null -> ThemeColorUtils.parseHexColor(enterHex, scheme.accentColor)
-            scheme.isAdaptive -> scheme.actionKeyBackground
-            else -> scheme.accentColor
-        }
-
-        Row(
+        MiniKeyboardPreview(
+            scheme = scheme,
+            showKeyBorders = showKeyBorders,
+            showKeyShadows = showKeyShadows,
             modifier = Modifier
                 .fillMaxWidth()
-                .align(Alignment.BottomCenter)
                 .padding(start = sideMargin, end = sideMargin, bottom = bottomMargin)
-                .height(keyHeight),
-            horizontalArrangement = Arrangement.spacedBy(keyGap),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .weight(0.58f)
-                    .fillMaxHeight()
-                    .then(
-                        if (hasShadow) {
-                            Modifier.shadow(
-                                elevation = 1.dp,
-                                shape = keyShape,
-                                clip = false,
-                                ambientColor = keyShadowColor,
-                                spotColor = keyShadowColor
-                            )
-                        } else {
-                            Modifier
-                        }
-                    )
-                    .then(
-                        if (hasStroke) {
-                            Modifier.border(0.75.dp, keyBorderColor, keyShape)
-                        } else {
-                            Modifier
-                        }
-                    )
-                    .clip(keyShape)
-                    .background(spaceColor)
-            )
-
-            Box(
-                modifier = Modifier
-                    .weight(0.14f)
-                    .fillMaxHeight()
-                    .then(
-                        if (hasShadow) {
-                            Modifier.shadow(
-                                elevation = 1.dp,
-                                shape = keyShape,
-                                clip = false,
-                                ambientColor = keyShadowColor,
-                                spotColor = keyShadowColor
-                            )
-                        } else {
-                            Modifier
-                        }
-                    )
-                    .then(
-                        if (hasStroke) {
-                            Modifier.border(0.75.dp, keyBorderColor, keyShape)
-                        } else {
-                            Modifier
-                        }
-                    )
-                    .clip(keyShape)
-                    .background(enterColor)
-            )
-        }
+                .height(cardHeight * 0.55f)
+                .align(Alignment.BottomCenter)
+        )
 
         if (isSelected) {
             Box(
                 modifier = Modifier
-                    .size(32.dp)
+                    .align(Alignment.TopEnd)
+                    .padding(Spacing.sm)
+                    .size(24.dp)
                     .clip(CircleShape)
                     .background(colors.accent)
-                    .border(1.5.dp, Color.White, CircleShape)
-                    .align(Alignment.Center),
+                    .border(1.5.dp, Color.White, CircleShape),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = Icons.Filled.Check,
                     contentDescription = "Selected",
                     tint = Color.White,
-                    modifier = Modifier.size(18.dp)
+                    modifier = Modifier.size(14.dp)
                 )
             }
         }
@@ -1009,7 +972,7 @@ private fun ThemePreviewBottomSheetContent(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = Spacing.lg)
         ) {
             SettingsGroup(spacing = 2.dp) {
                 SettingsToggleItem(

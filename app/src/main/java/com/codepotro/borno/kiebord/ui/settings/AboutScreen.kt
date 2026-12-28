@@ -162,44 +162,6 @@ private fun openUrl(context: Context, url: String) {
 }
 
 @Composable
-private fun AboutCircularButton(
-    icon: ImageVector,
-    label: String,
-    containerColor: Color,
-    contentColor: Color,
-    onClick: () -> Unit
-) {
-    val colors = LocalSettingsColors.current
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.width(88.dp)
-    ) {
-        IconButton(
-            onClick = onClick,
-            modifier = Modifier
-                .size(56.dp)
-                .clip(CircleShape)
-                .background(containerColor)
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = label,
-                tint = contentColor,
-                modifier = Modifier.size(24.dp)
-            )
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = label,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Medium,
-            color = colors.textPrimary,
-            textAlign = TextAlign.Center
-        )
-    }
-}
-
-@Composable
 private fun OpenSourceLicenseItem(lib: OpenSourceLib) {
     val colors = LocalSettingsColors.current
     val context = LocalContext.current
@@ -560,7 +522,9 @@ fun AboutScreen(
             )
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(Spacing.xl))
+
+        SettingsCategoryHeader(title = "Support")
 
         SettingsGroup {
             SettingsNavigationItem(
@@ -570,37 +534,24 @@ fun AboutScreen(
                 position = GroupPosition.TOP,
                 onClick = { openUrl(context, GITHUB_REPO_URL) }
             )
-        }
-
-        Spacer(modifier = Modifier.height(32.dp))
-
-        // Circular Action Buttons with text labels below
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 8.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.Top
-        ) {
-            // Git Repo button
-            AboutCircularButton(
+            SettingsNavigationItem(
+                title = "Git Repository",
+                subtitle = "Source code, releases & fork notes",
                 icon = Icons.Outlined.Code,
-                label = "Git Repo",
-                containerColor = colors.iconBackground,
-                contentColor = colors.textPrimary,
+                position = GroupPosition.MIDDLE,
                 onClick = { openUrl(context, GITHUB_REPO_URL) }
             )
-
-            // Report Issue button
-            AboutCircularButton(
+            SettingsNavigationItem(
+                title = "Report an Issue",
+                subtitle = "Bugs, feedback & feature requests",
                 icon = Icons.Outlined.BugReport,
-                label = "Report Issue",
-                containerColor = colors.iconBackground,
-                contentColor = colors.textPrimary,
+                position = GroupPosition.BOTTOM,
                 onClick = { openUrl(context, GITHUB_ISSUES_URL) }
             )
         }
 
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(Spacing.xl))
+
+        SettingsFooter()
     }
 }
