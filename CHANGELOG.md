@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Landing page at `docs/index.html`, built on the brand assets in `docs/brand/`
+  for serving via GitHub Pages
+
 ### Changed
 - Language pack catalog and all pack download URLs now point to `ilimon/NBoard`
   instead of the original `JayedAhsan/Kiebord` repository; all six `.bornolang`
