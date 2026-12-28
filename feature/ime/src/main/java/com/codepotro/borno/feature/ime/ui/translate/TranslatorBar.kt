@@ -300,7 +300,7 @@ private fun LangChip(text: String, fg: Color, selected: Boolean = false, onClick
         fontWeight = FontWeight.Medium,
         modifier = Modifier
             .clip(RoundedCornerShape(14.dp))
-            .background(if (selected) Color(0x554F7CFF) else fg.copy(alpha = 0.12f))
+            .background(if (selected) KiebordTheme.colorScheme.accentColor.copy(alpha = 0.35f) else fg.copy(alpha = 0.12f))
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 6.dp)
     )

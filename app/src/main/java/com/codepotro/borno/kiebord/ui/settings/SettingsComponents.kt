@@ -44,6 +44,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -64,6 +65,7 @@ data class SettingsColors(
     val textPrimary: Color,
     val textSecondary: Color,
     val accent: Color,
+    val destructive: Color,
     val sectionTitle: Color,
     val divider: Color,
     val inputBackground: Color,
@@ -97,6 +99,7 @@ val DarkSettingsColors = SettingsColors(
     textPrimary = Color(0xFFF6F1E7),
     textSecondary = Color(0xFFB5AC9E),
     accent = Color(0xFFF2603B),
+    destructive = Color(0xFFF87171),
     sectionTitle = Color(0xFFF2603B),
     divider = Color(0xFF22303E),
     inputBackground = Color(0xFF16222E),
@@ -130,6 +133,7 @@ val LightSettingsColors = SettingsColors(
     textPrimary = Color(0xFF0F1A24),
     textSecondary = Color(0xFF6E6255),
     accent = Color(0xFFC2410C),
+    destructive = Color(0xFFA83A16),
     sectionTitle = Color(0xFFC2410C),
     divider = Color(0xFFE7DFD0),
     inputBackground = Color(0xFFFBF8F1),
@@ -468,166 +472,143 @@ private fun SettingsItemIcon(
 }
 
 @Composable
+private fun SettingsItemContent(
+    title: String,
+    subtitle: String?,
+    icon: ImageVector?,
+    @DrawableRes iconResId: Int?,
+    iconTint: Color,
+    badge: String?,
+    titleFontWeight: FontWeight,
+    verticalPadding: Dp,
+    enabled: Boolean,
+    trailing: @Composable () -> Unit
+) {
+    val colors = LocalSettingsColors.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = Spacing.lg, vertical = verticalPadding),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (icon != null || iconResId != null) {
+            SettingsItemIcon(
+                icon = icon,
+                iconResId = iconResId,
+                iconTint = iconTint,
+                size = 40.dp,
+                iconSize = 24.dp
+            )
+            Spacer(modifier = Modifier.width(Spacing.lg))
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = title,
+                    fontSize = 15.sp,
+                    fontWeight = titleFontWeight,
+                    color = if (enabled) colors.textPrimary else colors.textSecondary
+                )
+                if (badge != null) {
+                    Spacer(modifier = Modifier.width(Spacing.sm))
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(AppRadius.sm))
+                            .background(colors.accent.copy(alpha = 0.15f))
+                            .padding(horizontal = Spacing.sm, vertical = Spacing.xs)
+                    ) {
+                        Text(
+                            text = badge,
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.accent
+                        )
+                    }
+                }
+            }
+            if (subtitle != null) {
+                Text(
+                    text = subtitle,
+                    fontSize = 13.sp,
+                    lineHeight = 18.sp,
+                    color = colors.textSecondary,
+                    modifier = Modifier.padding(top = Spacing.xs)
+                )
+            }
+        }
+        trailing()
+    }
+}
+
+private fun dividerStart(hasIcon: Boolean): Dp =
+    Spacing.lg + if (hasIcon) 40.dp + Spacing.lg else 0.dp
+
+@Composable
 fun SettingsNavigationItem(
     title: String,
     subtitle: String? = null,
     icon: ImageVector? = null,
     @DrawableRes iconResId: Int? = null,
     iconTint: Color? = null,
-    titleFontWeight: FontWeight = FontWeight.Bold,
+    titleFontWeight: FontWeight = FontWeight.SemiBold,
     badge: String? = null,
     position: GroupPosition? = null,
     showDivider: Boolean = true,
     showChevron: Boolean = false,
+    enabled: Boolean = true,
     onClick: () -> Unit
 ) {
     val colors = LocalSettingsColors.current
     val effectiveTint = iconTint ?: colors.textSecondary
+    val hasIcon = icon != null || iconResId != null
+    val shape = position?.let { getGroupItemShape(it) }
 
-    if (position != null) {
-        val shape = remember(position) { getGroupItemShape(position) }
-        Card(
+    val row: @Composable () -> Unit = {
+        SettingsItemContent(
+            title = title,
+            subtitle = subtitle,
+            icon = icon,
+            iconResId = iconResId,
+            iconTint = effectiveTint,
+            badge = badge,
+            titleFontWeight = titleFontWeight,
+            verticalPadding = Spacing.lg,
+            enabled = enabled,
+            trailing = {
+                if (showChevron) {
+                    Spacer(modifier = Modifier.width(Spacing.sm))
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = colors.textSecondary.copy(alpha = 0.4f),
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+        )
+    }
+
+    val clickableRow: @Composable () -> Unit = {
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(shape),
+                .then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier)
+                .then(if (!enabled) Modifier.alpha(0.5f) else Modifier)
+        ) { row() }
+    }
+
+    if (shape != null) {
+        Card(
+            modifier = Modifier.fillMaxWidth().clip(shape),
             shape = shape,
             colors = CardDefaults.cardColors(containerColor = colors.cardBackground)
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable(onClick = onClick)
-                    .padding(horizontal = Spacing.lg, vertical = Spacing.lg),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                if (icon != null || iconResId != null) {
-                    SettingsItemIcon(
-                        icon = icon,
-                        iconResId = iconResId,
-                        iconTint = effectiveTint,
-                        size = 40.dp,
-                        iconSize = 24.dp
-                    )
-                    Spacer(modifier = Modifier.width(Spacing.lg))
-                }
-
-                Column(modifier = Modifier.weight(1f)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            text = title,
-                            fontSize = 15.sp,
-                            fontWeight = titleFontWeight,
-                            color = colors.textPrimary
-                        )
-                        if (badge != null) {
-                            Spacer(modifier = Modifier.width(Spacing.sm))
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(AppRadius.sm))
-                                    .background(colors.accent.copy(alpha = 0.15f))
-                                    .padding(horizontal = Spacing.sm, vertical = Spacing.xs)
-                            ) {
-                                Text(
-                                    text = badge,
-                                    fontSize = 10.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.accent
-                                )
-                            }
-                        }
-                    }
-                    if (subtitle != null) {
-                        Text(
-                            text = subtitle,
-                            fontSize = 13.sp,
-                            lineHeight = 18.sp,
-                            color = colors.textSecondary,
-                            modifier = Modifier.padding(top = Spacing.xs)
-                        )
-                    }
-                }
-
-                if (showChevron) {
-                    Spacer(modifier = Modifier.width(Spacing.sm))
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = null,
-                        tint = colors.textSecondary.copy(alpha = 0.4f),
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-            }
-        }
+        ) { clickableRow() }
     } else {
         Column {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable(onClick = onClick)
-                    .padding(horizontal = Spacing.lg, vertical = Spacing.lg),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                if (icon != null || iconResId != null) {
-                    SettingsItemIcon(
-                        icon = icon,
-                        iconResId = iconResId,
-                        iconTint = effectiveTint,
-                        size = 40.dp,
-                        iconSize = 24.dp
-                    )
-                    Spacer(modifier = Modifier.width(Spacing.lg))
-                }
-
-                Column(modifier = Modifier.weight(1f)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            text = title,
-                            fontSize = 15.sp,
-                            fontWeight = titleFontWeight,
-                            color = colors.textPrimary
-                        )
-                        if (badge != null) {
-                            Spacer(modifier = Modifier.width(Spacing.sm))
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(AppRadius.sm))
-                                    .background(colors.accent.copy(alpha = 0.15f))
-                                    .padding(horizontal = Spacing.sm, vertical = Spacing.xs)
-                            ) {
-                                Text(
-                                    text = badge,
-                                    fontSize = 10.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.accent
-                                )
-                            }
-                        }
-                    }
-                    if (subtitle != null) {
-                        Text(
-                            text = subtitle,
-                            fontSize = 13.sp,
-                            lineHeight = 18.sp,
-                            color = colors.textSecondary,
-                            modifier = Modifier.padding(top = Spacing.xs)
-                        )
-                    }
-                }
-
-                if (showChevron) {
-                    Spacer(modifier = Modifier.width(Spacing.sm))
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = null,
-                        tint = colors.textSecondary.copy(alpha = 0.4f),
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-            }
-
+            clickableRow()
             if (showDivider) {
                 HorizontalDivider(
-                    modifier = Modifier.padding(start = 72.dp, end = 16.dp),
+                    modifier = Modifier.padding(start = dividerStart(hasIcon), end = Spacing.lg),
                     thickness = 0.5.dp,
                     color = colors.divider
                 )
@@ -667,162 +648,64 @@ fun SettingsToggleItem(
     position: GroupPosition? = null,
     showDivider: Boolean = true,
     verticalPadding: Dp = Spacing.lg,
+    enabled: Boolean = true,
     onCheckedChange: (Boolean) -> Unit
 ) {
     val colors = LocalSettingsColors.current
     val effectiveTint = iconTint ?: colors.textSecondary
+    val hasIcon = icon != null || iconResId != null
+    val shape = position?.let { getGroupItemShape(it) }
 
-    if (position != null) {
-        val shape = remember(position) { getGroupItemShape(position) }
-        Card(
+    val row: @Composable () -> Unit = {
+        SettingsItemContent(
+            title = title,
+            subtitle = subtitle,
+            icon = icon,
+            iconResId = iconResId,
+            iconTint = effectiveTint,
+            badge = badge,
+            titleFontWeight = FontWeight.SemiBold,
+            verticalPadding = verticalPadding,
+            enabled = enabled,
+            trailing = {
+                Spacer(modifier = Modifier.width(Spacing.md))
+                Switch(
+                    checked = checked,
+                    onCheckedChange = onCheckedChange,
+                    enabled = enabled,
+                    colors = SwitchDefaults.colors(
+                        checkedThumbColor = Color.White,
+                        checkedTrackColor = colors.accent,
+                        uncheckedThumbColor = colors.textSecondary,
+                        uncheckedTrackColor = colors.iconBackground,
+                        uncheckedBorderColor = colors.inputBorder
+                    )
+                )
+            }
+        )
+    }
+
+    val clickableRow: @Composable () -> Unit = {
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(shape),
+                .then(if (enabled) Modifier.clickable { onCheckedChange(!checked) } else Modifier)
+                .then(if (!enabled) Modifier.alpha(0.5f) else Modifier)
+        ) { row() }
+    }
+
+    if (shape != null) {
+        Card(
+            modifier = Modifier.fillMaxWidth().clip(shape),
             shape = shape,
             colors = CardDefaults.cardColors(containerColor = colors.cardBackground)
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { onCheckedChange(!checked) }
-                    .padding(horizontal = Spacing.lg, vertical = verticalPadding),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                if (icon != null || iconResId != null) {
-                    SettingsItemIcon(
-                        icon = icon,
-                        iconResId = iconResId,
-                        iconTint = effectiveTint,
-                        size = 40.dp,
-                        iconSize = 24.dp
-                    )
-                    Spacer(modifier = Modifier.width(Spacing.lg))
-                }
-
-                Column(modifier = Modifier.weight(1f)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            text = title,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = colors.textPrimary
-                        )
-                        if (badge != null) {
-                            Spacer(modifier = Modifier.width(Spacing.sm))
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(AppRadius.sm))
-                                    .background(colors.accent.copy(alpha = 0.15f))
-                                    .padding(horizontal = Spacing.sm, vertical = Spacing.xs)
-                            ) {
-                                Text(
-                                    text = badge,
-                                    fontSize = 10.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.accent
-                                )
-                            }
-                        }
-                    }
-                    if (subtitle != null) {
-                        Text(
-                            text = subtitle,
-                            fontSize = 13.sp,
-                            lineHeight = 18.sp,
-                            color = colors.textSecondary,
-                            modifier = Modifier.padding(top = Spacing.xs)
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.width(Spacing.md))
-
-                Switch(
-                    checked = checked,
-                    onCheckedChange = onCheckedChange,
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = Color.White,
-                        checkedTrackColor = colors.accent,
-                        uncheckedThumbColor = colors.textSecondary,
-                        uncheckedTrackColor = colors.iconBackground,
-                        uncheckedBorderColor = colors.inputBorder
-                    )
-                )
-            }
-        }
+        ) { clickableRow() }
     } else {
         Column {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { onCheckedChange(!checked) }
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                if (icon != null || iconResId != null) {
-                    SettingsItemIcon(
-                        icon = icon,
-                        iconResId = iconResId,
-                        iconTint = effectiveTint,
-                        size = 36.dp,
-                        iconSize = 20.dp
-                    )
-                    Spacer(modifier = Modifier.width(14.dp))
-                }
-
-                Column(modifier = Modifier.weight(1f)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            text = title,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = colors.textPrimary
-                        )
-                        if (badge != null) {
-                            Spacer(modifier = Modifier.width(Spacing.sm))
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(AppRadius.sm))
-                                    .background(colors.accent.copy(alpha = 0.15f))
-                                    .padding(horizontal = Spacing.sm, vertical = Spacing.xs)
-                            ) {
-                                Text(
-                                    text = badge,
-                                    fontSize = 10.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.accent
-                                )
-                            }
-                        }
-                    }
-                    if (subtitle != null) {
-                        Text(
-                            text = subtitle,
-                            fontSize = 12.sp,
-                            color = colors.textSecondary,
-                            modifier = Modifier.padding(top = Spacing.xs)
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.width(Spacing.md))
-
-                Switch(
-                    checked = checked,
-                    onCheckedChange = onCheckedChange,
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = Color.White,
-                        checkedTrackColor = colors.accent,
-                        uncheckedThumbColor = colors.textSecondary,
-                        uncheckedTrackColor = colors.iconBackground,
-                        uncheckedBorderColor = colors.inputBorder
-                    )
-                )
-            }
-
+            clickableRow()
             if (showDivider) {
                 HorizontalDivider(
-                    modifier = Modifier.padding(horizontal = 16.dp),
+                    modifier = Modifier.padding(start = dividerStart(hasIcon), end = Spacing.lg),
                     thickness = 0.5.dp,
                     color = colors.divider
                 )

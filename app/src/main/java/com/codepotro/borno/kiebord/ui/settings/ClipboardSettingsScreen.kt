@@ -765,7 +765,7 @@ fun ClipboardManagerScreen(
                             enabled = selectedIds.isNotEmpty(),
                             shape = CircleShape,
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = Color(0xFFDC3545),
+                                containerColor = colors.destructive,
                                 contentColor = Color.White,
                                 disabledContainerColor = Color(0x22DC3545),
                                 disabledContentColor = Color(0x55DC3545)
@@ -888,7 +888,7 @@ fun ClipboardManagerScreen(
                         Icon(
                             imageVector = Icons.Filled.Delete,
                             contentDescription = null,
-                            tint = Color(0xFFDC3545),
+                            tint = colors.destructive,
                             modifier = Modifier.size(22.dp)
                         )
                     }
@@ -916,7 +916,7 @@ fun ClipboardManagerScreen(
                         },
                         shape = CircleShape,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFFDC3545),
+                            containerColor = colors.destructive,
                             contentColor = Color.White
                         )
                     ) {
