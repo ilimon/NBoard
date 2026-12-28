@@ -1142,7 +1142,7 @@ private fun ThemePreviewBottomSheetContent(
                                 modifier = Modifier
                                     .size(48.dp)
                                     .clip(CircleShape)
-                                    .background(Color(0xFFE53935))
+                                    .background(colors.destructive)
                                     .clickable(onClick = onDeleteTheme),
                                 contentAlignment = Alignment.Center
                             ) {

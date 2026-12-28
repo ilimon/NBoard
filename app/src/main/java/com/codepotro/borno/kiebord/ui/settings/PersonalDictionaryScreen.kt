@@ -543,7 +543,7 @@ fun PersonalDictionaryScreen(
                             text = "Delete All",
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = Color(0xFFE53935),
+                            color = colors.destructive,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(50))
                                 .clickable { showClearAllLearntDialog = true }
@@ -743,7 +743,7 @@ fun PersonalDictionaryScreen(
                     },
                     shape = RoundedCornerShape(50),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFFE53935),
+                        containerColor = colors.destructive,
                         contentColor = Color.White
                     )
                 ) {
@@ -789,7 +789,7 @@ fun PersonalDictionaryScreen(
                     },
                     shape = RoundedCornerShape(50),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFFE53935),
+                        containerColor = colors.destructive,
                         contentColor = Color.White
                     )
                 ) {
@@ -895,7 +895,7 @@ private fun LearntWordSwipeCard(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color(0xFFE53935))
+                .background(colors.destructive)
                 .padding(end = 20.dp),
             contentAlignment = Alignment.CenterEnd
         ) {
