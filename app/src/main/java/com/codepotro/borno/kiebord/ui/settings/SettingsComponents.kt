@@ -235,7 +235,7 @@ fun SettingsUnifiedTopBar(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = Spacing.xl, top = Spacing.xl, bottom = Spacing.md),
+            .padding(start = Spacing.xl, top = Spacing.xl, end = Spacing.xl, bottom = Spacing.md),
         verticalAlignment = Alignment.CenterVertically
     ) {
         AnimatedContent(
