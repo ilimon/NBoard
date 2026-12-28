@@ -44,8 +44,8 @@ To ensure the safety, integrity, and legality of both Kiebord and Borno:
 ### Building the Project
 Clone the repository:
 ```bash
-git clone https://github.com/JayedAhsan/Kiebord.git
-cd Kiebord
+git clone https://github.com/ilimon/NBoard.git
+cd NBoard
 ```
 
 Build the debug APK:

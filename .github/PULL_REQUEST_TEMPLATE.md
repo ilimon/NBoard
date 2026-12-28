@@ -18,10 +18,8 @@
 
 ---
 
-## Contributor License Agreement (CLA)
-To ensure that contributions can be included in both **Kiebord** (open-source under GPLv3) and **Borno** (closed-source under Codepotro), please review and confirm the following:
+## License
 
-- [ ] I have read and agree to the [Kiebord Contributor License Agreement (CLA)](CLA.md).
-- [ ] I certify that this contribution is entirely my own original work and that I hold the necessary rights to submit it.
-- [ ] I certify that this contribution does not contain any code or assets decompiled, reverse-engineered, or copied from third-party proprietary software.
+No CLA is required. Contributions to this fork are governed by GPL-3.0.
+See [FORK.md](FORK.md) for fork lineage and attribution requirements.
 

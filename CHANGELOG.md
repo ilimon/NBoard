@@ -5,6 +5,27 @@ All notable changes to NBoard Plus are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- Language pack catalog and all pack download URLs now point to `ilimon/NBoard`
+  instead of the original `JayedAhsan/Kiebord` repository; all six `.bornolang`
+  files are bundled in `language-packs/releases/` with matching SHA-256 hashes
+- Default pack catalog URL in `LanguagePackRepository` repointed to this repository
+- About screen update check identifies itself as `NBoard-Plus-UpdateCheck`
+
+### Removed
+- `bergamot-spike.yml` workflow (leftover experiment on a deleted branch)
+- 35 dead branch triggers from the debug APK workflow; artifact renamed to
+  `nboard-debug-apk`
+- Upstream CLA section from the pull request template (no CLA required;
+  GPL-3.0 governs contributions)
+
+### Fixed
+- README no longer claims per-app privacy profiles or a scheduled upstream-check
+  workflow; neither is implemented
+- CONTRIBUTING.md clone URL corrected to `ilimon/NBoard`
+
 ## [1.5.0] — 2026-12-26
 
 ### Added

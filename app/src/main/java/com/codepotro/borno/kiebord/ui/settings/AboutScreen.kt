@@ -101,7 +101,7 @@ private fun checkViaApi(current: String): UpdateResult? {
     val conn = (java.net.URL(LATEST_RELEASE_API).openConnection() as java.net.HttpURLConnection).apply {
         connectTimeout = 10000; readTimeout = 15000
         setRequestProperty("Accept", "application/vnd.github+json")
-        setRequestProperty("User-Agent", "KieBoard-Plus-UpdateCheck")
+        setRequestProperty("User-Agent", "NBoard-Plus-UpdateCheck")
     }
     return when (conn.responseCode) {
         404 -> UpdateResult.NoRelease
@@ -120,7 +120,7 @@ private fun checkViaRedirect(current: String): UpdateResult {
     val conn = (java.net.URL("$RELEASES_PAGE_URL/latest").openConnection() as java.net.HttpURLConnection).apply {
         connectTimeout = 10000; readTimeout = 15000
         instanceFollowRedirects = false
-        setRequestProperty("User-Agent", "KieBoard-Plus-UpdateCheck")
+        setRequestProperty("User-Agent", "NBoard-Plus-UpdateCheck")
     }
     val code = conn.responseCode
     val location = conn.getHeaderField("Location").orEmpty()
