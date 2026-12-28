@@ -139,7 +139,7 @@ fun LanguageExtensionsScreen(
     }
 
     if (packToDelete != null) {
-        val target = packToDelete!!
+        val target = packToDelete ?: return
         AlertDialog(
             onDismissRequest = { packToDelete = null },
             containerColor = colors.dialogBackground,
@@ -189,7 +189,7 @@ fun LanguageExtensionsScreen(
     }
 
     if (packForInfo != null) {
-        val target = packForInfo!!
+        val target = packForInfo ?: return
         AlertDialog(
             onDismissRequest = { packForInfo = null },
             containerColor = colors.dialogBackground,

@@ -419,7 +419,7 @@ private fun SettingsItemIcon(
 
     if (isAppIcon) {
         Image(
-            painter = painterResource(iconResId!!),
+            painter = painterResource(iconResId ?: return),
             contentDescription = null,
             modifier = Modifier.size(size)
         )

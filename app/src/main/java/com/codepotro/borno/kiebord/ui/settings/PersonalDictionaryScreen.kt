@@ -428,9 +428,10 @@ fun PersonalDictionaryScreen(
                             Button(
                                 onClick = {
                                     if (phraseText.isNotBlank()) {
-                                        if (editingEntry != null) {
+                                        val editing = editingEntry
+                                        if (editing != null) {
                                             repository.update(
-                                                editingEntry!!.copy(
+                                                editing.copy(
                                                     word = phraseText.trim(),
                                                     shortcut = shortcutText.trim().ifEmpty { null },
                                                     language = selectedLanguage
@@ -720,7 +721,7 @@ fun PersonalDictionaryScreen(
             },
             text = {
                 Text(
-                    text = "Are you sure you want to delete \"${entryPendingDelete!!.word}\" from your personal dictionary?",
+                    text = "Are you sure you want to delete \"${entryPendingDelete?.word.orEmpty()}\" from your personal dictionary?",
                     color = colors.textSecondary,
                     fontSize = 14.sp
                 )
@@ -728,7 +729,7 @@ fun PersonalDictionaryScreen(
             confirmButton = {
                 Button(
                     onClick = {
-                        val toDelete = entryPendingDelete!!
+                        val toDelete = entryPendingDelete ?: return@Button
                         repository.delete(toDelete.id)
                         if (editingEntry?.id == toDelete.id) {
                             editingEntry = null
