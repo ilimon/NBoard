@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBoard Plus — Bangla-first, privacy-respecting Android keyboard</title>
+<meta name="description" content="NBoard Plus is a Bangla-first, privacy-respecting Android keyboard. Open source, no telemetry, signed releases.">
+<link rel="icon" href="brand/mark.svg" type="image/svg+xml">
+<style>
+  :root {
+    --ink: #0F1A24;
+    --paper: #F6F1E7;
+    --coral: #F2603B;
+    --emerald: #0E8A6E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  a { color: var(--emerald); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 0; flex-wrap: wrap; gap: 12px;
+  }
+  header img { height: 44px; width: auto; }
+  nav a {
+    color: var(--ink); text-decoration: none; margin-left: 20px;
+    font-size: 0.95rem; font-weight: 500;
+  }
+  nav a:hover, nav a:focus { color: var(--coral); }
+
+  .hero {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px;
+    align-items: center; padding: 48px 0;
+  }
+  .hero h1 { font-size: 2.4rem; line-height: 1.2; margin-bottom: 16px; }
+  .hero p { font-size: 1.1rem; margin-bottom: 24px; }
+  .hero img { width: 100%; height: auto; border-radius: 12px; }
+
+  .btn {
+    display: inline-block; background: var(--coral); color: #fff;
+    padding: 14px 28px; border-radius: 10px; text-decoration: none;
+    font-weight: 600; font-size: 1.05rem;
+  }
+  .btn:hover, .btn:focus { background: #d94e2b; }
+  .btn.secondary { background: var(--ink); margin-left: 12px; }
+  .btn.secondary:hover, .btn.secondary:focus { background: #1d2f42; }
+
+  section { padding: 40px 0; }
+  h2 { font-size: 1.6rem; margin-bottom: 20px; }
+
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: #fff; border: 1px solid #e5ddcb; border-radius: 12px;
+    padding: 20px;
+  }
+  .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .card p { font-size: 0.95rem; }
+
+  .privacy { background: var(--ink); color: var(--paper); border-radius: 16px; padding: 32px; }
+  .privacy h2 { color: var(--paper); }
+  .privacy a { color: #7fd4b8; }
+  .privacy ul { margin: 12px 0 0 20px; }
+  .privacy li { margin-bottom: 8px; }
+
+  .fingerprint {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85rem; word-break: break-all;
+    background: #fff; border: 1px solid #e5ddcb; border-radius: 8px;
+    padding: 12px 16px; margin: 12px 0;
+  }
+
+  footer {
+    border-top: 1px solid #e5ddcb; margin-top: 40px; padding: 24px 0 40px;
+    font-size: 0.9rem;
+  }
+  footer p { margin-bottom: 6px; }
+
+  @media (max-width: 800px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 1.8rem; }
+    nav a { margin-left: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <a href="./" aria-label="NBoard Plus home">
+      <img src="brand/lockup-horizontal.svg" alt="NBoard Plus">
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#download">Download</a>
+      <a href="https://github.com/ilimon/NBoard">Source</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Bangla-first typing.<br>Not a byte of telemetry.</h1>
+      <p>NBoard Plus is a community-maintained, open-source Android keyboard
+         built on the KieBoard+ lineage. No analytics, no tracking, no network
+         calls without your explicit opt-in.</p>
+      <a class="btn" href="#download">Download APK</a>
+      <a class="btn secondary" href="https://github.com/ilimon/NBoard/releases/latest">All releases</a>
+    </div>
+    <div>
+      <img src="brand/art-feature-graphic.svg" alt="Illustration of a paper keycap with the NBoard Plus mark on a deep ink background">
+    </div>
+  </div>
+
+  <section id="features">
+    <h2>Features</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Bangla first</h3>
+        <p>Borno Phonetic, Avro, Probhat, National, Unijoy and more, backed by the Rust <code>borno-engine</code> core.</p>
+      </div>
+      <div class="card">
+        <h3>Gesture typing</h3>
+        <p>Swipe typing across supported layouts, with cursor-aware suggestions and next-word predictions on-device.</p>
+      </div>
+      <div class="card">
+        <h3>Clipboard protection</h3>
+        <p>OTP-style codes, card numbers and password-like tokens are detected and never suggested or stored.</p>
+      </div>
+      <div class="card">
+        <h3>Themes &amp; layouts</h3>
+        <p>JSON theme engine with import/export, dynamic layouts, and <code>.bornolang</code> language packs.</p>
+      </div>
+      <div class="card">
+        <h3>Quick actions</h3>
+        <p>Long-press toggles and per-key remapping, such as <code>Z → Undo</code>.</p>
+      </div>
+      <div class="card">
+        <h3>Opt-in translation</h3>
+        <p>On-device or online translation, disabled by default. Nothing leaves your device unless you enable it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="privacy">
+      <h2>Privacy by default</h2>
+      <ul>
+        <li>No telemetry, analytics, or tracking SDKs of any kind.</li>
+        <li>No network call without explicit user opt-in.</li>
+        <li>Clipboard sensitive-data detection keeps OTPs and card numbers out of suggestions.</li>
+        <li>Every release is signed; you can verify the certificate fingerprint yourself.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="download">
+    <h2>Download &amp; verify</h2>
+    <p>Grab the latest signed build from the
+       <a href="https://github.com/ilimon/NBoard/releases/latest">Releases page</a>.
+       Full and Lite editions are available for <code>arm64-v8a</code> and
+       <code>armeabi-v7a</code>. Both editions share one app ID — install only one.</p>
+    <p>Verify the signing certificate of any APK with <code>apksigner verify --print-certs</code>.
+       Expected SHA-256 digest:</p>
+    <p class="fingerprint">94:31:83:76:1F:A7:0D:F7:9C:67:00:A8:62:6A:F7:62:2C:20:63:7C:E0:92:6F:C4:FA:61:B7:CC:26:CD:4C:BE</p>
+    <p>If your APK shows a different certificate, do not install it —
+       <a href="https://github.com/ilimon/NBoard/issues">open an issue</a>.</p>
+  </section>
+
+  <footer>
+    <p><strong>NBoard Plus</strong> — open source under
+       <a href="https://github.com/ilimon/NBoard/blob/main/LICENSE">GPL-3.0</a>.
+       A community fork of <a href="https://github.com/Aapan19/Kiebord">KieBoard+</a> by Aapan19,
+       itself a fork of <a href="https://github.com/JayedAhsan/Kiebord">Kiebord</a> by Jayed Ahsan Saad (Codepotro).</p>
+    <p>
+      <a href="https://github.com/ilimon/NBoard">Source</a> ·
+      <a href="https://github.com/ilimon/NBoard/blob/main/CHANGELOG.md">Changelog</a> ·
+      <a href="https://github.com/ilimon/NBoard/blob/main/FORK.md">Fork notes</a> ·
+      <a href="https://github.com/ilimon/NBoard/issues">Issues</a>
+    </p>
+  </footer>
+
+</div>
+
+</body>
+</html>

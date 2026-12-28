@@ -2,44 +2,7 @@ name: Build Debug APK
 
 on:
   push:
-    branches:
-      - main
-      - feature-autofill-suggestions
-      - fix-clipboard-privacy
-      - feature-emoji-size-symbols-row
-      - fix2-gemini-timeout-kona
-      - release-1.1.0
-      - fix-repo-fallback-and-key-storage
-      - feature/avro-learn-multilingual
-      - feature/swadhin-rename
-      - feature/borno-plus-step6
-      - feature/borno-plus-step5
-      - feature/borno-plus-step3
-      - feature/borno-plus-step2
-      - feature/borno-plus-smart-match
-      - release/1.0.2
-      - feature/borno-plus-label
-      - feature/borno-ri-engine
-      - feature/orig-engines
-      - feature/update-check-fallback
-      - feature/clipboard-standalone
-      - feature/borno-plus-cloud-debug-build
-      - feature/borno-plus-phonetic-candidates
-      - feature/word-backup
-      - feature/bergamot
-      - feature/borno-phonetic-layout
-      - feature/clipboard-edit
-      - chore/licenses-bergamot
-      - feature/logo-notext
-      - feature/engine-label-toggle
-      - feature/smooth-animations
-      - feature/upstream-sync
-      - feature/kieboard-plus-sync
-      - feature/clipboard-plus
-      - feature/translator
-      - feature/editions
-      - feature/size-reduction
-      - feature/borno-ri-priority-16-suggestions
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -118,7 +81,7 @@ jobs:
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: Kiebord-debug-apk
+          name: nboard-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14

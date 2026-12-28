@@ -141,7 +141,7 @@ available for development builds.
 - Android SDK Platform **35+** (project currently targets SDK 36; build-tools resolved dynamically in CI)
 - JDK **17** (or 21)
 - Android NDK **`26.2.11394342`**
-- Rust **1.75+**
+- Rust **stable** (CI uses the stable toolchain)
 - `cargo-ndk` (only when modifying or cross-compiling the Rust engine)
 
 ### Clone & build debug
@@ -202,10 +202,14 @@ NBoard/
 │   ├── data/                 # Preferences datastore, layout repositories, packs
 │   └── theme/                # Theme models, parser, import/export
 ├── feature/
-│   └── ime/                  # InputMethodService, Compose keyboard canvas, JNI bindings
-│       └── src/main/res/     # IME strings, subtype icons, drawables
+│   ├── ime/                  # InputMethodService, Compose keyboard canvas, JNI bindings
+│   │   └── src/main/res/     # IME strings, subtype icons, drawables
+│   └── themedesigner/        # Theme designer UI
 ├── native/
 │   └── borno-engine/         # Rust core: spatial model, trie dictionaries, transliteration
+├── language-packs/           # Pack catalog (index.json) and bundled .bornolang files
+├── assets-src/               # Source assets: dictionaries, fonts, layouts, themes
+├── tests/                    # Layout/language pack test data (TSV)
 ├── docs/
 │   └── brand/                # Brand SVGs, palette, brand sheet, README hero assets
 ├── store/                    # 512 icon, feature graphic, release banner
@@ -240,7 +244,6 @@ NBoard Plus is designed to work without an account and without phoning home.
 
 - **No telemetry or analytics** of any kind.
 - **Clipboard protection** — clips matching sensitive patterns (OTP-style digits, Luhn-valid card numbers, password-like tokens) are not suggested or stored.
-- **Per-app privacy** — sensitive-app profiles prevent learning/clipboard capture when typing in protected packages.
 - **Translation** — on-device or online translation is **opt-in only**; no text leaves the device unless explicitly enabled.
 - **Build verification** — every release can be checked against the published signing fingerprint.
 
@@ -253,7 +256,7 @@ NBoard Plus tracks:
 - **Parent fork:** [Aapan19/Kiebord](https://github.com/Aapan19/Kiebord) (KieBoard+)
 - **Root upstream:** [JayedAhsan/Kiebord](https://github.com/JayedAhsan/Kiebord) (Kiebord)
 
-The sync cadence, manual rebase steps, and backport candidates are documented in [`FORK.md`](FORK.md). A scheduled workflow checks for new upstream commits and opens a tracking issue when changes arrive.
+The sync cadence, manual rebase steps, and backport candidates are documented in [`FORK.md`](FORK.md).
 
 ---
 
