@@ -437,7 +437,7 @@ class LanguagePackRepository internal constructor(
         private const val UNINSTALLED_PACKS_FILE = ".uninstalled_packs"
 
         const val DEFAULT_CATALOG_URL =
-            "https://raw.githubusercontent.com/JayedAhsan/Kiebord/main/language-packs/index.json"
+            "https://raw.githubusercontent.com/ilimon/NBoard/main/language-packs/index.json"
 
         @Volatile
         private var instance: LanguagePackRepository? = null
