@@ -16,7 +16,7 @@ val repoSlug = System.getenv("GITHUB_REPOSITORY")?.takeIf { it.matches(Regex("[A
 
 android {
     namespace = "com.codepotro.borno.feature.ime"
-    compileSdk = 36
+    compileSdk = 37
     ndkVersion = "26.2.11394342"
 
     defaultConfig {

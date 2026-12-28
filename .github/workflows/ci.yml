@@ -29,6 +29,9 @@ jobs:
           java-version: '17'
           cache: gradle
 
+      - name: Install Android platform 37
+        run: echo "y" | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "platforms;android-37.0"
+
       - name: Cache Gradle dependencies
         uses: actions/cache@v4
         with:
