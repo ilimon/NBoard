@@ -90,70 +90,90 @@ data class SettingsColors(
 )
 
 val DarkSettingsColors = SettingsColors(
-    background = Color(0xFF131417),
-    cardBackground = Color(0xFF1E1F22),
+    background = Color(0xFF0F1A24),
+    cardBackground = Color(0xFF1A2733),
     cardBorder = Color(0x1AFFFFFF),
-    iconBackground = Color(0xFF2B2D31),
-    textPrimary = Color(0xFFE0E2E8),
-    textSecondary = Color(0xFF9499A8),
-    accent = Color(0xFF4999FD),
-    sectionTitle = Color(0xFF4999FD),
-    divider = Color(0xFF2B2D31),
-    inputBackground = Color(0xFF25272B),
-    inputBorder = Color(0xFF383A40),
-    dialogBackground = Color(0xFF1E1F22),
-    warningCardBg = Color(0xFF2A1C14),
-    warningCardBorder = Color(0x4DFF9800),
-    warningCardText = Color(0xFFFFD199),
-    warningCardSubtext = Color(0xFFFFB74D),
-    warningBtnBg = Color(0xFFFF9800),
-    warningBtnText = Color(0xFF210E00),
+    iconBackground = Color(0xFF22303E),
+    textPrimary = Color(0xFFF6F1E7),
+    textSecondary = Color(0xFFB5AC9E),
+    accent = Color(0xFFF2603B),
+    sectionTitle = Color(0xFFF2603B),
+    divider = Color(0xFF22303E),
+    inputBackground = Color(0xFF16222E),
+    inputBorder = Color(0xFF2E3D4C),
+    dialogBackground = Color(0xFF1A2733),
+    warningCardBg = Color(0xFF2A1F14),
+    warningCardBorder = Color(0x4DFBBF24),
+    warningCardText = Color(0xFFFCD34D),
+    warningCardSubtext = Color(0xFFFBBF24),
+    warningBtnBg = Color(0xFFFBBF24),
+    warningBtnText = Color(0xFF0F1A24),
     warningSecondaryBtnBg = Color(0x26FFFFFF),
-    warningSecondaryBtnText = Color(0xFFFFFFFF),
+    warningSecondaryBtnText = Color(0xFFF6F1E7),
     warningSecondaryBtnBorder = Color(0x33FFFFFF),
-    activeCardBg = Color(0xFF10281B),
-    activeCardBorder = Color(0x4034D399),
-    activeCardText = Color(0xFFE6F9F0),
-    activeCardSubtext = Color(0xFF86EFAC),
+    activeCardBg = Color(0xFF0F2A22),
+    activeCardBorder = Color(0x4D34D399),
+    activeCardText = Color(0xFFA7F3D0),
+    activeCardSubtext = Color(0xFF6EE7B7),
     activeCardIcon = Color(0xFF34D399),
     activeBtnBg = Color(0x2634D399),
-    activeBtnText = Color(0xFF86EFAC),
+    activeBtnText = Color(0xFF6EE7B7),
     activeBtnBorder = Color(0x4D34D399),
     isDark = true
 )
 
 val LightSettingsColors = SettingsColors(
-    background = Color(0xFFF2F4F7),
+    background = Color(0xFFF6F1E7),
     cardBackground = Color(0xFFFFFFFF),
-    cardBorder = Color(0xFFE5E7EB),
-    iconBackground = Color(0xFFEEF2F6),
-    textPrimary = Color(0xFF111827),
-    textSecondary = Color(0xFF6B7280),
-    accent = Color(0xFF4999FD),
-    sectionTitle = Color(0xFF4999FD),
-    divider = Color(0xFFE5E7EB),
-    inputBackground = Color(0xFFF9FAFB),
-    inputBorder = Color(0xFFD1D5DB),
+    cardBorder = Color(0xFFE7DFD0),
+    iconBackground = Color(0xFFEFE8DA),
+    textPrimary = Color(0xFF0F1A24),
+    textSecondary = Color(0xFF6E6255),
+    accent = Color(0xFFC2410C),
+    sectionTitle = Color(0xFFC2410C),
+    divider = Color(0xFFE7DFD0),
+    inputBackground = Color(0xFFFBF8F1),
+    inputBorder = Color(0xFFD8CDB8),
     dialogBackground = Color(0xFFFFFFFF),
-    warningCardBg = Color(0xFFFFF3E5),
-    warningCardBorder = Color(0xFFFFCC99),
-    warningCardText = Color(0xFF6B2D00),
-    warningCardSubtext = Color(0xFF8A3E00),
-    warningBtnBg = Color(0xFFE65100),
+    warningCardBg = Color(0xFFFDF1E3),
+    warningCardBorder = Color(0xFFF0D9B5),
+    warningCardText = Color(0xFF7C3A06),
+    warningCardSubtext = Color(0xFF9A5A12),
+    warningBtnBg = Color(0xFFC2410C),
     warningBtnText = Color(0xFFFFFFFF),
     warningSecondaryBtnBg = Color(0xFFFFFFFF),
-    warningSecondaryBtnText = Color(0xFF5A2500),
-    warningSecondaryBtnBorder = Color(0xFFFFCC99),
-    activeCardBg = Color(0xFFE8F7EE),
-    activeCardBorder = Color(0xFFA3E7BA),
-    activeCardText = Color(0xFF094E24),
-    activeCardSubtext = Color(0xFF166B38),
-    activeCardIcon = Color(0xFF0D6E34),
+    warningSecondaryBtnText = Color(0xFF7C3A06),
+    warningSecondaryBtnBorder = Color(0xFFF0D9B5),
+    activeCardBg = Color(0xFFE9F5EF),
+    activeCardBorder = Color(0xFFA9DCC3),
+    activeCardText = Color(0xFF085C48),
+    activeCardSubtext = Color(0xFF0E6B4F),
+    activeCardIcon = Color(0xFF0E8A6E),
     activeBtnBg = Color(0xFFFFFFFF),
-    activeBtnText = Color(0xFF094E24),
-    activeBtnBorder = Color(0xFFA3E7BA),
+    activeBtnText = Color(0xFF085C48),
+    activeBtnBorder = Color(0xFFA9DCC3),
     isDark = false
 )
+
+/** 4dp base spacing grid. */
+object Spacing {
+    val xs: Dp = 4.dp
+    val sm: Dp = 8.dp
+    val md: Dp = 12.dp
+    val lg: Dp = 16.dp
+    val xl: Dp = 20.dp
+    val xxl: Dp = 24.dp
+    val xxxl: Dp = 32.dp
+}
+
+/** Corner radius scale. */
+object AppRadius {
+    val sm: Dp = 8.dp
+    val md: Dp = 12.dp
+    val lg: Dp = 16.dp
+    val xl: Dp = 20.dp
+    val pill: Dp = 999.dp
+}
 
 val LocalSettingsColors = staticCompositionLocalOf { DarkSettingsColors }
 
@@ -240,7 +260,7 @@ fun SettingsUnifiedTopBar(
             }
         }
 
-        Spacer(modifier = Modifier.width(16.dp))
+        Spacer(modifier = Modifier.width(Spacing.lg))
 
         AnimatedContent(
             targetState = title to subtitle,
@@ -305,7 +325,7 @@ fun SettingsTopAppBar(
             )
         }
 
-        Spacer(modifier = Modifier.width(16.dp))
+        Spacer(modifier = Modifier.width(Spacing.lg))
 
         Column {
             Text(
@@ -338,7 +358,7 @@ fun SettingsCategoryHeader(
         fontSize = 14.sp,
         fontWeight = FontWeight.SemiBold,
         color = colors.sectionTitle,
-        modifier = modifier.padding(start = 16.dp, top = 20.dp, bottom = 8.dp)
+        modifier = modifier.padding(start = Spacing.lg, top = Spacing.xl, bottom = Spacing.sm)
     )
 }
 
@@ -351,8 +371,8 @@ enum class GroupPosition {
 
 fun getGroupItemShape(
     position: GroupPosition,
-    outerRadius: Dp = 20.dp,
-    innerRadius: Dp = 4.dp
+    outerRadius: Dp = AppRadius.xl,
+    innerRadius: Dp = Spacing.xs
 ): RoundedCornerShape {
     return when (position) {
         GroupPosition.TOP -> RoundedCornerShape(
@@ -375,7 +395,7 @@ fun getGroupItemShape(
 @Composable
 fun SettingsGroup(
     modifier: Modifier = Modifier,
-    spacing: Dp = 3.dp,
+    spacing: Dp = Spacing.xs,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Column(
@@ -394,12 +414,12 @@ fun SettingsCard(
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp)),
-        shape = RoundedCornerShape(20.dp),
+            .clip(RoundedCornerShape(AppRadius.xl)),
+        shape = RoundedCornerShape(AppRadius.xl),
         colors = CardDefaults.cardColors(containerColor = colors.cardBackground)
     ) {
         Column(
-            modifier = Modifier.padding(vertical = 4.dp),
+            modifier = Modifier.padding(vertical = Spacing.xs),
             content = content
         )
     }
@@ -477,7 +497,7 @@ fun SettingsNavigationItem(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(onClick = onClick)
-                    .padding(horizontal = 18.dp, vertical = 16.dp),
+                    .padding(horizontal = Spacing.lg, vertical = Spacing.lg),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 if (icon != null || iconResId != null) {
@@ -486,9 +506,9 @@ fun SettingsNavigationItem(
                         iconResId = iconResId,
                         iconTint = effectiveTint,
                         size = 40.dp,
-                        iconSize = 22.dp
+                        iconSize = 24.dp
                     )
-                    Spacer(modifier = Modifier.width(16.dp))
+                    Spacer(modifier = Modifier.width(Spacing.lg))
                 }
 
                 Column(modifier = Modifier.weight(1f)) {
@@ -500,12 +520,12 @@ fun SettingsNavigationItem(
                             color = colors.textPrimary
                         )
                         if (badge != null) {
-                            Spacer(modifier = Modifier.width(8.dp))
+                            Spacer(modifier = Modifier.width(Spacing.sm))
                             Box(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(6.dp))
+                                    .clip(RoundedCornerShape(AppRadius.sm))
                                     .background(colors.accent.copy(alpha = 0.15f))
-                                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                                    .padding(horizontal = Spacing.sm, vertical = Spacing.xs)
                             ) {
                                 Text(
                                     text = badge,
@@ -522,13 +542,13 @@ fun SettingsNavigationItem(
                             fontSize = 13.sp,
                             lineHeight = 18.sp,
                             color = colors.textSecondary,
-                            modifier = Modifier.padding(top = 2.dp)
+                            modifier = Modifier.padding(top = Spacing.xs)
                         )
                     }
                 }
 
                 if (showChevron) {
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(Spacing.sm))
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                         contentDescription = null,
@@ -544,7 +564,7 @@ fun SettingsNavigationItem(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(onClick = onClick)
-                    .padding(horizontal = 18.dp, vertical = 16.dp),
+                    .padding(horizontal = Spacing.lg, vertical = Spacing.lg),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 if (icon != null || iconResId != null) {
@@ -553,9 +573,9 @@ fun SettingsNavigationItem(
                         iconResId = iconResId,
                         iconTint = effectiveTint,
                         size = 40.dp,
-                        iconSize = 22.dp
+                        iconSize = 24.dp
                     )
-                    Spacer(modifier = Modifier.width(16.dp))
+                    Spacer(modifier = Modifier.width(Spacing.lg))
                 }
 
                 Column(modifier = Modifier.weight(1f)) {
@@ -567,12 +587,12 @@ fun SettingsNavigationItem(
                             color = colors.textPrimary
                         )
                         if (badge != null) {
-                            Spacer(modifier = Modifier.width(8.dp))
+                            Spacer(modifier = Modifier.width(Spacing.sm))
                             Box(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(6.dp))
+                                    .clip(RoundedCornerShape(AppRadius.sm))
                                     .background(colors.accent.copy(alpha = 0.15f))
-                                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                                    .padding(horizontal = Spacing.sm, vertical = Spacing.xs)
                             ) {
                                 Text(
                                     text = badge,
@@ -589,13 +609,13 @@ fun SettingsNavigationItem(
                             fontSize = 13.sp,
                             lineHeight = 18.sp,
                             color = colors.textSecondary,
-                            modifier = Modifier.padding(top = 2.dp)
+                            modifier = Modifier.padding(top = Spacing.xs)
                         )
                     }
                 }
 
                 if (showChevron) {
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(Spacing.sm))
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                         contentDescription = null,
@@ -646,7 +666,7 @@ fun SettingsToggleItem(
     checked: Boolean,
     position: GroupPosition? = null,
     showDivider: Boolean = true,
-    verticalPadding: Dp = 16.dp,
+    verticalPadding: Dp = Spacing.lg,
     onCheckedChange: (Boolean) -> Unit
 ) {
     val colors = LocalSettingsColors.current
@@ -665,7 +685,7 @@ fun SettingsToggleItem(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { onCheckedChange(!checked) }
-                    .padding(horizontal = 18.dp, vertical = verticalPadding),
+                    .padding(horizontal = Spacing.lg, vertical = verticalPadding),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 if (icon != null || iconResId != null) {
@@ -674,9 +694,9 @@ fun SettingsToggleItem(
                         iconResId = iconResId,
                         iconTint = effectiveTint,
                         size = 40.dp,
-                        iconSize = 22.dp
+                        iconSize = 24.dp
                     )
-                    Spacer(modifier = Modifier.width(16.dp))
+                    Spacer(modifier = Modifier.width(Spacing.lg))
                 }
 
                 Column(modifier = Modifier.weight(1f)) {
@@ -688,12 +708,12 @@ fun SettingsToggleItem(
                             color = colors.textPrimary
                         )
                         if (badge != null) {
-                            Spacer(modifier = Modifier.width(8.dp))
+                            Spacer(modifier = Modifier.width(Spacing.sm))
                             Box(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(6.dp))
+                                    .clip(RoundedCornerShape(AppRadius.sm))
                                     .background(colors.accent.copy(alpha = 0.15f))
-                                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                                    .padding(horizontal = Spacing.sm, vertical = Spacing.xs)
                             ) {
                                 Text(
                                     text = badge,
@@ -710,12 +730,12 @@ fun SettingsToggleItem(
                             fontSize = 13.sp,
                             lineHeight = 18.sp,
                             color = colors.textSecondary,
-                            modifier = Modifier.padding(top = 2.dp)
+                            modifier = Modifier.padding(top = Spacing.xs)
                         )
                     }
                 }
 
-                Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(Spacing.md))
 
                 Switch(
                     checked = checked,
@@ -759,12 +779,12 @@ fun SettingsToggleItem(
                             color = colors.textPrimary
                         )
                         if (badge != null) {
-                            Spacer(modifier = Modifier.width(8.dp))
+                            Spacer(modifier = Modifier.width(Spacing.sm))
                             Box(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(6.dp))
+                                    .clip(RoundedCornerShape(AppRadius.sm))
                                     .background(colors.accent.copy(alpha = 0.15f))
-                                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                                    .padding(horizontal = Spacing.sm, vertical = Spacing.xs)
                             ) {
                                 Text(
                                     text = badge,
@@ -780,12 +800,12 @@ fun SettingsToggleItem(
                             text = subtitle,
                             fontSize = 12.sp,
                             color = colors.textSecondary,
-                            modifier = Modifier.padding(top = 2.dp)
+                            modifier = Modifier.padding(top = Spacing.xs)
                         )
                     }
                 }
 
-                Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(Spacing.md))
 
                 Switch(
                     checked = checked,
@@ -853,9 +873,9 @@ fun SettingsSliderItem(
                             iconResId = iconResId,
                             iconTint = effectiveTint,
                             size = 40.dp,
-                            iconSize = 22.dp
+                            iconSize = 24.dp
                         )
-                        Spacer(modifier = Modifier.width(16.dp))
+                        Spacer(modifier = Modifier.width(Spacing.lg))
                     }
 
                     Column(modifier = Modifier.weight(1f)) {
@@ -871,7 +891,7 @@ fun SettingsSliderItem(
                                 fontSize = 13.sp,
                                 lineHeight = 18.sp,
                                 color = colors.textSecondary,
-                                modifier = Modifier.padding(top = 2.dp)
+                                modifier = Modifier.padding(top = Spacing.xs)
                             )
                         }
                     }
@@ -940,7 +960,7 @@ fun SettingsSliderItem(
                                 text = subtitle,
                                 fontSize = 12.sp,
                                 color = colors.textSecondary,
-                                modifier = Modifier.padding(top = 2.dp)
+                                modifier = Modifier.padding(top = Spacing.xs)
                             )
                         }
                     }
@@ -1010,7 +1030,7 @@ fun SettingsRadioOption(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(onClick = onSelect)
-                    .padding(horizontal = 18.dp, vertical = 16.dp),
+                    .padding(horizontal = Spacing.lg, vertical = Spacing.lg),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f)) {
@@ -1026,7 +1046,7 @@ fun SettingsRadioOption(
                             fontSize = 13.sp,
                             lineHeight = 18.sp,
                             color = colors.textSecondary,
-                            modifier = Modifier.padding(top = 2.dp)
+                            modifier = Modifier.padding(top = Spacing.xs)
                         )
                     }
                 }
@@ -1062,7 +1082,7 @@ fun SettingsRadioOption(
                             text = subtitle,
                             fontSize = 12.sp,
                             color = colors.textSecondary,
-                            modifier = Modifier.padding(top = 2.dp)
+                            modifier = Modifier.padding(top = Spacing.xs)
                         )
                     }
                 }
