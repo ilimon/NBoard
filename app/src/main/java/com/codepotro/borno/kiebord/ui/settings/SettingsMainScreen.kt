@@ -263,11 +263,13 @@ fun SettingsMainScreen(
             SettingsNavigationItem(
                 title = stringResource(R.string.nav_about),
                 iconResId = R.drawable.ic_settings_brand,
-                position = GroupPosition.BOTTOM,
+                position = GroupPosition.ALONE,
                 onClick = { onNavigate(SettingsScreen.About) }
             )
         }
 
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(Spacing.xxl))
+        SettingsFooter()
+        Spacer(modifier = Modifier.height(Spacing.xxl))
     }
 }
