@@ -1,0 +1,31 @@
+<resources>
+    <string name="pref_quick_actions">কুইক অ্যাকশন</string>
+    <string name="pref_quick_actions_summary">লং-প্রেস কুইক অ্যাকশন কাস্টমাইজ করুন</string>
+    <string name="qa_emoji">ইমোজি</string>
+    <string name="qa_undo">আন্ডু</string>
+    <string name="qa_redo">রিডু</string>
+    <string name="qa_settings">সেটিংস</string>
+    <string name="qa_one_handed">এক হাতের মোড</string>
+    <string name="qa_disabled">নিষ্ক্রিয়</string>
+    <string name="qa_default">ডিফল্ট</string>
+    <string name="keyboard_disabled">কীবোর্ড নিষ্ক্রিয়</string>
+    <string name="keyboard_not_active">কীবোর্ড সক্রিয় নয়</string>
+    <string name="ime_enable_hint">টাইপিং শুরু করতে Android সিস্টেম সেটিংস থেকে NBoard Plus সক্রিয় করুন।</string>
+    <string name="ime_not_active_hint">NBoard Plus সক্রিয় আছে, কিন্তু এটি আপনার সক্রিয় ইনপুট পদ্ধতি হিসেবে সেট করা নেই।</string>
+    <string name="turn_on">চালু করুন</string>
+    <string name="switch_back">আবার স্যুইচ করুন</string>
+    <string name="setup_wizard">সেটআপ উইজার্ড</string>
+    <string name="nav_appearance_themes">চেহারা ও থিম</string>
+    <string name="nav_keyboard_layouts">কীবোর্ড লেআউট</string>
+    <string name="nav_language_extensions">ভাষা এক্সটেনশন</string>
+    <string name="nav_preferences">পছন্দসমূহ</string>
+    <string name="nav_corrections_suggestions">সংশোধন ও পরামর্শ</string>
+    <string name="nav_smart_gestures">স্মার্ট অঙ্গভঙ্গি</string>
+    <string name="nav_voice_typing">ভয়েস টাইপিং</string>
+    <string name="nav_clipboard">ক্লিপবোর্ড</string>
+    <string name="nav_translator">অনুবাদ</string>
+    <string name="nav_api">API</string>
+    <string name="nav_personal_dictionary">ব্যক্তিগত অভিধান</string>
+    <string name="nav_backup_restore">ব্যাকআপ ও রিস্টোর</string>
+    <string name="nav_about">NBoard Plus সম্পর্কে</string>
+</resources>
