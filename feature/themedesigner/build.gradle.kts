@@ -20,7 +20,7 @@ plugins {
  */
 android {
     namespace = "com.codepotro.borno.feature.themedesigner"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 24
