@@ -105,7 +105,7 @@ private fun attachHeaderControls(
         val backBtn = ImageView(context).apply {
             setImageResource(R.drawable.ic_emoji_arrow_back)
             imageTintList = ColorStateList.valueOf(navIconColor)
-            contentDescription = stringResource(R.string.emoji_back_to_keyboard)
+            contentDescription = context.getString(R.string.emoji_back_to_keyboard)
             scaleType = ImageView.ScaleType.CENTER_INSIDE
             setPadding(iconPadPx, iconPadPx, iconPadPx, iconPadPx)
             if (selectableBackgroundRes != 0) {
@@ -121,7 +121,7 @@ private fun attachHeaderControls(
         val searchBtn = ImageView(context).apply {
             setImageResource(R.drawable.ic_emoji_search)
             imageTintList = ColorStateList.valueOf(navIconColor)
-            contentDescription = stringResource(R.string.emoji_search)
+            contentDescription = context.getString(R.string.emoji_search)
             scaleType = ImageView.ScaleType.CENTER_INSIDE
             setPadding(iconPadPx, iconPadPx, iconPadPx, iconPadPx)
             if (selectableBackgroundRes != 0) {
