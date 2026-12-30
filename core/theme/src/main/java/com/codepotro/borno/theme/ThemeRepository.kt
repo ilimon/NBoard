@@ -25,9 +25,6 @@ enum class ThemeCategory(val title: String) {
     BORNO_GRADIENT("Gradients"),
     PASTELS("Pastels"),
     DEEP("Deep"),
-    BORNO_AMOLED("Dark & AMOLED"),
-    BORNO_AESTHETIC("Aesthetic"),
-    BORNO_COLORS("Colors"),
     NBOARD_EXCLUSIVE("NBoard Exclusive"),
     CUSTOM("Custom Themes")
 }
@@ -45,7 +42,7 @@ data class ThemeOptionItem(
     val description: String,
     val scheme: KeyboardColorScheme,
     val isCustom: Boolean = false,
-    val category: ThemeCategory = ThemeCategory.BORNO_COLORS
+    val category: ThemeCategory
 )
 
 data class ParsedThemeBundle(
@@ -501,7 +498,11 @@ class ThemeRepository private constructor(private val context: Context) {
         if (numId != null && numId in 1..12) {
             return ThemeCategory.BORNO_GRADIENT
         }
-        return ThemeCategory.BORNO_COLORS
+        val solid = rich?.background?.solidColor
+        val dark = solid != null && runCatching {
+            ThemeColorUtils.isColorDark(ThemeColorUtils.parseHexColor(solid))
+        }.getOrDefault(false)
+        return if (dark) ThemeCategory.DEEP else ThemeCategory.PASTELS
     }
 
     private fun saveBackgroundImage(ctx: Context?, base64: String): String? {

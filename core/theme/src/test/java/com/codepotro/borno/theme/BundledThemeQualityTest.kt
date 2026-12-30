@@ -3,6 +3,7 @@ package com.codepotro.borno.theme
 import androidx.compose.ui.graphics.Color
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -112,11 +113,12 @@ class BundledThemeQualityTest {
         val themes = root.getValue("themes").jsonArray
 
         fun stopsOf(obj: JsonObject, owner: String): List<Color> {
-            val gradient = obj["gradient"]?.jsonObject
+            val gradient = obj["gradient"] as? JsonObject
             if (gradient != null && gradient["colors"] != null) {
                 return gradient.getValue("colors").jsonArray.map { color(it.jsonPrimitive.content, owner) }
             }
-            val solid = obj["solidColor"]?.jsonPrimitive?.content ?: obj.getValue("background").jsonPrimitive.content
+            val solid = (obj["solidColor"] as? JsonPrimitive)?.content
+                ?: obj.getValue("background").jsonPrimitive.content
             return listOf(color(solid, owner))
         }
 
