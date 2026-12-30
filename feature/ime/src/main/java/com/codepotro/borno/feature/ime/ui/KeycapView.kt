@@ -40,6 +40,10 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
@@ -248,6 +252,17 @@ fun KeycapView(
             .onGloballyPositioned { coords ->
                 keyCoordinates = coords
                 onKeyPositioned(key, coords)
+            }
+            .semantics {
+                role = Role.Button
+                if (isInteractive) {
+                    onClick {
+                        val k = currentKey.value
+                        currentOnKeyPress.value(k)
+                        currentOnTap.value(k)
+                        true
+                    }
+                }
             }
             .pointerInput(isInteractive) {
                     if (!isInteractive) return@pointerInput
