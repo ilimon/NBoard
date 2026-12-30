@@ -124,20 +124,6 @@ internal object ColorHsvUtils {
     }
 }
 
-private val CuratedColorSwatches = listOf(
-    // Dark & Slate Neutrals
-    Color(0xFF000000), Color(0xFF121316), Color(0xFF1B1B1F), Color(0xFF212328),
-    Color(0xFF2C2C30), Color(0xFF38383F), Color(0xFF424242), Color(0xFF6B7280),
-    // Light & Crisp Neutrals
-    Color(0xFFFFFFFF), Color(0xFFF4F6F9), Color(0xFFEBEEF2), Color(0xFFDCE0E6),
-    Color(0xFFE3E2E6), Color(0xFF9EABC0), Color(0xFF1C1C1E), Color(0xFF04294E),
-    // Vibrant Accents & Borno Classics
-    Color(0xFF4999FD), Color(0xFF2563EB), Color(0xFF0284C7), Color(0xFF06B6D4),
-    Color(0xFF6366F1), Color(0xFF8B5CF6), Color(0xFFEC4899), Color(0xFFF43F5E),
-    Color(0xFFEF4444), Color(0xFFFF5722), Color(0xFFF59E0B), Color(0xFF10B981),
-    Color(0xFF14B8A6), Color(0xFFA8C7FA), Color(0xFF38BDF8), Color(0xFFFDFE03)
-)
-
 internal fun formatColorHex(color: Color, allowAlpha: Boolean): String {
     val a = (color.alpha * 255f).roundToInt().coerceIn(0, 255)
     val r = (color.red * 255f).roundToInt().coerceIn(0, 255)
@@ -468,7 +454,7 @@ internal fun KiebordColorPickerSheet(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                CuratedColorSwatches.forEach { swatch ->
+                ThemeDesignerPalette.curatedSwatches.forEach { swatch ->
                     Box(
                         modifier = Modifier
                             .size(30.dp)
@@ -498,7 +484,7 @@ internal fun KiebordColorPickerSheet(
                     text = "Apply Color",
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
-                    color = if (colors.isDark) Color(0xFF0F141C) else Color.White
+                    color = colors.onAccent
                 )
             }
 
@@ -511,7 +497,7 @@ internal fun KiebordColorPickerSheet(
                     .height(48.dp),
                 shape = RoundedCornerShape(20.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = if (colors.isDark) Color(0xFF2C2C32) else Color(0xFFE0E2EC),
+                    containerColor = if (colors.isDark) ThemeDesignerPalette.pickerSurfaceDark else ThemeDesignerPalette.pickerSurfaceLight,
                     contentColor = colors.textPrimary
                 )
             ) {
@@ -525,16 +511,6 @@ internal fun KiebordColorPickerSheet(
         }
     }
 }
-
-private val HueWheelColors = listOf(
-    Color(0xFFFF0000),
-    Color(0xFFFFFF00),
-    Color(0xFF00FF00),
-    Color(0xFF00FFFF),
-    Color(0xFF0000FF),
-    Color(0xFFFF00FF),
-    Color(0xFFFF0000)
-)
 
 @Composable
 private fun HsvColorWheel(
@@ -579,7 +555,7 @@ private fun HsvColorWheel(
         val wheelCenter = center
 
         drawCircle(
-            brush = Brush.sweepGradient(HueWheelColors, center = wheelCenter),
+            brush = Brush.sweepGradient(ThemeDesignerPalette.hueWheel, center = wheelCenter),
             radius = radius,
             center = wheelCenter
         )
