@@ -1,13 +1,12 @@
 # NBoard Plus design system: "Kagoj"
 
 `tokens.json` is the only source of values. Run `python3 design/build.py` after
-editing it; never edit generated files. It writes `docs/tokens.css` (consumed by
-the landing page `docs/index.html`) and `core/theme/.../DesignTokens.kt` (brand
-colours consumed by `BrandColors`). `--check` verifies contrast and stale
+editing it; never edit generated files. It writes
+`core/theme/.../DesignTokens.kt` (brand colours consumed by `BrandColors`). `--check` verifies contrast and stale
 output; CI runs it in `guard.yml`.
 
 ## Scope
-App settings UI, onboarding, keyboard chrome defaults, landing page, README and store art. User-selectable keyboard themes keep their own palettes; their names, previews and containers follow this system. SVG brand art uses the `brand` colours only.
+App settings UI, onboarding, keyboard chrome defaults, README and store art. The landing page (`docs/`) follows its own design in `docs/styles/` and `docs/scripts/`. User-selectable keyboard themes keep their own palettes; their names, previews and containers follow this system. SVG brand art uses the `brand` colours only.
 
 ## Principles
 - Paper and ink: calm surfaces, hairline borders, no decorative gradients or glow.
