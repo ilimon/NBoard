@@ -14,6 +14,8 @@ class NBoardSpellCheckerService : SpellCheckerService() {
     override fun createSession(): Session = EngineSession()
 
     private inner class EngineSession : Session() {
+        override fun onCreate() {}
+
         override fun onGetSuggestions(textInfo: TextInfo, suggestionsLimit: Int): SuggestionsInfo {
             val word = textInfo.text?.trim().orEmpty()
             if (word.isEmpty()) return SuggestionsInfo(0, emptyArray())
@@ -39,7 +41,7 @@ class NBoardSpellCheckerService : SpellCheckerService() {
 
         private fun resolveBaseLang(): String {
             val language = getSystemService(InputMethodManager::class.java)
-                ?.currentInputMethodSubtype?.locale?.language
+                ?.currentInputMethodSubtype?.locale
             return when {
                 language == null -> "bn"
                 language.startsWith("bn") -> "bn"
