@@ -46,6 +46,8 @@ import androidx.compose.ui.unit.sp
 import com.codepotro.borno.theme.KiebordTheme
 import com.codepotro.borno.theme.ThemeColorUtils
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.codepotro.borno.feature.ime.R
 
 @OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 @Composable
@@ -211,7 +213,7 @@ fun ExpandedSuggestionsPanelView(
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.KeyboardArrowUp,
-                        contentDescription = "Scroll Up",
+                        contentDescription = stringResource(R.string.sugg_scroll_up),
                         tint = actionKeyFg.copy(alpha = if (canScrollUp) 0.95f else 0.35f),
                         modifier = Modifier.size(actionIconSize)
                     )
@@ -236,7 +238,7 @@ fun ExpandedSuggestionsPanelView(
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.KeyboardArrowDown,
-                        contentDescription = "Scroll Down",
+                        contentDescription = stringResource(R.string.sugg_scroll_down),
                         tint = actionKeyFg.copy(alpha = if (canScrollDown) 0.95f else 0.35f),
                         modifier = Modifier.size(actionIconSize)
                     )
@@ -255,7 +257,7 @@ fun ExpandedSuggestionsPanelView(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Outlined.Backspace,
-                        contentDescription = "Delete",
+                        contentDescription = stringResource(R.string.common_delete),
                         tint = actionKeyFg,
                         modifier = Modifier.size(actionIconSize)
                     )
@@ -274,7 +276,7 @@ fun ExpandedSuggestionsPanelView(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Outlined.KeyboardReturn,
-                        contentDescription = "Enter",
+                        contentDescription = stringResource(R.string.common_enter),
                         tint = enterKeyFg,
                         modifier = Modifier.size(actionIconSize)
                     )

@@ -12,6 +12,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
+import com.codepotro.borno.feature.ime.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -26,7 +28,7 @@ fun ClipboardImage(file: File?, maxDim: Int, crop: Boolean, modifier: Modifier =
     if (bmp != null) {
         Image(
             bitmap = bmp,
-            contentDescription = "Screenshot",
+            contentDescription = stringResource(R.string.clip_screenshot),
             modifier = modifier,
             contentScale = if (crop) ContentScale.Crop else ContentScale.Fit
         )

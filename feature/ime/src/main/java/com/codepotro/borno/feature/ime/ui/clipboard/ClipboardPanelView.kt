@@ -69,6 +69,8 @@ import java.io.File
 import com.codepotro.borno.theme.effectivePanelForeground
 import com.codepotro.borno.theme.effectiveToolbarChipBackground
 import com.codepotro.borno.theme.effectiveToolbarChipForeground
+import androidx.compose.ui.res.stringResource
+import com.codepotro.borno.feature.ime.R
 
 private enum class ClipboardFilter {
     ALL,
@@ -158,7 +160,7 @@ fun ClipboardPanelView(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                        contentDescription = "Back",
+                        contentDescription = stringResource(R.string.common_back),
                         tint = panelFg,
                         modifier = Modifier.size(if (isCompact) 18.dp else 20.dp)
                     )
@@ -167,7 +169,7 @@ fun ClipboardPanelView(
                 Spacer(modifier = Modifier.width(if (isCompact) 6.dp else 10.dp))
 
                 Text(
-                    text = "Clipboard",
+                    text = stringResource(R.string.clip_title),
                     color = panelFg,
                     fontSize = headerTitleSize,
                     fontWeight = FontWeight.SemiBold,
@@ -210,7 +212,7 @@ fun ClipboardPanelView(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "All",
+                            text = stringResource(R.string.clip_filter_all),
                             fontSize = pillFontSize,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
@@ -243,7 +245,7 @@ fun ClipboardPanelView(
                                 )
                             }
                             Text(
-                                text = "Pinned",
+                                text = stringResource(R.string.clip_filter_pinned),
                                 fontSize = pillFontSize,
                                 fontWeight = FontWeight.SemiBold,
                                 maxLines = 1,
@@ -273,7 +275,7 @@ fun ClipboardPanelView(
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Edit,
-                        contentDescription = "Clipboard settings",
+                        contentDescription = stringResource(R.string.clip_settings),
                         tint = panelFg,
                         modifier = Modifier.size(if (isCompact) 16.dp else 18.dp)
                     )
@@ -294,14 +296,14 @@ fun ClipboardPanelView(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Allow photo access to show your screenshots here",
+                        text = stringResource(R.string.clip_allow_photo),
                         color = colorScheme.keyForeground.copy(alpha = 0.8f),
                         fontSize = 12.sp,
                         modifier = Modifier.weight(1f)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Allow",
+                        text = stringResource(R.string.common_allow),
                         color = colorScheme.accentColor,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold
@@ -318,7 +320,7 @@ fun ClipboardPanelView(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Copied text and screenshots will appear here",
+                        text = stringResource(R.string.clip_empty),
                         color = panelFg.copy(alpha = 0.55f),
                         fontSize = 14.sp
                     )
@@ -331,7 +333,7 @@ fun ClipboardPanelView(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "No pinned clips yet",
+                        text = stringResource(R.string.clip_empty_pinned),
                         color = panelFg.copy(alpha = 0.55f),
                         fontSize = 14.sp
                     )
@@ -386,7 +388,7 @@ fun ClipboardPanelView(
                         if (currentFilter == ClipboardFilter.ALL && recentClips.isNotEmpty()) {
                             item(key = "header_recent", span = StaggeredGridItemSpan.FullLine) {
                                 Text(
-                                    text = "Recent",
+                                    text = stringResource(R.string.clip_filter_recent),
                                     color = panelFg.copy(alpha = 0.65f),
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold,
@@ -409,7 +411,7 @@ fun ClipboardPanelView(
                         if (pinnedClips.isNotEmpty()) {
                             item(key = "header_pinned", span = StaggeredGridItemSpan.FullLine) {
                                 Text(
-                                    text = "Pinned",
+                                    text = stringResource(R.string.clip_filter_pinned),
                                     color = colorScheme.accentColor,
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold,
@@ -499,7 +501,7 @@ fun ClipboardPanelView(
                             if (entry.isOtp) {
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Text(
-                                    text = "OTP Code",
+                                    text = stringResource(R.string.clip_otp_code),
                                     color = colorScheme.accentColor,
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.SemiBold
@@ -544,7 +546,7 @@ fun ClipboardPanelView(
                                 )
                                 Spacer(modifier = Modifier.width(if (isCompact) 4.dp else 6.dp))
                                 Text(
-                                    text = "Paste",
+                                    text = stringResource(R.string.common_paste),
                                     fontSize = actionFontSize,
                                     fontWeight = FontWeight.SemiBold,
                                     maxLines = 1,
@@ -585,7 +587,7 @@ fun ClipboardPanelView(
                                     )
                                     Spacer(modifier = Modifier.width(if (isCompact) 4.dp else 6.dp))
                                     Text(
-                                        text = "Edit",
+                                        text = stringResource(R.string.clip_edit),
                                         fontSize = actionFontSize,
                                         fontWeight = FontWeight.SemiBold,
                                         maxLines = 1,
@@ -666,7 +668,7 @@ fun ClipboardPanelView(
                                 )
                                 Spacer(modifier = Modifier.width(if (isCompact) 4.dp else 6.dp))
                                 Text(
-                                    text = "Delete",
+                                    text = stringResource(R.string.common_delete),
                                     fontSize = actionFontSize,
                                     fontWeight = FontWeight.SemiBold,
                                     maxLines = 1,
@@ -771,7 +773,7 @@ private fun ClipboardCard(
                     .padding(horizontal = 6.dp, vertical = 2.dp)
             ) {
                 Text(
-                    text = "OTP",
+                    text = stringResource(R.string.clip_otp),
                     color = colorScheme.accentColor,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold

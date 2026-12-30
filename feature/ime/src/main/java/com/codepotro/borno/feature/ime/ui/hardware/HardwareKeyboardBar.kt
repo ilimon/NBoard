@@ -37,6 +37,8 @@ import com.codepotro.borno.feature.ime.ui.suggestion.SuggestionStripView
 import com.codepotro.borno.theme.KiebordTheme
 import com.codepotro.borno.theme.effectiveToolbarBackground
 import com.codepotro.borno.theme.effectiveToolbarForeground
+import androidx.compose.ui.res.stringResource
+import com.codepotro.borno.feature.ime.R
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -129,7 +131,7 @@ fun HardwareKeyboardBar(
             ) {
                 Icon(
                     imageVector = Icons.Outlined.Keyboard,
-                    contentDescription = "Show on-screen keyboard",
+                    contentDescription = stringResource(R.string.hw_show_onscreen),
                     tint = fgColor.copy(alpha = 0.82f),
                     modifier = Modifier.size(18.dp)
                 )

@@ -70,6 +70,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
+import androidx.compose.ui.res.stringResource
 import com.codepotro.borno.feature.ime.R
 import com.codepotro.borno.theme.KiebordTheme
 import com.codepotro.borno.theme.ThemeColorUtils
@@ -114,28 +115,26 @@ fun ToolsDrawerView(
     val currentHoveredToolbarAction by rememberUpdatedState(hoveredToolbarAction)
     val currentHoveredDrawerAction by rememberUpdatedState(hoveredDrawerAction)
 
-    val allToolsMap = remember {
-        mapOf(
-            ToolbarAction.TEXT_EDIT to DrawerTool(ToolbarAction.TEXT_EDIT, iconResId = R.drawable.ic_text_edit, label = "Text editing"),
-            ToolbarAction.CLIPBOARD to DrawerTool(ToolbarAction.CLIPBOARD, icon = Icons.AutoMirrored.Outlined.Assignment, label = "Clipboard"),
-            ToolbarAction.THEME_TOGGLE to DrawerTool(ToolbarAction.THEME_TOGGLE, icon = Icons.Outlined.Palette, label = "Theme"),
-            ToolbarAction.RESIZER to DrawerTool(ToolbarAction.RESIZER, iconResId = R.drawable.ic_resize, label = "Resize"),
-            ToolbarAction.FLOATING to DrawerTool(ToolbarAction.FLOATING, iconResId = R.drawable.ic_floating_keyboard, label = "Floating"),
-            ToolbarAction.NUMBER_ROW_TOGGLE to DrawerTool(ToolbarAction.NUMBER_ROW_TOGGLE, icon = Icons.Filled.Pin, label = "Number row"),
-            ToolbarAction.SECONDARY_KEYS_TOGGLE to DrawerTool(ToolbarAction.SECONDARY_KEYS_TOGGLE, iconResId = R.drawable.ic_key_hints, label = "Key hints"),
-            ToolbarAction.KEY_POPUP_TOGGLE to DrawerTool(ToolbarAction.KEY_POPUP_TOGGLE, iconResId = R.drawable.ic_key_popup, label = "Key popup"),
-            ToolbarAction.EMOJI to DrawerTool(ToolbarAction.EMOJI, icon = Icons.Outlined.Mood, label = "Emoji"),
-            ToolbarAction.ONE_HANDED to DrawerTool(ToolbarAction.ONE_HANDED, iconResId = R.drawable.ic_one_handed, label = "One-handed"),
-            ToolbarAction.SETTINGS to DrawerTool(ToolbarAction.SETTINGS, icon = Icons.Filled.Settings, label = "Settings"),
-            ToolbarAction.TRADITIONAL_MODE to DrawerTool(ToolbarAction.TRADITIONAL_MODE, iconResId = R.drawable.ic_traditional, label = "Traditional"),
-            ToolbarAction.UNDO to DrawerTool(ToolbarAction.UNDO, iconResId = R.drawable.ic_undo, label = "Undo"),
-            ToolbarAction.REDO to DrawerTool(ToolbarAction.REDO, iconResId = R.drawable.ic_redo, label = "Redo"),
-            ToolbarAction.NUMBER_PAD to DrawerTool(ToolbarAction.NUMBER_PAD, icon = Icons.Outlined.Dialpad, label = "Number Pad"),
-            ToolbarAction.EMOJI_ROW_TOGGLE to DrawerTool(ToolbarAction.EMOJI_ROW_TOGGLE, icon = Icons.Outlined.Mood, label = "Emoji row"),
-            ToolbarAction.TRANSLATE to DrawerTool(ToolbarAction.TRANSLATE, icon = Icons.Outlined.Translate, label = "Translate"),
-            ToolbarAction.SHARE_BORNO to DrawerTool(ToolbarAction.SHARE_BORNO, icon = Icons.Outlined.Share, label = "Share Borno")
-        )
-    }
+    val allToolsMap = mapOf(
+            ToolbarAction.TEXT_EDIT to DrawerTool(ToolbarAction.TEXT_EDIT, iconResId = R.drawable.ic_text_edit, label = stringResource(R.string.tool_text_editing)),
+            ToolbarAction.CLIPBOARD to DrawerTool(ToolbarAction.CLIPBOARD, icon = Icons.AutoMirrored.Outlined.Assignment, label = stringResource(R.string.tool_clipboard)),
+            ToolbarAction.THEME_TOGGLE to DrawerTool(ToolbarAction.THEME_TOGGLE, icon = Icons.Outlined.Palette, label = stringResource(R.string.tool_theme)),
+            ToolbarAction.RESIZER to DrawerTool(ToolbarAction.RESIZER, iconResId = R.drawable.ic_resize, label = stringResource(R.string.tool_resize)),
+            ToolbarAction.FLOATING to DrawerTool(ToolbarAction.FLOATING, iconResId = R.drawable.ic_floating_keyboard, label = stringResource(R.string.tool_floating)),
+            ToolbarAction.NUMBER_ROW_TOGGLE to DrawerTool(ToolbarAction.NUMBER_ROW_TOGGLE, icon = Icons.Filled.Pin, label = stringResource(R.string.tool_number_row)),
+            ToolbarAction.SECONDARY_KEYS_TOGGLE to DrawerTool(ToolbarAction.SECONDARY_KEYS_TOGGLE, iconResId = R.drawable.ic_key_hints, label = stringResource(R.string.tool_key_hints)),
+            ToolbarAction.KEY_POPUP_TOGGLE to DrawerTool(ToolbarAction.KEY_POPUP_TOGGLE, iconResId = R.drawable.ic_key_popup, label = stringResource(R.string.tool_key_popup)),
+            ToolbarAction.EMOJI to DrawerTool(ToolbarAction.EMOJI, icon = Icons.Outlined.Mood, label = stringResource(R.string.key_emoji)),
+            ToolbarAction.ONE_HANDED to DrawerTool(ToolbarAction.ONE_HANDED, iconResId = R.drawable.ic_one_handed, label = stringResource(R.string.tool_one_handed)),
+            ToolbarAction.SETTINGS to DrawerTool(ToolbarAction.SETTINGS, icon = Icons.Filled.Settings, label = stringResource(R.string.common_settings)),
+            ToolbarAction.TRADITIONAL_MODE to DrawerTool(ToolbarAction.TRADITIONAL_MODE, iconResId = R.drawable.ic_traditional, label = stringResource(R.string.tool_traditional)),
+            ToolbarAction.UNDO to DrawerTool(ToolbarAction.UNDO, iconResId = R.drawable.ic_undo, label = stringResource(R.string.common_undo)),
+            ToolbarAction.REDO to DrawerTool(ToolbarAction.REDO, iconResId = R.drawable.ic_redo, label = stringResource(R.string.common_redo)),
+            ToolbarAction.NUMBER_PAD to DrawerTool(ToolbarAction.NUMBER_PAD, icon = Icons.Outlined.Dialpad, label = stringResource(R.string.tool_number_pad)),
+            ToolbarAction.EMOJI_ROW_TOGGLE to DrawerTool(ToolbarAction.EMOJI_ROW_TOGGLE, icon = Icons.Outlined.Mood, label = stringResource(R.string.tool_emoji_row)),
+            ToolbarAction.TRANSLATE to DrawerTool(ToolbarAction.TRANSLATE, icon = Icons.Outlined.Translate, label = stringResource(R.string.tool_translate)),
+            ToolbarAction.SHARE_BORNO to DrawerTool(ToolbarAction.SHARE_BORNO, icon = Icons.Outlined.Share, label = stringResource(R.string.tool_share_borno))
+    )
 
     var draggingAction by remember { mutableStateOf<ToolbarAction?>(null) }
     var dragStartIndex by remember { mutableIntStateOf(0) }
@@ -175,14 +174,28 @@ fun ToolsDrawerView(
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = "Hold and drag to customize",
+                text = stringResource(R.string.tools_hint),
                 color = colorScheme.keyForeground.copy(alpha = 0.6f),
                 fontSize = (11.5f * scaleFactor).coerceIn(9f, 12f).sp,
                 fontWeight = FontWeight.Normal
             )
         }
 
-        BoxWithConstraints(
+        if (drawerTools.isEmpty()) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 24.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = stringResource(R.string.tools_empty),
+                    color = colorScheme.keyForeground.copy(alpha = 0.6f),
+                    fontSize = (12 * scaleFactor).coerceIn(9f, 13f).sp,
+                    textAlign = TextAlign.Center
+                )
+            }
+        } else BoxWithConstraints(
             modifier = Modifier.fillMaxWidth()
         ) {
             val totalWidth = maxWidth
@@ -448,7 +461,7 @@ private fun ToolGridItem(
 
         // Label below the tile
         Text(
-            text = if (isHovered) "Swap" else tool.label,
+            text = if (isHovered) stringResource(R.string.common_swap) else tool.label,
             color = optionLabelColor,
             fontSize = (11 * scaleFactor).coerceIn(8.5f, 12f).sp,
             lineHeight = (13 * scaleFactor).coerceIn(10f, 14f).sp,

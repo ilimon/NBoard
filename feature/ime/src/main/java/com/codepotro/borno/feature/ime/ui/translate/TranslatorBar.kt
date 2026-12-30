@@ -50,6 +50,8 @@ import com.codepotro.borno.feature.ime.translate.TranslatorLanguage
 import com.codepotro.borno.feature.ime.translate.TranslatorSettings
 import com.codepotro.borno.theme.KiebordTheme
 import kotlinx.coroutines.delay
+import androidx.compose.ui.res.stringResource
+import com.codepotro.borno.feature.ime.R
 
 /** How long the person must stop typing before an online translation request is sent. */
 internal const val TRANSLATE_PAUSE_MS = 400L
@@ -160,17 +162,17 @@ fun TranslatorBar(
                     languageVersion++
                 },
                 contentAlignment = Alignment.Center
-            ) { Icon(Icons.Outlined.SwapHoriz, contentDescription = "Swap", tint = fg, modifier = Modifier.size(20.dp)) }
+            ) { Icon(Icons.Outlined.SwapHoriz, contentDescription = stringResource(R.string.common_swap), tint = fg, modifier = Modifier.size(20.dp)) }
             LangChip(target.englishName, fg) { picking = if (picking == "target") null else "target" }
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier.size(32.dp).clip(CircleShape).clickable { onOpenSettings() },
                     contentAlignment = Alignment.Center
-                ) { Icon(Icons.Outlined.Settings, contentDescription = "Translator settings", tint = fg.copy(alpha = 0.8f), modifier = Modifier.size(20.dp)) }
+                ) { Icon(Icons.Outlined.Settings, contentDescription = stringResource(R.string.tr_settings), tint = fg.copy(alpha = 0.8f), modifier = Modifier.size(20.dp)) }
                 Box(
                     modifier = Modifier.size(32.dp).clip(CircleShape).clickable { onClose() },
                     contentAlignment = Alignment.Center
-                ) { Icon(Icons.Outlined.Close, contentDescription = "Close", tint = fg, modifier = Modifier.size(20.dp)) }
+                ) { Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.common_close), tint = fg, modifier = Modifier.size(20.dp)) }
             }
         }
 

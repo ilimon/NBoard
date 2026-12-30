@@ -56,6 +56,7 @@ import com.codepotro.borno.theme.KeyboardColorScheme
 import com.codepotro.borno.theme.KiebordTheme
 import com.codepotro.borno.theme.ResolvedKeyVisual
 import com.codepotro.borno.theme.ThemeColorUtils
+import androidx.compose.ui.res.stringResource
 
 /**
  * Attaches Back-to-Keyboard and Emoji Search buttons to the category tab row
@@ -104,7 +105,7 @@ private fun attachHeaderControls(
         val backBtn = ImageView(context).apply {
             setImageResource(R.drawable.ic_emoji_arrow_back)
             imageTintList = ColorStateList.valueOf(navIconColor)
-            contentDescription = "Back to keyboard"
+            contentDescription = stringResource(R.string.emoji_back_to_keyboard)
             scaleType = ImageView.ScaleType.CENTER_INSIDE
             setPadding(iconPadPx, iconPadPx, iconPadPx, iconPadPx)
             if (selectableBackgroundRes != 0) {
@@ -120,7 +121,7 @@ private fun attachHeaderControls(
         val searchBtn = ImageView(context).apply {
             setImageResource(R.drawable.ic_emoji_search)
             imageTintList = ColorStateList.valueOf(navIconColor)
-            contentDescription = "Search emojis"
+            contentDescription = stringResource(R.string.emoji_search)
             scaleType = ImageView.ScaleType.CENTER_INSIDE
             setPadding(iconPadPx, iconPadPx, iconPadPx, iconPadPx)
             if (selectableBackgroundRes != 0) {
@@ -335,7 +336,7 @@ fun EmojiPanelView(
                 modifier = Modifier.width(64.dp)
             ) {
                 Text(
-                    text = "ABC",
+                    text = stringResource(R.string.emoji_abc),
                     color = abcFg,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold
@@ -371,7 +372,7 @@ fun EmojiPanelView(
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Outlined.Backspace,
-                    contentDescription = "Backspace",
+                    contentDescription = stringResource(R.string.key_backspace),
                     tint = deleteFg,
                     modifier = Modifier.size(22.dp)
                 )
