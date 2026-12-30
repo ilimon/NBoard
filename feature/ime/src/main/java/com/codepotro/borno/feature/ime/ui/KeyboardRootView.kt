@@ -308,6 +308,7 @@ fun KeyboardRootView(
     onOpenLanguagesSettings: () -> Unit = {},
     onOpenInputMethodPicker: () -> Unit = {},
     gestureTypingEnabled: Boolean = true,
+    splitKeyboardEnabled: Boolean = false,
     showGestureTrail: Boolean = true,
     longPressDelayMs: Long = 300L,
     longPressPrimaryShortcutsEnabled: Boolean = true,
@@ -910,6 +911,7 @@ fun KeyboardRootView(
 
     val isQwertyBasedLayout = displayLayout.isQwertyBased()
     val isEffectiveGestureTypingEnabled = gestureTypingEnabled && isQwertyBasedLayout
+    val isSplitKeyboardActive = splitKeyboardEnabled && LocalConfiguration.current.screenWidthDp >= 600
 
     val extractCentroids: (LayoutCoordinates) -> Pair<List<KeyCentroid>, Float> = { rCoords ->
         val centroids = mutableListOf<KeyCentroid>()
@@ -2303,8 +2305,12 @@ fun KeyboardRootView(
                             )
                         }
 
+                        val splitAt = row.keys.size / 2
                         var charIdx = 0
                         row.keys.forEachIndexed { keyIndex, key ->
+                            if (isSplitKeyboardActive && row.keys.size > 1 && keyIndex == splitAt) {
+                                Spacer(modifier = Modifier.weight(SPLIT_GAP_WEIGHT).fillMaxHeight())
+                            }
                             val effectiveKey = resolveEffectiveKey(
                                 key = key,
                                 displayLayout = displayLayout,
@@ -4127,3 +4133,4 @@ private fun ScrollableOperatorKey(
     }
 }
 
+private const val SPLIT_GAP_WEIGHT = 2f

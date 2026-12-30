@@ -1115,6 +1115,7 @@ class KiebordService : InputMethodService() {
                     onGestureCommit = ::handleGestureCommit,
                     onGestureLivePredict = ::predictLiveGestureCandidate,
                     gestureTypingEnabled = preferencesState.gestureTypingEnabled && activeLayout.isQwertyBased(),
+                    splitKeyboardEnabled = preferencesState.splitKeyboardEnabled,
                     showGestureTrail = preferencesState.showGestureTrail,
                     longPressDelayMs = preferencesState.longPressDelayMs.toLong(),
                     longPressPrimaryShortcutsEnabled = preferencesState.longPressPrimaryShortcutsEnabled,

@@ -219,6 +219,7 @@ class KiebordPreferencesRepository private constructor(
         val LEARNED_WORDS_ENABLED = booleanPreferencesKey("pref_learned_words_enabled")
         val LEARNED_WORDS_MIN_OCCURRENCES = intPreferencesKey("pref_learned_words_min_occurrences")
         val GESTURE_TYPING_ENABLED = booleanPreferencesKey("pref_gesture_typing_enabled")
+        val SPLIT_KEYBOARD_ENABLED = booleanPreferencesKey("pref_split_keyboard_enabled")
         val SHOW_GESTURE_TRAIL = booleanPreferencesKey("pref_show_gesture_trail")
         val AUTO_CAPITALIZATION = booleanPreferencesKey("pref_auto_capitalization")
         val DOUBLE_SPACE_PERIOD = booleanPreferencesKey("pref_double_space_period")
@@ -348,6 +349,7 @@ class KiebordPreferencesRepository private constructor(
                         KiebordPreferences.MAX_LEARNED_WORDS_OCCURRENCES
                     ),
                 gestureTypingEnabled = prefs[PreferencesKeys.GESTURE_TYPING_ENABLED] ?: false,
+                splitKeyboardEnabled = prefs[PreferencesKeys.SPLIT_KEYBOARD_ENABLED] ?: false,
                 showGestureTrail = prefs[PreferencesKeys.SHOW_GESTURE_TRAIL] ?: true,
                 autoCapitalization = prefs[PreferencesKeys.AUTO_CAPITALIZATION] ?: true,
                 doubleSpacePeriod = prefs[PreferencesKeys.DOUBLE_SPACE_PERIOD] ?: true,
@@ -753,6 +755,10 @@ class KiebordPreferencesRepository private constructor(
 
     suspend fun updateGestureTypingEnabled(enabled: Boolean) {
         context.kiebordDataStore.edit { it[PreferencesKeys.GESTURE_TYPING_ENABLED] = enabled }
+    }
+
+    suspend fun updateSplitKeyboardEnabled(enabled: Boolean) {
+        context.kiebordDataStore.edit { it[PreferencesKeys.SPLIT_KEYBOARD_ENABLED] = enabled }
     }
 
     suspend fun updateShowGestureTrail(enabled: Boolean) {
