@@ -282,7 +282,7 @@ class BundledThemeQualityTest {
                 "catalog: $id has unknown category $category")
             categories += category
         }
-        assetIds.forEach { check(it in seen, "catalog: asset theme $id missing from catalog") }
+        assetIds.forEach { check(it in seen, "catalog: asset theme $it missing from catalog") }
         // CUSTOM is user-imported only; every other category needs a bundled theme.
         ThemeCategory.entries.filter { it != ThemeCategory.CUSTOM }.forEach {
             check(it.name in categories, "catalog: category ${it.name} has no theme")
