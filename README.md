@@ -87,7 +87,7 @@ See [`FORK.md`](FORK.md) for the complete fork history, backport candidates, and
 
 Download the latest signed build from the **[Releases page](https://github.com/ilimon/NBoard/releases/latest)**.
 
-The v1.5.0 release includes Full and Lite editions, each available for:
+The latest release includes Full and Lite editions, each available for:
 - `arm64-v8a` — modern 64-bit devices (recommended)
 - `armeabi-v7a` — older 32-bit devices
 
@@ -123,15 +123,19 @@ Colon-formatted fingerprint:
 
 ## APK Size & Build Editions
 
-Both editions are built as per-ABI APKs. **Full** includes ML Kit and
-Bergamot translation support. **Lite** omits both optional translation engines
-and keeps online translation options. The editions share an application ID and
-version code; install only one at a time.
+Three build editions share one codebase, selected with `-Pedition`:
 
-Build either edition from source with
-`./gradlew -Pedition=full assembleRelease` or
-`./gradlew -Pedition=lite assembleRelease`. The `medium` edition remains
-available for development builds.
+| Edition | On-device translation | Published as a release |
+| :--- | :--- | :--- |
+| **Full** | ML Kit + Bergamot (all features) | Yes |
+| **Medium** | Bergamot only | No — development builds |
+| **Lite** | Neither; online translation options remain | Yes |
+
+Every edition is built as per-ABI APKs (`arm64-v8a`, `armeabi-v7a`) and all
+editions share one application ID and version code — install only one at a time.
+
+Build any edition from source with `./gradlew -Pedition=full assembleRelease`,
+`-Pedition=medium`, or `-Pedition=lite`.
 
 ---
 

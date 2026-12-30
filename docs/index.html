@@ -84,6 +84,7 @@
   .privacy li { margin-bottom: var(--space-sm); }
 
   .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); margin: var(--space-lg) 0; }
+  .dl-grid.three { grid-template-columns: repeat(3, 1fr); }
   .dl-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-lg); }
   .dl-card h3 { font-size: 14px; font-weight: 600; margin-bottom: var(--space-xs); }
   .dl-card a { font-size: 13px; }
@@ -106,7 +107,7 @@
     .hero { grid-template-columns: 1fr; }
     .hero h1 { font-size: 28px; line-height: 36px; }
     nav a { margin-left: var(--space-md); }
-    .themes, .dl-grid { grid-template-columns: 1fr; }
+    .themes, .dl-grid, .dl-grid.three { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -121,6 +122,7 @@
     <nav aria-label="Main navigation">
       <a href="#features">Features</a>
       <a href="#themes">Themes</a>
+      <a href="#database">Data</a>
       <a href="#privacy">Privacy</a>
       <a href="#download">Download</a>
       <a href="https://github.com/ilimon/NBoard">Source</a>
@@ -205,6 +207,16 @@
     </div>
   </section>
 
+  <section id="database">
+    <h2>Your words never leave the device</h2>
+    <p class="muted" style="margin-bottom: var(--space-lg);">Suggestions, next-word predictions and transliteration all run on-device, powered by the Rust borno-engine. The dictionary data ships inside the app — there is no account, no sync and no upload.</p>
+    <div class="features">
+      <div class="card"><h3>Bangla + English dictionaries</h3><p>Bundled <code>bn.dict</code> (~900 KB) and <code>en.dict</code> (~3.3 MB) word lists, loaded into on-device tries for suggestions and predictions.</p></div>
+      <div class="card"><h3>Six language packs</h3><p><code>.bornolang</code> packs for Bangla (Akkhor, InScript, Khipro, National Plus, Unijoy) and Turkish, bundled with the app and distributed with SHA-256 hashes.</p></div>
+      <div class="card"><h3>Fully offline</h3><p>Typing, suggestions and predictions work without internet. The only optional network features — translation and language-pack downloads — are triggered by you.</p></div>
+    </div>
+  </section>
+
   <section id="privacy">
     <div class="privacy">
       <h2>Privacy by default</h2>
@@ -220,11 +232,12 @@
   <section id="download">
     <h2>Download &amp; verify</h2>
     <p class="muted" style="font-size:16px;line-height:24px;">Grab the latest signed build from the <a href="https://github.com/ilimon/NBoard/releases/latest">Releases page</a>. Pick the edition and ABI that match your device.</p>
-    <div class="dl-grid">
-      <div class="dl-card"><h3>Full edition</h3><p class="muted">All features, incl. ML Kit and Bergamot translation</p><p style="margin-top:8px;"><a href="https://github.com/ilimon/NBoard/releases/latest">arm64-v8a</a> · <a href="https://github.com/ilimon/NBoard/releases/latest">armeabi-v7a</a></p></div>
-      <div class="dl-card"><h3>Lite edition</h3><p class="muted">Smaller install, core typing features</p><p style="margin-top:8px;"><a href="https://github.com/ilimon/NBoard/releases/latest">arm64-v8a</a> · <a href="https://github.com/ilimon/NBoard/releases/latest">armeabi-v7a</a></p></div>
+    <div class="dl-grid three">
+      <div class="dl-card"><h3>Full edition</h3><p class="muted">Everything: ML Kit + Bergamot on-device translation</p><p style="margin-top:8px;"><a href="https://github.com/ilimon/NBoard/releases/latest">arm64-v8a</a> · <a href="https://github.com/ilimon/NBoard/releases/latest">armeabi-v7a</a></p></div>
+      <div class="dl-card"><h3>Lite edition</h3><p class="muted">Smaller install; no on-device translation engines</p><p style="margin-top:8px;"><a href="https://github.com/ilimon/NBoard/releases/latest">arm64-v8a</a> · <a href="https://github.com/ilimon/NBoard/releases/latest">armeabi-v7a</a></p></div>
+      <div class="dl-card"><h3>Medium edition</h3><p class="muted">Development builds only (Bergamot, no ML Kit) — not published as a release</p><p style="margin-top:8px;"><a href="https://github.com/ilimon/NBoard#apk-size--build-editions">Build from source</a></p></div>
     </div>
-    <p class="muted"><strong>Which one?</strong> Most phones need <strong>arm64-v8a</strong>. Choose <strong>Lite</strong> for a smaller install, <strong>Full</strong> for all features. Full and Lite share one app ID — install only one edition.</p>
+    <p class="muted"><strong>Which one?</strong> Most phones need <strong>Full + arm64-v8a</strong>. Choose <strong>Lite</strong> for a smaller install. <strong>Medium</strong> is for development builds and is not published as a release. All editions share one app ID — install only one.</p>
     <p class="muted" style="margin-top: var(--space-lg);">Verify the signing certificate with <code>apksigner verify --print-certs</code>. Expected SHA-256 digest:</p>
     <p class="fingerprint">94:31:83:76:1F:A7:0D:F7:9C:67:00:A8:62:6A:F7:62:2C:20:63:7C:E0:92:6F:C4:FA:61:B7:CC:26:CD:4C:BE</p>
     <p class="muted">If your APK shows a different certificate, do not install it — <a href="https://github.com/ilimon/NBoard/issues">open an issue</a>.</p>
@@ -235,6 +248,7 @@
     <details><summary>Is it free?</summary><p class="muted">Yes. NBoard Plus is free and open source under GPL-3.0.</p></details>
     <details><summary>Does it collect my typing?</summary><p class="muted">No. There is no telemetry, and no network call happens without your explicit opt-in.</p></details>
     <details><summary>Which ABI should I pick?</summary><p class="muted">Most modern phones use arm64-v8a. Older devices may need armeabi-v7a.</p></details>
+    <details><summary>Where is my typing data stored?</summary><p class="muted">On your device only. Dictionaries ship with the app, suggestions are computed on-device, and no typed text is sent anywhere without your explicit opt-in.</p></details>
   </section>
 
   <footer>
