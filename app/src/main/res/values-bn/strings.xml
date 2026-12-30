@@ -61,14 +61,14 @@
     <string name="onb_enable_title">NBoard Plus সক্রিয় করুন</string>
     <string name="onb_enable_desc">কীবোর্ড সেবা চালু করতে আপনার ডিভাইসের ভাষা ও ইনপুট সেটিংস থেকে NBoard Plus চালু করুন।</string>
     <string name="onb_instructions">নির্দেশাবলী</string>
-    <string name="onb_enable_steps">১. নিচের বাটনে ট্যাপ করুন\n২. কীবোর্ড তালিকার 'NBoard Plus' খুঁজুন\n৩. সুইচ চালু করুন\n৪. এখানে ফিরে এসে চালিয়ে যান</string>
+    <string name="onb_enable_steps">১. নিচের বাটনে ট্যাপ করুন\n২. কীবোর্ড তালিকার \'NBoard Plus\' খুঁজুন\n৩. সুইচ চালু করুন\n৪. এখানে ফিরে এসে চালিয়ে যান</string>
     <string name="onb_enable_action">সেটিংসে সক্রিয় করুন</string>
     <string name="onb_enable_done">NBoard Plus সক্রিয় হয়েছে!</string>
     <string name="onb_status_enabled">সক্রিয় ✓</string>
     <string name="onb_status_pending">এখনও সক্রিয় নয়</string>
     <string name="onb_select_title">NBoard Plus নির্বাচন করুন</string>
     <string name="onb_select_desc">সব অ্যাপে টাইপ করতে NBoard Plus-কে সক্রিয় ইনপুট পদ্ধতি হিসেবে বেছে নিন।</string>
-    <string name="onb_select_steps">১. নিচের বাটনে ট্যাপ করুন\n২. তালিকা থেকে 'NBoard Plus' নির্বাচন করুন</string>
+    <string name="onb_select_steps">১. নিচের বাটনে ট্যাপ করুন\n২. তালিকা থেকে \'NBoard Plus\' নির্বাচন করুন</string>
     <string name="onb_select_action">ইনপুট পদ্ধতি বদলান</string>
     <string name="onb_select_done">NBoard Plus নির্বাচিত হয়েছে!</string>
     <string name="onb_status_selected">নির্বাচিত ✓</string>
@@ -80,8 +80,8 @@
     <string name="onb_skip">এড়িয়ে যান</string>
     <string name="onb_next">পরবর্তী</string>
     <string name="onb_layout_sub_en">জেশ্চার টাইপিংসহ স্ট্যান্ডার্ড ল্যাটিন লেআউট</string>
-    <string name="onb_layout_sub_swadhin">স্মার্ট ট্রান্সলিটারেশন: 'ami' -&gt; 'আমি'</string>
-    <string name="onb_layout_sub_borno">আসল বর্ন ফোনেটিক: 'ami' -&gt; 'আমি'</string>
+    <string name="onb_layout_sub_swadhin">স্মার্ট ট্রান্সলিটারেশন: \'ami\' -&gt; \'আমি\'</string>
+    <string name="onb_layout_sub_borno">আসল বর্ন ফোনেটিক: \'ami\' -&gt; \'আমি\'</string>
     <string name="onb_layout_sub_national">সরকারি জাতীয় মান বাংলা লেআউট</string>
     <string name="onb_layout_sub_avro">OmicronLab-এর জনপ্রিয় ফোনেটিক পার্সার</string>
     <string name="onb_layout_sub_easy">সহজ বর্ণানুক্রমিক লেআউট</string>

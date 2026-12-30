@@ -64,14 +64,14 @@
     <string name="onb_enable_title">Enable NBoard Plus</string>
     <string name="onb_enable_desc">Turn on NBoard Plus in your device language and input settings to activate keyboard services.</string>
     <string name="onb_instructions">Instructions</string>
-    <string name="onb_enable_steps">1. Tap the button below\n2. Find 'NBoard Plus' in the keyboard list\n3. Turn the switch on\n4. Return here to continue</string>
+    <string name="onb_enable_steps">1. Tap the button below\n2. Find \'NBoard Plus\' in the keyboard list\n3. Turn the switch on\n4. Return here to continue</string>
     <string name="onb_enable_action">Enable in Settings</string>
     <string name="onb_enable_done">NBoard Plus Enabled!</string>
     <string name="onb_status_enabled">Enabled ✓</string>
     <string name="onb_status_pending">Not enabled yet</string>
     <string name="onb_select_title">Select NBoard Plus</string>
     <string name="onb_select_desc">Choose NBoard Plus as your active input method so you can type in all your favorite apps.</string>
-    <string name="onb_select_steps">1. Tap the button below\n2. Select 'NBoard Plus' from the list</string>
+    <string name="onb_select_steps">1. Tap the button below\n2. Select \'NBoard Plus\' from the list</string>
     <string name="onb_select_action">Switch Input Method</string>
     <string name="onb_select_done">NBoard Plus Selected!</string>
     <string name="onb_status_selected">Selected ✓</string>
@@ -83,8 +83,8 @@
     <string name="onb_skip">Skip</string>
     <string name="onb_next">Next</string>
     <string name="onb_layout_sub_en">Standard Latin layout with gesture typing</string>
-    <string name="onb_layout_sub_swadhin">Smart transliteration: type 'ami' -&gt; 'আমি'</string>
-    <string name="onb_layout_sub_borno">Original Borno Phonetic: type 'ami' -&gt; 'আমি'</string>
+    <string name="onb_layout_sub_swadhin">Smart transliteration: type \'ami\' -&gt; \'আমি\'</string>
+    <string name="onb_layout_sub_borno">Original Borno Phonetic: type \'ami\' -&gt; \'আমি\'</string>
     <string name="onb_layout_sub_national">Official national standard Bengali layout</string>
     <string name="onb_layout_sub_avro">Popular phonetic parser by OmicronLab</string>
     <string name="onb_layout_sub_easy">Easy alphabetical layout</string>
