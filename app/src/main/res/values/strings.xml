@@ -31,4 +31,8 @@
     <string name="nav_personal_dictionary">Personal Dictionary</string>
     <string name="nav_backup_restore">Backup &amp; Restore</string>
     <string name="nav_about">About NBoard Plus</string>
+    <string name="back">Back</string>
+    <string name="state_on">On</string>
+    <string name="state_off">Off</string>
+    <string name="open_item">Open %1$s</string>
 </resources>

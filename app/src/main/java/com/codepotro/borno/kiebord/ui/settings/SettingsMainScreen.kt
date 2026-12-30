@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -113,7 +114,7 @@ fun SettingsMainScreen(
                             onClick = if (!isImeEnabled) onOpenSettings else onSwitchIme,
                             modifier = Modifier
                                 .weight(1f)
-                                .height(44.dp),
+                                .defaultMinSize(minHeight = 48.dp),
                             shape = CircleShape,
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = colors.warningBtnBg,
@@ -135,7 +136,7 @@ fun SettingsMainScreen(
 
                         Button(
                             onClick = { onNavigate(SettingsScreen.Onboarding) },
-                            modifier = Modifier.height(44.dp),
+                            modifier = Modifier.defaultMinSize(minHeight = 48.dp),
                             shape = CircleShape,
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = colors.warningSecondaryBtnBg,

@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.toggleable
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -50,6 +51,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -227,7 +233,7 @@ fun SettingsUnifiedTopBar(
         is SettingsScreen.VoiceTyping -> "Speech recognition & providers"
         is SettingsScreen.BackupRestore -> "Import, export & data migration"
         is SettingsScreen.About -> null
-        is SettingsScreen.Onboarding -> "Welcome to Kiebord"
+        is SettingsScreen.Onboarding -> "Welcome to NBoard Plus"
     }
 
     val isMain = screen == SettingsScreen.Main
@@ -259,20 +265,34 @@ fun SettingsUnifiedTopBar(
                     )
                 }
             } else {
+                val backLabel = stringResource(R.string.back)
                 Box(
                     modifier = Modifier
-                        .size(40.dp)
+                        .size(48.dp)
                         .clip(RoundedCornerShape(AppRadius.pill))
-                        .background(colors.iconBackground)
-                        .clickable(onClick = onBack),
+                        .clickable(
+                            onClickLabel = backLabel,
+                            role = Role.Button,
+                            onClick = onBack
+                        )
+                        .semantics { contentDescription = backLabel }
+                        .padding(4.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Back",
-                        tint = colors.textPrimary,
-                        modifier = Modifier.size(22.dp)
-                    )
+                    Box(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(RoundedCornerShape(AppRadius.pill))
+                            .background(colors.iconBackground),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = null,
+                            tint = colors.textPrimary,
+                            modifier = Modifier.size(22.dp)
+                        )
+                    }
                 }
             }
         }
@@ -605,10 +625,17 @@ fun SettingsNavigationItem(
     }
 
     val clickableRow: @Composable () -> Unit = {
+        val openLabel = stringResource(R.string.open_item, title)
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier)
+                .then(
+                    if (enabled) Modifier.clickable(
+                        onClickLabel = openLabel,
+                        role = Role.Button,
+                        onClick = onClick
+                    ) else Modifier
+                )
                 .then(if (!enabled) Modifier.alpha(0.5f) else Modifier)
         ) { row() }
     }
@@ -687,7 +714,7 @@ fun SettingsToggleItem(
                 Spacer(modifier = Modifier.width(Spacing.md))
                 Switch(
                     checked = checked,
-                    onCheckedChange = onCheckedChange,
+                    onCheckedChange = null,
                     enabled = enabled,
                     colors = SwitchDefaults.colors(
                         checkedThumbColor = Color.White,
@@ -702,10 +729,18 @@ fun SettingsToggleItem(
     }
 
     val clickableRow: @Composable () -> Unit = {
+        val stateLabel =
+            if (checked) stringResource(R.string.state_on) else stringResource(R.string.state_off)
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .then(if (enabled) Modifier.clickable { onCheckedChange(!checked) } else Modifier)
+                .toggleable(
+                    value = checked,
+                    enabled = enabled,
+                    role = Role.Switch,
+                    onValueChange = onCheckedChange
+                )
+                .semantics { stateDescription = stateLabel }
                 .then(if (!enabled) Modifier.alpha(0.5f) else Modifier)
         ) { row() }
     }

@@ -28,4 +28,8 @@
     <string name="nav_personal_dictionary">ব্যক্তিগত অভিধান</string>
     <string name="nav_backup_restore">ব্যাকআপ ও রিস্টোর</string>
     <string name="nav_about">NBoard Plus সম্পর্কে</string>
+    <string name="back">পিছনে</string>
+    <string name="state_on">চালু</string>
+    <string name="state_off">বন্ধ</string>
+    <string name="open_item">%1$s খুলুন</string>
 </resources>
