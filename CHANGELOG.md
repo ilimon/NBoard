@@ -24,6 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - New themes: NBoard Ink and NBoard Paper (signature pair) and the light
   Exclusive Verdant; new Signature, Pastels and Deep gallery groups
 - `catalog.json` drives theme order, categories and descriptions
+- Landing page and README compare all three build editions (Full / Medium
+  / Lite); the landing page documents the on-device dictionary data and
+  language packs
 
 ### Changed
 - Version 2.0.0 (`versionCode` 7)
