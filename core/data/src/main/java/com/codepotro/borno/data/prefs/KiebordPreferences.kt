@@ -88,6 +88,7 @@ data class KiebordPreferences(
     val removeSpaceBeforePunctuation: Boolean = true,
     val traditionalMode: Boolean = false,
     val suggestionBarMode: String = SUGGESTION_BAR_MODE_SCROLLABLE,
+    val suggestionTextScale: Float = SUGGESTION_TEXT_SCALE_DEFAULT,
     val emojiSuggestions: Boolean = true,
 
     // Toolbar rearrangement persistence
@@ -175,6 +176,10 @@ data class KiebordPreferences(
 
         const val SUGGESTION_BAR_MODE_NORMAL = "normal"
         const val SUGGESTION_BAR_MODE_SCROLLABLE = "scrollable"
+
+        const val SUGGESTION_TEXT_SCALE_SMALL = 0.85f
+        const val SUGGESTION_TEXT_SCALE_DEFAULT = 1.0f
+        const val SUGGESTION_TEXT_SCALE_LARGE = 1.15f
 
         const val MIN_LEARNED_WORDS_OCCURRENCES = 1
         const val MAX_LEARNED_WORDS_OCCURRENCES = 5

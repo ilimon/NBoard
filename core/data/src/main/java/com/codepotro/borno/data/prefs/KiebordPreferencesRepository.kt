@@ -229,6 +229,7 @@ class KiebordPreferencesRepository private constructor(
         val REMOVE_SPACE_BEFORE_PUNCTUATION = booleanPreferencesKey("pref_remove_space_before_punctuation")
         val TRADITIONAL_MODE = booleanPreferencesKey("pref_traditional_mode")
         val SUGGESTION_BAR_MODE = stringPreferencesKey("pref_suggestion_bar_mode")
+        val SUGGESTION_TEXT_SCALE = floatPreferencesKey("pref_suggestion_text_scale")
         val EMOJI_SUGGESTIONS = booleanPreferencesKey("pref_emoji_suggestions")
 
         val PINNED_TOOLS = stringPreferencesKey("pref_pinned_tools")
@@ -359,6 +360,7 @@ class KiebordPreferencesRepository private constructor(
                 removeSpaceBeforePunctuation = prefs[PreferencesKeys.REMOVE_SPACE_BEFORE_PUNCTUATION] ?: true,
                 traditionalMode = prefs[PreferencesKeys.TRADITIONAL_MODE] ?: false,
                 suggestionBarMode = prefs[PreferencesKeys.SUGGESTION_BAR_MODE] ?: KiebordPreferences.SUGGESTION_BAR_MODE_SCROLLABLE,
+                suggestionTextScale = prefs[PreferencesKeys.SUGGESTION_TEXT_SCALE] ?: KiebordPreferences.SUGGESTION_TEXT_SCALE_DEFAULT,
                 emojiSuggestions = prefs[PreferencesKeys.EMOJI_SUGGESTIONS] ?: true,
 
                 pinnedTools = run {
@@ -808,6 +810,10 @@ class KiebordPreferencesRepository private constructor(
 
     suspend fun updateSuggestionBarMode(mode: String) {
         context.kiebordDataStore.edit { it[PreferencesKeys.SUGGESTION_BAR_MODE] = mode }
+    }
+
+    suspend fun updateSuggestionTextScale(scale: Float) {
+        context.kiebordDataStore.edit { it[PreferencesKeys.SUGGESTION_TEXT_SCALE] = scale }
     }
 
     suspend fun updateEmojiSuggestions(enabled: Boolean) {
