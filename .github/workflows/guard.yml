@@ -17,3 +17,5 @@ jobs:
       - run: scripts/verify.sh --guard-only
         env:
           BASE: origin/${{ github.base_ref }}
+      - name: Design token check
+        run: python3 design/build.py --check

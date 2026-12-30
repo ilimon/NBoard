@@ -6,20 +6,18 @@
 <title>NBoard Plus — Bangla-first, privacy-respecting Android keyboard</title>
 <meta name="description" content="NBoard Plus is a Bangla-first, privacy-respecting Android keyboard. Open source, no telemetry, signed releases.">
 <link rel="icon" href="brand/mark.svg" type="image/svg+xml">
-<!-- Design values mirror design/tokens.json (Kagoj). -->
+<link rel="stylesheet" href="tokens.css">
+<!-- Design values come from the generated tokens.css (design/build.py ← design/tokens.json). -->
 <style>
   :root {
-    --canvas:#F6F1E7; --surface:#FFFFFF; --surfaceAlt:#EFE8DA; --border:#E3DBCE; --outline:#7B7264;
-    --text:#0F1A24; --textMuted:#5E554A; --accent:#B93E0C; --onAccent:#FFFFFF;
-    --success:#0A6B55; --warning:#77500A; --danger:#B3261E;
+    --canvas: var(--color-canvas); --surface: var(--color-surface); --surfaceAlt: var(--color-surface-alt);
+    --border: var(--color-border); --outline: var(--color-outline);
+    --text: var(--color-text); --textMuted: var(--color-text-muted);
+    --accent: var(--color-accent); --onAccent: var(--color-on-accent);
+    --success: var(--color-success); --warning: var(--color-warning); --danger: var(--color-danger);
     --keyBg:#FFFFFF; --keyFg:#0F1A24; --keyBorder:#E3DBCE; --actionBg:#B93E0C; --actionFg:#FFFFFF;
-    --space-xs:4px; --space-sm:8px; --space-md:12px; --space-lg:16px; --space-xl:24px; --space-xxl:32px; --space-xxxl:48px;
-    --radius-sm:8px; --radius-md:12px; --radius-lg:20px; --radius-pill:999px;
   }
   @media (prefers-color-scheme: dark) { :root {
-    --canvas:#0F1A24; --surface:#1A2733; --surfaceAlt:#22303E; --border:#2E3D4C; --outline:#8793A0;
-    --text:#F6F1E7; --textMuted:#B5AC9E; --accent:#FF7A57; --onAccent:#0F1A24;
-    --success:#6EE7B7; --warning:#FCD34D; --danger:#F87171;
     --keyBg:#22303E; --keyFg:#F6F1E7; --keyBorder:#2E3D4C; --actionBg:#FF7A57; --actionFg:#0F1A24;
   } }
   * { box-sizing: border-box; margin: 0; padding: 0; }
