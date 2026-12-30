@@ -60,6 +60,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - `scripts/verify.sh` gates: no new hardcoded colours outside `core/theme`,
   no new hardcoded UI text in `ui/`, and `values-bn` translation parity
+- `BundledThemeQualityTest`: contrast and state rules for every bundled
+  theme, plus catalog and Theme Studio preset checks
+- New themes: NBoard Ink and NBoard Paper (signature pair) and the light
+  Exclusive Verdant; new Signature, Pastels and Deep gallery groups
+- `catalog.json` drives theme order, categories and descriptions
+
+### Changed
+- All 42 Borno themes now set a contrast-checked active option highlight
+- Theme gallery follows the catalog order with localized titles, theme
+  names on cards and descriptions in the preview sheet
+- Default Dark/Default Light use the NBoard brand accents (the Default
+  Light action key no longer has white-on-grey 1.34:1 text)
+- Theme Studio presets credit Tokyo Night, Nord Frost, Catppuccin and
+  Rosé Pine (MIT) in About and the theme guide
+
+### Fixed
+- Orbit's popup label was the same colour as its background; Orbit Retro's
+  enter-key gradient now meets 4.5:1 with its label
 
 ## [1.5.0] — 2026-12-26
 

@@ -117,4 +117,5 @@
     <string name="theme_import">থিম ইম্পোর্ট করুন</string>
     <string name="theme_apply">থিম প্রয়োগ করুন</string>
     <string name="theme_delete">থিম মুছুন</string>
+    <string name="about_preset_credits">থিম স্টুডিও প্রিসেটে টোকিও নাইট, নর্ড ফ্রস্ট, ক্যাটপাচিনো ও রোজ পাইন-এর কমিউনিটি কালার অনুপ্রাণিত প্যালেট রয়েছে (MIT-লাইসেন্সড)।</string>
 </resources>

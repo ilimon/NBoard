@@ -393,6 +393,13 @@ fun AboutScreen(
                         lineHeight = 16.sp,
                         modifier = Modifier.padding(bottom = 4.dp)
                     )
+                    Text(
+                        text = stringResource(R.string.about_preset_credits),
+                        fontSize = 12.sp,
+                        color = colors.textSecondary,
+                        lineHeight = 16.sp,
+                        modifier = Modifier.padding(bottom = 4.dp)
+                    )
                     openSourceLibraries.forEach { lib ->
                         OpenSourceLicenseItem(lib = lib)
                     }

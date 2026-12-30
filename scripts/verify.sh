@@ -39,6 +39,20 @@ for f in app/src/main/res/values/strings.xml feature/ime/src/main/res/values/str
   [ -z "$missing" ] || { echo "FAIL: strings missing Bengali translation in $bn: $missing"; fail=1; }
 done
 
+# Theme assets must parse and the bundled-theme quality gate must exist.
+if command -v python3 >/dev/null; then
+  python3 - <<'PYEOF' || { echo "FAIL: theme assets do not parse"; fail=1; }
+import json
+from pathlib import Path
+for f in ["core/theme/src/main/assets/themes/borno_themes.json",
+          "core/theme/src/main/assets/themes/nboard_exclusive_themes.json",
+          "core/theme/src/main/assets/themes/catalog.json"]:
+    json.loads(Path(f).read_text())
+print("theme assets: parse ok")
+PYEOF
+fi
+[ -f core/theme/src/test/java/com/codepotro/borno/theme/BundledThemeQualityTest.kt ] || { echo "FAIL: BundledThemeQualityTest missing"; fail=1; }
+
 git diff --check "$base" -- '*.kt' '*.rs' '*.kts' || { echo "FAIL: whitespace errors"; fail=1; }
 untracked=$(git ls-files --others --exclude-standard)
 [ -z "$untracked" ] || { echo "FAIL: untracked files are not checked; stage or remove them"; fail=1; }

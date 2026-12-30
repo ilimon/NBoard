@@ -117,4 +117,5 @@
     <string name="theme_import">Import Theme</string>
     <string name="theme_apply">Apply Theme</string>
     <string name="theme_delete">Delete Theme</string>
+    <string name="about_preset_credits">Theme Studio presets include community colour inspirations from Tokyo Night, Nord Frost, Catppuccin and Rosé Pine (MIT-licensed palettes).</string>
 </resources>
