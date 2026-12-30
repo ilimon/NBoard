@@ -74,8 +74,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import com.codepotro.borno.common.model.ShiftState
 import com.codepotro.borno.data.layout.PredefinedLayouts
+import com.codepotro.borno.kiebord.R
 import com.codepotro.borno.data.prefs.KiebordPreferences
 import com.codepotro.borno.feature.ime.ui.KeyboardRootView
 import com.codepotro.borno.feature.ime.ui.ScaledKeyboardPreview
@@ -180,10 +185,17 @@ fun AppearanceThemesScreen(
         }
     }
 
-    val otherCategories = listOf(
+    val galleryCategories = listOf(
+        ThemeCategory.SIGNATURE,
+        ThemeCategory.NBOARD_EXCLUSIVE,
+        ThemeCategory.ORIGINALS,
+        ThemeCategory.CUSTOM,
+        ThemeCategory.ADAPTIVE,
         ThemeCategory.BORNO_GRADIENT,
-        ThemeCategory.BORNO_COLORS
+        ThemeCategory.PASTELS,
+        ThemeCategory.DEEP
     )
+    val customThemes = allThemes.filter { it.category == ThemeCategory.CUSTOM }
 
     Column(
         modifier = Modifier
@@ -191,188 +203,80 @@ fun AppearanceThemesScreen(
             .verticalScroll(scrollState)
             .padding(bottom = 32.dp)
     ) {
-        // 1. Originals Section
-        val originalThemes = allThemes.filter { it.category == ThemeCategory.ORIGINALS }
-        if (originalThemes.isNotEmpty()) {
-            SettingsCategoryHeader(title = "Originals")
-
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = Spacing.lg),
-                verticalArrangement = Arrangement.spacedBy(Spacing.md)
-            ) {
-                originalThemes.chunked(2).forEach { rowThemes ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(Spacing.md)
-                    ) {
-                        rowThemes.forEach { themeOption ->
-                            val isSelected = preferences.theme == themeOption.id
-                            AbstractThemeCard(
-                                themeOption = themeOption,
-                                isSelected = isSelected,
-                                showKeyBorders = preferences.showKeyBorders,
-                                showKeyShadows = preferences.showKeyShadows,
-                                modifier = Modifier.weight(1f),
-                                onSelect = { previewThemeOption = themeOption }
-                            )
-                        }
-                        repeat(2 - rowThemes.size) {
-                            Spacer(modifier = Modifier.weight(1f))
-                        }
-                    }
-                }
-            }
-        }
-
-        // 2. NBoard Exclusive Section
-        val nboardExclusiveThemes = allThemes.filter { it.category == ThemeCategory.NBOARD_EXCLUSIVE }
-        if (nboardExclusiveThemes.isNotEmpty()) {
-            SettingsCategoryHeader(title = "NBoard Exclusive")
-
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = Spacing.lg),
-                verticalArrangement = Arrangement.spacedBy(Spacing.md)
-            ) {
-                nboardExclusiveThemes.chunked(2).forEach { rowThemes ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(Spacing.md)
-                    ) {
-                        rowThemes.forEach { themeOption ->
-                            val isSelected = preferences.theme == themeOption.id
-                            AbstractThemeCard(
-                                themeOption = themeOption,
-                                isSelected = isSelected,
-                                showKeyBorders = preferences.showKeyBorders,
-                                showKeyShadows = preferences.showKeyShadows,
-                                modifier = Modifier.weight(1f),
-                                onSelect = { previewThemeOption = themeOption }
-                            )
-                        }
-                        repeat(2 - rowThemes.size) {
-                            Spacer(modifier = Modifier.weight(1f))
-                        }
-                    }
-                }
-            }
-        }
-
-        // 3. Custom Themes Section (Right Below Originals!)
-        val customThemes = allThemes.filter { it.category == ThemeCategory.CUSTOM }
-        SettingsCategoryHeader(title = "Custom Themes")
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = Spacing.lg),
-            verticalArrangement = Arrangement.spacedBy(Spacing.md)
-        ) {
-            val totalItems = 1 + customThemes.size
-            val numRows = (totalItems + 1) / 2
-            for (rowIndex in 0 until numRows) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(Spacing.md)
-                ) {
-                    for (colIndex in 0 until 2) {
-                        val itemIndex = rowIndex * 2 + colIndex
-                        if (itemIndex == 0) {
-                            BlankThemePlusCard(
-                                modifier = Modifier.weight(1f),
-                                onClick = {
-                                    if (com.codepotro.borno.theme.designer.ThemeDesignerRegistry.isAvailable) {
-                                        showCreatePopup = true
-                                    } else {
-                                        importLauncher.launch(arrayOf("*/*"))
-                                    }
-                                }
-                            )
-                        } else if (itemIndex - 1 < customThemes.size) {
-                            val themeOption = customThemes[itemIndex - 1]
-                            val isSelected = preferences.theme == themeOption.id
-                            AbstractThemeCard(
-                                themeOption = themeOption,
-                                isSelected = isSelected,
-                                showKeyBorders = preferences.showKeyBorders,
-                                showKeyShadows = preferences.showKeyShadows,
-                                modifier = Modifier.weight(1f),
-                                onSelect = { previewThemeOption = themeOption }
-                            )
-                        } else {
-                            Spacer(modifier = Modifier.weight(1f))
-                        }
-                    }
-                }
-            }
-        }
-
-        val adaptiveThemes = allThemes.filter { it.category == ThemeCategory.ADAPTIVE }
-        if (adaptiveThemes.isNotEmpty()) {
-            SettingsCategoryHeader(title = "Adaptive")
-
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = Spacing.lg),
-                verticalArrangement = Arrangement.spacedBy(Spacing.md)
-            ) {
-                adaptiveThemes.chunked(2).forEach { rowThemes ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(Spacing.md)
-                    ) {
-                        rowThemes.forEach { themeOption ->
-                            val isSelected = preferences.theme == themeOption.id
-                            AbstractThemeCard(
-                                themeOption = themeOption,
-                                isSelected = isSelected,
-                                showKeyBorders = preferences.showKeyBorders,
-                                showKeyShadows = preferences.showKeyShadows,
-                                modifier = Modifier.weight(1f),
-                                onSelect = { previewThemeOption = themeOption }
-                            )
-                        }
-                        repeat(2 - rowThemes.size) {
-                            Spacer(modifier = Modifier.weight(1f))
-                        }
-                    }
-                }
-            }
-        }
-
-        // 3. Other Categories: Gradients, Colors
-        for (category in otherCategories) {
-            val categoryThemes = allThemes.filter { it.category == category }
-            if (categoryThemes.isNotEmpty()) {
-                SettingsCategoryHeader(title = category.title)
-
+        for (category in galleryCategories) {
+            if (category == ThemeCategory.CUSTOM) {
+                SettingsCategoryHeader(title = stringResource(R.string.theme_cat_custom))
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = Spacing.lg),
                     verticalArrangement = Arrangement.spacedBy(Spacing.md)
                 ) {
-                    categoryThemes.chunked(2).forEach { rowThemes ->
+                    val totalItems = 1 + customThemes.size
+                    val numRows = (totalItems + 1) / 2
+                    for (rowIndex in 0 until numRows) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(Spacing.md)
                         ) {
-                            rowThemes.forEach { themeOption ->
-                                val isSelected = preferences.theme == themeOption.id
-                                AbstractThemeCard(
-                                    themeOption = themeOption,
-                                    isSelected = isSelected,
-                                    showKeyBorders = preferences.showKeyBorders,
-                                    showKeyShadows = preferences.showKeyShadows,
-                                    modifier = Modifier.weight(1f),
-                                    onSelect = { previewThemeOption = themeOption }
-                                )
+                            for (colIndex in 0 until 2) {
+                                val itemIndex = rowIndex * 2 + colIndex
+                                if (itemIndex == 0) {
+                                    BlankThemePlusCard(
+                                        modifier = Modifier.weight(1f),
+                                        onClick = {
+                                            if (com.codepotro.borno.theme.designer.ThemeDesignerRegistry.isAvailable) {
+                                                showCreatePopup = true
+                                            } else {
+                                                importLauncher.launch(arrayOf("*/*"))
+                                            }
+                                        }
+                                    )
+                                } else if (itemIndex - 1 < customThemes.size) {
+                                    val themeOption = customThemes[itemIndex - 1]
+                                    AbstractThemeCard(
+                                        themeOption = themeOption,
+                                        isSelected = preferences.theme == themeOption.id,
+                                        showKeyBorders = preferences.showKeyBorders,
+                                        showKeyShadows = preferences.showKeyShadows,
+                                        modifier = Modifier.weight(1f),
+                                        onSelect = { previewThemeOption = themeOption }
+                                    )
+                                } else {
+                                    Spacer(modifier = Modifier.weight(1f))
+                                }
                             }
-                            repeat(2 - rowThemes.size) {
-                                Spacer(modifier = Modifier.weight(1f))
+                        }
+                    }
+                }
+            } else {
+                val categoryThemes = allThemes.filter { it.category == category }
+                if (categoryThemes.isNotEmpty()) {
+                    SettingsCategoryHeader(title = stringResource(categoryTitleRes(category)))
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = Spacing.lg),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.md)
+                    ) {
+                        categoryThemes.chunked(2).forEach { rowThemes ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(Spacing.md)
+                            ) {
+                                rowThemes.forEach { themeOption ->
+                                    AbstractThemeCard(
+                                        themeOption = themeOption,
+                                        isSelected = preferences.theme == themeOption.id,
+                                        showKeyBorders = preferences.showKeyBorders,
+                                        showKeyShadows = preferences.showKeyShadows,
+                                        modifier = Modifier.weight(1f),
+                                        onSelect = { previewThemeOption = themeOption }
+                                    )
+                                }
+                                repeat(2 - rowThemes.size) {
+                                    Spacer(modifier = Modifier.weight(1f))
+                                }
                             }
                         }
                     }
@@ -682,6 +586,18 @@ fun AppearanceThemesScreen(
 }
 
 @Composable
+private fun categoryTitleRes(category: ThemeCategory): Int = when (category) {
+    ThemeCategory.SIGNATURE -> R.string.theme_cat_signature
+    ThemeCategory.NBOARD_EXCLUSIVE -> R.string.theme_cat_exclusive
+    ThemeCategory.ORIGINALS -> R.string.theme_cat_originals
+    ThemeCategory.CUSTOM -> R.string.theme_cat_custom
+    ThemeCategory.ADAPTIVE -> R.string.theme_cat_adaptive
+    ThemeCategory.BORNO_GRADIENT -> R.string.theme_cat_gradients
+    ThemeCategory.PASTELS -> R.string.theme_cat_pastels
+    ThemeCategory.DEEP -> R.string.theme_cat_deep
+    else -> R.string.theme_cat_colors
+}
+
 private fun BlankThemePlusCard(
     modifier: Modifier = Modifier,
     onClick: () -> Unit
@@ -793,6 +709,11 @@ private fun AbstractThemeCard(
 ) {
     val colors = LocalSettingsColors.current
     val scheme = themeOption.scheme
+    val cardDescription = if (isSelected) {
+        stringResource(R.string.theme_card_selected, themeOption.name)
+    } else {
+        stringResource(R.string.theme_card_open, themeOption.name)
+    }
 
     val gradientBrush = remember(scheme) {
         scheme.themeSpec?.background?.gradient?.toBrush(androidx.compose.ui.geometry.Size(200f, 150f))
@@ -830,6 +751,10 @@ private fun AbstractThemeCard(
                 shape = cardShape
             )
             .clickable(onClick = onSelect)
+            .semantics {
+                role = Role.Button
+                contentDescription = cardDescription
+            }
     ) {
         val imageSpec = scheme.themeSpec?.background?.image
         if (imageSpec != null) {
@@ -850,9 +775,20 @@ private fun AbstractThemeCard(
             showKeyShadows = showKeyShadows,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = sideMargin, end = sideMargin, bottom = bottomMargin)
+                .padding(start = sideMargin, end = sideMargin, bottom = bottomMargin + 24.dp)
                 .height(cardHeight * 0.55f)
                 .align(Alignment.BottomCenter)
+        )
+
+        Text(
+            text = themeOption.name,
+            fontSize = 12.sp,
+            color = colors.textSecondary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = Spacing.sm)
         )
 
         if (isSelected) {
@@ -863,13 +799,13 @@ private fun AbstractThemeCard(
                     .size(24.dp)
                     .clip(CircleShape)
                     .background(colors.accent)
-                    .border(1.5.dp, Color.White, CircleShape),
+                    .border(1.5.dp, colors.onAccent, CircleShape),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = Icons.Filled.Check,
-                    contentDescription = "Selected",
-                    tint = Color.White,
+                    contentDescription = stringResource(R.string.theme_selected),
+                    tint = colors.onAccent,
                     modifier = Modifier.size(14.dp)
                 )
             }
@@ -909,10 +845,17 @@ private fun ThemePreviewBottomSheetContent(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = if (isImportMode) "Import: ${themeOption.name}" else themeOption.name,
+            text = if (isImportMode) stringResource(R.string.theme_import_label, themeOption.name) else themeOption.name,
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             color = colors.textPrimary,
+            modifier = Modifier.padding(bottom = 4.dp)
+        )
+        Text(
+            text = themeOption.description,
+            fontSize = 13.sp,
+            color = colors.textSecondary,
+            textAlign = TextAlign.Center,
             modifier = Modifier.padding(bottom = 14.dp)
         )
 
@@ -1007,10 +950,10 @@ private fun ThemePreviewBottomSheetContent(
                     )
                 ) {
                     Text(
-                        text = "Import Theme",
+                        text = stringResource(R.string.theme_import),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
-                        color = if (colors.isDark) Color(0xFF0F141C) else Color.White
+                        color = colors.onAccent
                     )
                 }
 
@@ -1046,10 +989,10 @@ private fun ThemePreviewBottomSheetContent(
                     )
                 ) {
                     Text(
-                        text = "Apply Theme",
+                        text = stringResource(R.string.theme_apply),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
-                        color = if (colors.isDark) Color(0xFF0F141C) else Color.White
+                        color = colors.onAccent
                     )
                 }
 
@@ -1111,8 +1054,8 @@ private fun ThemePreviewBottomSheetContent(
                             ) {
                                 Icon(
                                     imageVector = Icons.Outlined.Delete,
-                                    contentDescription = "Delete Theme",
-                                    tint = Color.White,
+                                    contentDescription = stringResource(R.string.theme_delete),
+                                    tint = colors.onAccent,
                                     modifier = Modifier.size(21.dp)
                                 )
                             }
