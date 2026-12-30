@@ -115,6 +115,7 @@ import com.codepotro.borno.data.layout.PredefinedLayouts
 import com.codepotro.borno.feature.ime.clipboard.SandboxedClipboardManager
 import com.codepotro.borno.feature.ime.gesture.KeyCentroid
 import com.codepotro.borno.feature.ime.ui.clipboard.ClipboardPanelView
+import com.codepotro.borno.feature.ime.ui.kaomoji.KaomojiPanelView
 import com.codepotro.borno.feature.ime.ui.emoji.EmojiPanelView
 import com.codepotro.borno.feature.ime.ui.emoji.EmojiRowBar
 import com.codepotro.borno.feature.ime.ui.emoji.EmojiSearchCardView
@@ -400,6 +401,7 @@ fun KeyboardRootView(
     // Phase 5, 6 & 8: Toolbar, Emoji, Resizer, Number row, TextEdit, Clipboard, and Tools Drawer states
     val defaultPinned = listOf(
         ToolbarAction.EMOJI,
+        ToolbarAction.KAOMOJI,
         ToolbarAction.TEXT_EDIT,
         ToolbarAction.NUMBER_PAD,
         ToolbarAction.CLIPBOARD,
@@ -521,6 +523,7 @@ fun KeyboardRootView(
     var oneHandedSide by remember(defaultOneHandedMode, isFloating) { mutableStateOf(if (isFloating) "OFF" else defaultOneHandedMode) } // "OFF", "RIGHT", "LEFT"
     var oneHandedSideWidth by remember { mutableFloatStateOf(64f) }
     var isEmojiOpen by remember { mutableStateOf(false) }
+    var isKaomojiOpen by remember { mutableStateOf(false) }
     var isEmojiSearchOpen by remember { mutableStateOf(false) }
     var emojiSearchQuery by remember { mutableStateOf("") }
 
@@ -968,6 +971,7 @@ fun KeyboardRootView(
             emojiSearchQuery = ""
             isTextEditOpen = false
             isClipboardOpen = false
+            isKaomojiOpen = false
             undoActionPillState = null
             isResizerOpen = false
             isSuggestionsExpanded = false
@@ -1025,7 +1029,7 @@ fun KeyboardRootView(
 
     val emojiRowHeight = if (isLandscape) (37 * scaleFactor).coerceIn(30f, 44f).dp else (43 * scaleFactor).coerceIn(36f, 50f).dp
     val isEmojiRowVisible = showEmojiRow && !isEmojiSearchOpen && !isToolsDrawerOpen &&
-        !isSuggestionsExpanded && !isTextEditOpen && !isClipboardOpen && !isEmojiOpen
+        !isSuggestionsExpanded && !isTextEditOpen && !isClipboardOpen && !isEmojiOpen && !isKaomojiOpen
     val effectiveEmojiRowHeight = if (isEmojiRowVisible) emojiRowHeight else 0.dp
 
     fun calculateTotalKeyboardHeight(rowHeightDp: Dp): Dp {
@@ -1088,6 +1092,7 @@ fun KeyboardRootView(
                 isTextEditOpen = true
                 isToolsDrawerOpen = false
                 isEmojiOpen = false
+                isKaomojiOpen = false
                 isResizerOpen = false
                 isSuggestionsExpanded = false
             }
@@ -1101,6 +1106,18 @@ fun KeyboardRootView(
                     isToolsDrawerOpen = false
                     isClipboardOpen = false
                     isTextEditOpen = false
+                    isKaomojiOpen = false
+                    isResizerOpen = false
+                    isSuggestionsExpanded = false
+                }
+            }
+            ToolbarAction.KAOMOJI -> {
+                isKaomojiOpen = !isKaomojiOpen
+                if (isKaomojiOpen) {
+                    isToolsDrawerOpen = false
+                    isClipboardOpen = false
+                    isTextEditOpen = false
+                    isEmojiOpen = false
                     isResizerOpen = false
                     isSuggestionsExpanded = false
                 }
@@ -1149,6 +1166,7 @@ fun KeyboardRootView(
             ToolbarAction.CLIPBOARD -> {
                 isToolsDrawerOpen = false
                 isEmojiOpen = false
+                isKaomojiOpen = false
                 isResizerOpen = false
                 isSuggestionsExpanded = false
                 isClipboardOpen = !isClipboardOpen
@@ -1249,6 +1267,7 @@ fun KeyboardRootView(
             ToolbarAction.FLOATING -> isFloating
             ToolbarAction.ONE_HANDED -> !isFloating && oneHandedSide != "OFF"
             ToolbarAction.EMOJI -> isEmojiOpen
+            ToolbarAction.KAOMOJI -> isKaomojiOpen
             ToolbarAction.RESIZER -> !isFloating && isResizerOpen
             ToolbarAction.CLIPBOARD -> isClipboardOpen
             ToolbarAction.TEXT_EDIT -> isTextEditOpen
@@ -1360,6 +1379,17 @@ fun KeyboardRootView(
                 height = toolbarHeight + keyboardContentHeight,
                 modifier = Modifier.padding(start = topBarStartInset, end = topBarEndInset),
                 onSyncRequest = { clipboardManager?.syncFromSystemClipboard(context) }
+            )
+        } else if (isKaomojiOpen) {
+            KaomojiPanelView(
+                onKaomojiSelected = { kaomoji ->
+                    val keyDef = KeyDef(label = kaomoji, type = KeyType.CHARACTER)
+                    onKeyPress(keyDef)
+                    onKeyTap(keyDef)
+                },
+                onClose = { isKaomojiOpen = false },
+                height = toolbarHeight + keyboardContentHeight,
+                modifier = Modifier.padding(start = topBarStartInset, end = topBarEndInset)
             )
         } else if (isEmojiOpen) {
             EmojiPanelView(
