@@ -42,6 +42,7 @@ fun SuggestionLongPressDialog(
     hasMapping: Boolean,
     onSetMapping: () -> Unit,
     onRemoveWord: () -> Unit,
+    onBlockWord: () -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -141,6 +142,26 @@ fun SuggestionLongPressDialog(
                     )
                 }
 
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(colorScheme.actionKeyBackground)
+                        .clickable { onBlockWord() }
+                        .padding(vertical = 10.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "Block suggestion",
+                        color = secondaryBtnFg,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium,
+                        fontFamily = KiebordTheme.fontFamily
+                    )
+                }
+
                 Spacer(modifier = Modifier.height(6.dp))
 
                 Box(
@@ -226,6 +247,26 @@ fun SuggestionLongPressDialog(
                             fontFamily = KiebordTheme.fontFamily
                         )
                     }
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(colorScheme.actionKeyBackground)
+                        .clickable { onBlockWord() }
+                        .padding(vertical = 10.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "Block suggestion",
+                        color = secondaryBtnFg,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium,
+                        fontFamily = KiebordTheme.fontFamily
+                    )
                 }
             }
         }

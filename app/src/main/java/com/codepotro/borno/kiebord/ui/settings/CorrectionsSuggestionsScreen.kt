@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Gesture
+import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.Route
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
@@ -43,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.codepotro.borno.data.layout.LayoutRepository
+import com.codepotro.borno.data.dictionary.BlockedSuggestionsRepository
 import com.codepotro.borno.data.prefs.KiebordPreferences
 import kotlin.math.roundToInt
 
@@ -73,6 +75,8 @@ fun CorrectionsSuggestionsScreen(
     val scrollState = rememberScrollState()
     var showDeleteDialog by remember { mutableStateOf(false) }
     val context = LocalContext.current
+    val blockedRepo = remember { BlockedSuggestionsRepository.getInstance(context) }
+    var blockedWords by remember { mutableStateOf(blockedRepo.blockedWords()) }
     val colors = LocalSettingsColors.current
     val layoutRepo = remember(context) { LayoutRepository.getInstance(context) }
 
@@ -482,6 +486,38 @@ fun CorrectionsSuggestionsScreen(
                 position = GroupPosition.BOTTOM,
                 onCheckedChange = onUpdateRemoveSpaceBeforePunctuation
             )
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+        SettingsCategoryHeader(title = "Blocked Suggestions")
+
+        if (blockedWords.isEmpty()) {
+            Text(
+                text = "No blocked suggestions. Long-press a suggestion and choose Block suggestion to hide it.",
+                fontSize = 13.sp,
+                color = colors.textSecondary,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+            )
+        } else {
+            SettingsGroup(modifier = Modifier.padding(horizontal = 16.dp)) {
+                blockedWords.forEachIndexed { index, word ->
+                    SettingsNavigationItem(
+                        title = word,
+                        subtitle = "Tap to unblock",
+                        icon = Icons.Outlined.Block,
+                        position = when {
+                            blockedWords.size == 1 -> GroupPosition.ALONE
+                            index == 0 -> GroupPosition.TOP
+                            index == blockedWords.size - 1 -> GroupPosition.BOTTOM
+                            else -> GroupPosition.MIDDLE
+                        },
+                        onClick = {
+                            blockedRepo.unblock(word)
+                            blockedWords = blockedRepo.blockedWords()
+                        }
+                    )
+                }
+            }
         }
     }
 }

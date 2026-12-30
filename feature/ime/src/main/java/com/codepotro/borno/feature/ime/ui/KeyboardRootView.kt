@@ -231,6 +231,7 @@ fun KeyboardRootView(
     animationsEnabled: Boolean = true,
     onCandidateSelect: (SuggestionCandidate) -> Unit = {},
     onUnlearnWord: (String) -> Unit = {},
+    onBlockWord: (String) -> Unit = {},
     hasPersonalMapping: (String) -> Boolean = { false },
     onSetMapping: (String) -> Unit = {},
     clipboardManager: SandboxedClipboardManager? = null,
@@ -3258,6 +3259,11 @@ fun KeyboardRootView(
                 },
                 onRemoveWord = {
                     onUnlearnWord(candidate.text)
+                    longPressedCandidateTarget = null
+                    performHaptic(HapticFeedbackType.LongPress)
+                },
+                onBlockWord = {
+                    onBlockWord(candidate.text)
                     longPressedCandidateTarget = null
                     performHaptic(HapticFeedbackType.LongPress)
                 },
