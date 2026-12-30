@@ -44,6 +44,12 @@ jobs:
           echo "y" | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "ndk;26.2.11394342"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/26.2.11394342" >> $GITHUB_ENV
 
+      - name: Build Bergamot JNI library (arm64-v8a)
+        run: |
+          command -v cmake >/dev/null || sudo apt-get install -y cmake
+          command -v ninja >/dev/null || sudo apt-get install -y ninja-build
+          bash scripts/build-bergamot.sh
+
       - name: Install Android platform 37
         run: echo "y" | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "platforms;android-37.0"
 
