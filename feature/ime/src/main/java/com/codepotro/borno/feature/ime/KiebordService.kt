@@ -47,6 +47,7 @@ import com.codepotro.borno.common.model.KeyboardLayoutDef
 import com.codepotro.borno.common.model.ShiftState
 import com.codepotro.borno.data.dictionary.SwadhinSuggestionChoiceRepository
 import com.codepotro.borno.data.dictionary.LearnedWordsAutoBackup
+import com.codepotro.borno.data.dictionary.BlockedSuggestionsRepository
 import com.codepotro.borno.data.dictionary.PersonalDictionaryRepository
 import com.codepotro.borno.data.dictionary.UserDictionaryRepository
 import com.codepotro.borno.data.langpack.LanguagePackRepository
@@ -351,6 +352,7 @@ class KiebordService : InputMethodService() {
         else -> null
     }
     private lateinit var personalDictionaryRepo: PersonalDictionaryRepository
+    private lateinit var blockedSuggestionsRepo: BlockedSuggestionsRepository
     private lateinit var languagePackRepo: LanguagePackRepository
     private lateinit var layoutRepo: LayoutRepository
     private var selectionAnchor: Int? = null
@@ -595,6 +597,7 @@ class KiebordService : InputMethodService() {
         phoneticSuggestionChoiceRepo = SwadhinSuggestionChoiceRepository.getPhoneticInstance(this)
         avroSuggestionChoiceRepo = SwadhinSuggestionChoiceRepository.getAvroInstance(this)
         personalDictionaryRepo = PersonalDictionaryRepository.getInstance(this)
+        blockedSuggestionsRepo = BlockedSuggestionsRepository.getInstance(this)
         voiceInputManager = VoiceInputManager(this).apply {
             onPartialResult = { text ->
                 val edit = voiceSessionTracker.onPartialResult(text, ::readTextBeforeCursorForVoice)
@@ -1065,6 +1068,10 @@ class KiebordService : InputMethodService() {
                             val translitMgr = getTransliterationManager()
                             (translitMgr as? GenericTransliterationManager)?.refreshComposing()
                         }
+                        updateSuggestions()
+                    },
+                    onBlockWord = { word ->
+                        blockedSuggestionsRepo.block(word)
                         updateSuggestions()
                     },
                     clipboardManager = clipboardManager,
@@ -4423,6 +4430,7 @@ class KiebordService : InputMethodService() {
 
     private fun filterAndMarkCandidates(candidates: List<SuggestionCandidate>): List<SuggestionCandidate> {
         val filtered = filterCandidatesForLayout(candidates)
+            .filterNot { blockedSuggestionsRepo.isBlocked(it.text) }
         if (filtered.isEmpty()) return emptyList()
         val marked = markLearnedCandidates(filtered)
         val hasExplicitPrimary = marked.any { it.isPrimary }
