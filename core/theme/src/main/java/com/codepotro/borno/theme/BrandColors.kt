@@ -3,15 +3,15 @@ package com.codepotro.borno.theme
 import androidx.compose.ui.graphics.Color
 
 /**
- * Brand palette: single source of truth for the app settings UI, the keyboard and
- * the theme studio. Raw brand colours are for the logo and decoration only;
+ * Brand palette for the app settings UI, the keyboard and the theme studio.
+ * Raw brand colours delegate to the generated DesignTokens (design/tokens.json);
  * interactive surfaces use the light/dark schemes below.
  */
 object BrandColors {
-    val ink = Color(0xFF0F1A24)
-    val paper = Color(0xFFF6F1E7)
-    val coral = Color(0xFFF2603B)
-    val emerald = Color(0xFF0E8A6E)
+    val ink = DesignTokens.Brand.ink
+    val paper = DesignTokens.Brand.paper
+    val coral = DesignTokens.Brand.coral
+    val emerald = DesignTokens.Brand.emerald
 
     object Dark {
         val background = Color(0xFF0F1A24)

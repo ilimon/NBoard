@@ -99,3 +99,7 @@ INTERNET, ACCESS_NETWORK_STATE, RECORD_AUDIO, VIBRATE, READ_MEDIA_IMAGES, READ_E
 
 ## Brand
 Sources and rules: `docs/brand/`. Ink `#0F1A24`, paper `#F6F1E7`, coral `#F2603B`, emerald `#0E8A6E`.
+
+Design system values live in `design/tokens.json`; `python3 design/build.py`
+generates `docs/tokens.css` and `core/theme` `DesignTokens.kt` (see
+`design/DESIGN.md`). CI runs `design/build.py --check` in `guard.yml`.
