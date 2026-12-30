@@ -35,4 +35,27 @@
     <string name="state_on">On</string>
     <string name="state_off">Off</string>
     <string name="open_item">Open %1$s</string>
+    <string name="title_theme_studio">Theme Studio</string>
+    <string name="title_manage_clips">Manage Clips</string>
+    <string name="sub_main">Bangla-first · No telemetry</string>
+    <string name="sub_appearance">Themes &amp; key styling</string>
+    <string name="sub_studio_edit">Edit custom theme</string>
+    <string name="sub_studio_create">Create &amp; customize theme</string>
+    <string name="sub_layouts">Active layouts &amp; preview</string>
+    <string name="sub_lang_ext">Download &amp; sideload languages, layouts &amp; dictionaries</string>
+    <string name="sub_preferences">Haptics, key display &amp; feedback</string>
+    <string name="sub_gestures">Delete gestures &amp; spacebar trackpad</string>
+    <string name="sub_quick_actions">Long-press action overrides</string>
+    <string name="sub_corrections">Candidate strip, auto-fix &amp; glide typing</string>
+    <string name="sub_personal_dict">Custom words &amp; shortcut mappings</string>
+    <string name="sub_clipboard">Clipboard preferences &amp; cleanup</string>
+    <string name="sub_manage_clips">Search, filter &amp; organize clips</string>
+    <string name="sub_translator">Engines, languages &amp; offline packs</string>
+    <string name="sub_api">API keys for online translators</string>
+    <string name="sub_voice">Speech recognition &amp; providers</string>
+    <string name="sub_backup">Import, export &amp; data migration</string>
+    <string name="sub_welcome">Welcome to NBoard Plus</string>
+    <string name="footer_version">Version %1$s</string>
+    <string name="footer_credit">Crafted by ilimon</string>
+    <string name="footer_tagline">Bangla-first · Open source · No telemetry</string>
 </resources>

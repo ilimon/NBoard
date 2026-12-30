@@ -61,7 +61,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.codepotro.borno.kiebord.R
-import com.codepotro.borno.kiebord.ui.onboarding.MorphGreetingText
 
 @Immutable
 data class SettingsColors(
@@ -195,45 +194,45 @@ fun SettingsUnifiedTopBar(
 ) {
     val colors = LocalSettingsColors.current
     val title = when (screen) {
-        is SettingsScreen.Main -> "NBoard Plus"
-        is SettingsScreen.AppearanceThemes -> "Appearance & Themes"
-        is SettingsScreen.ThemeDesigner -> "Theme Studio"
-        is SettingsScreen.KeyboardLayouts -> "Keyboard Layouts"
-        is SettingsScreen.LanguageExtensions -> "Language Extensions"
-        is SettingsScreen.Preferences -> "Preferences"
-        is SettingsScreen.SmartGestures -> "Smart Gestures"
-        is SettingsScreen.QuickActions -> "Quick Actions"
-        is SettingsScreen.CorrectionsSuggestions -> "Corrections & Suggestions"
-        is SettingsScreen.PersonalDictionary -> "Personal Dictionary"
-        is SettingsScreen.Clipboard -> "Clipboard"
-        is SettingsScreen.ClipboardManager -> "Manage Clips"
-        is SettingsScreen.Translator -> "Translator"
-        is SettingsScreen.Api -> "API"
-        is SettingsScreen.VoiceTyping -> "Voice Typing"
-        is SettingsScreen.BackupRestore -> "Backup & Restore"
-        is SettingsScreen.About -> "About NBoard Plus"
-        is SettingsScreen.Onboarding -> "Setup Wizard"
+        is SettingsScreen.Main -> stringResource(R.string.app_name)
+        is SettingsScreen.AppearanceThemes -> stringResource(R.string.nav_appearance_themes)
+        is SettingsScreen.ThemeDesigner -> stringResource(R.string.title_theme_studio)
+        is SettingsScreen.KeyboardLayouts -> stringResource(R.string.nav_keyboard_layouts)
+        is SettingsScreen.LanguageExtensions -> stringResource(R.string.nav_language_extensions)
+        is SettingsScreen.Preferences -> stringResource(R.string.nav_preferences)
+        is SettingsScreen.SmartGestures -> stringResource(R.string.nav_smart_gestures)
+        is SettingsScreen.QuickActions -> stringResource(R.string.pref_quick_actions)
+        is SettingsScreen.CorrectionsSuggestions -> stringResource(R.string.nav_corrections_suggestions)
+        is SettingsScreen.PersonalDictionary -> stringResource(R.string.nav_personal_dictionary)
+        is SettingsScreen.Clipboard -> stringResource(R.string.nav_clipboard)
+        is SettingsScreen.ClipboardManager -> stringResource(R.string.title_manage_clips)
+        is SettingsScreen.Translator -> stringResource(R.string.nav_translator)
+        is SettingsScreen.Api -> stringResource(R.string.nav_api)
+        is SettingsScreen.VoiceTyping -> stringResource(R.string.nav_voice_typing)
+        is SettingsScreen.BackupRestore -> stringResource(R.string.nav_backup_restore)
+        is SettingsScreen.About -> stringResource(R.string.nav_about)
+        is SettingsScreen.Onboarding -> stringResource(R.string.setup_wizard)
     }
 
     val subtitle: String? = when (screen) {
-        is SettingsScreen.Main -> "Bangla-first · No telemetry"
-        is SettingsScreen.AppearanceThemes -> "Themes & key styling"
-        is SettingsScreen.ThemeDesigner -> if (screen.editingThemeId != null) "Edit custom theme" else "Create & customize theme"
-        is SettingsScreen.KeyboardLayouts -> "Active layouts & preview"
-        is SettingsScreen.LanguageExtensions -> "Download & sideload languages, layouts & dictionaries"
-        is SettingsScreen.Preferences -> "Haptics, key display & feedback"
-        is SettingsScreen.SmartGestures -> "Delete gestures & spacebar trackpad"
-        is SettingsScreen.QuickActions -> "Long-press action overrides"
-        is SettingsScreen.CorrectionsSuggestions -> "Candidate strip, auto-fix & glide typing"
-        is SettingsScreen.PersonalDictionary -> "Custom words & shortcut mappings"
-        is SettingsScreen.Clipboard -> "Clipboard preferences & cleanup"
-        is SettingsScreen.ClipboardManager -> "Search, filter & organize clips"
-        is SettingsScreen.Translator -> "Engines, languages & offline packs"
-        is SettingsScreen.Api -> "API keys for online translators"
-        is SettingsScreen.VoiceTyping -> "Speech recognition & providers"
-        is SettingsScreen.BackupRestore -> "Import, export & data migration"
+        is SettingsScreen.Main -> stringResource(R.string.sub_main)
+        is SettingsScreen.AppearanceThemes -> stringResource(R.string.sub_appearance)
+        is SettingsScreen.ThemeDesigner -> if (screen.editingThemeId != null) stringResource(R.string.sub_studio_edit) else stringResource(R.string.sub_studio_create)
+        is SettingsScreen.KeyboardLayouts -> stringResource(R.string.sub_layouts)
+        is SettingsScreen.LanguageExtensions -> stringResource(R.string.sub_lang_ext)
+        is SettingsScreen.Preferences -> stringResource(R.string.sub_preferences)
+        is SettingsScreen.SmartGestures -> stringResource(R.string.sub_gestures)
+        is SettingsScreen.QuickActions -> stringResource(R.string.sub_quick_actions)
+        is SettingsScreen.CorrectionsSuggestions -> stringResource(R.string.sub_corrections)
+        is SettingsScreen.PersonalDictionary -> stringResource(R.string.sub_personal_dict)
+        is SettingsScreen.Clipboard -> stringResource(R.string.sub_clipboard)
+        is SettingsScreen.ClipboardManager -> stringResource(R.string.sub_manage_clips)
+        is SettingsScreen.Translator -> stringResource(R.string.sub_translator)
+        is SettingsScreen.Api -> stringResource(R.string.sub_api)
+        is SettingsScreen.VoiceTyping -> stringResource(R.string.sub_voice)
+        is SettingsScreen.BackupRestore -> stringResource(R.string.sub_backup)
         is SettingsScreen.About -> null
-        is SettingsScreen.Onboarding -> "Welcome to NBoard Plus"
+        is SettingsScreen.Onboarding -> stringResource(R.string.sub_welcome)
     }
 
     val isMain = screen == SettingsScreen.Main
@@ -306,24 +305,13 @@ fun SettingsUnifiedTopBar(
             modifier = Modifier.weight(1f)
         ) { (t, s) ->
             Column {
-                if (isMain) {
-                    MorphGreetingText(
-                        words = listOf("NBoard Plus"),
-                        textColor = colors.textPrimary,
-                        fontSize = 26.sp,
-                        height = 34.dp,
-                        centerAligned = false,
-                        holdDurationMs = 2600L
-                    )
-                } else {
-                    Text(
-                        text = t,
-                        fontSize = 22.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = colors.textPrimary,
-                        lineHeight = 28.sp
-                    )
-                }
+                Text(
+                    text = t,
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colors.textPrimary,
+                    lineHeight = 28.sp
+                )
                 if (!s.isNullOrBlank()) {
                     Text(
                         text = s,
@@ -359,27 +347,27 @@ fun SettingsFooter() {
         )
         Spacer(modifier = Modifier.height(Spacing.sm))
         Text(
-            text = "NBoard Plus",
+            text = stringResource(R.string.app_name),
             fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold,
             color = colors.textPrimary
         )
         if (version.isNotBlank()) {
             Text(
-                text = "Version $version",
+                text = stringResource(R.string.footer_version, version),
                 fontSize = 11.sp,
                 color = colors.textSecondary,
                 modifier = Modifier.padding(top = Spacing.xs)
             )
         }
         Text(
-            text = "Crafted with \u2665 by ilimon",
+            text = stringResource(R.string.footer_credit),
             fontSize = 12.sp,
             color = colors.textSecondary,
             modifier = Modifier.padding(top = Spacing.sm)
         )
         Text(
-            text = "Bangla-first · Open source · No telemetry",
+            text = stringResource(R.string.footer_tagline),
             fontSize = 11.sp,
             color = colors.textSecondary.copy(alpha = 0.7f),
             modifier = Modifier.padding(top = Spacing.xs)
