@@ -1056,6 +1056,7 @@ class KiebordService : InputMethodService() {
                     onSpacebarTrackpadEnd = ::handleSpacebarTrackpadEnd,
                     suggestions = activeSuggestions,
                     suggestionBarMode = preferencesState.suggestionBarMode,
+                    suggestionTextScale = preferencesState.suggestionTextScale,
                     animationsEnabled = preferencesState.animationsEnabled,
                     onCandidateSelect = ::handleCandidateSelect,
                     hasPersonalMapping = { word ->

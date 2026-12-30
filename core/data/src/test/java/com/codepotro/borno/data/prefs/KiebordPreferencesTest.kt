@@ -19,6 +19,17 @@ class KiebordPreferencesTest {
     }
 
     @Test
+    fun testSuggestionTextScaleDefaultsAndConstants() {
+        val prefs = KiebordPreferences()
+        assertEquals(KiebordPreferences.SUGGESTION_TEXT_SCALE_DEFAULT, prefs.suggestionTextScale)
+        assertEquals(0.85f, KiebordPreferences.SUGGESTION_TEXT_SCALE_SMALL)
+        assertEquals(1.15f, KiebordPreferences.SUGGESTION_TEXT_SCALE_LARGE)
+
+        val largePrefs = prefs.copy(suggestionTextScale = KiebordPreferences.SUGGESTION_TEXT_SCALE_LARGE)
+        assertEquals(KiebordPreferences.SUGGESTION_TEXT_SCALE_LARGE, largePrefs.suggestionTextScale)
+    }
+
+    @Test
     fun testKeypressAndGlideDefaultsAreOff() {
         val prefs = KiebordPreferences()
         assertEquals(false, prefs.vibrateOnKeypress)

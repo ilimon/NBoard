@@ -40,12 +40,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.codepotro.borno.data.layout.LayoutRepository
 import com.codepotro.borno.data.dictionary.BlockedSuggestionsRepository
 import com.codepotro.borno.data.prefs.KiebordPreferences
+import com.codepotro.borno.kiebord.R
 import kotlin.math.roundToInt
 
 @Composable
@@ -69,6 +71,7 @@ fun CorrectionsSuggestionsScreen(
     onUpdateAutoSpaceAfterPunctuation: (Boolean) -> Unit = {},
     onUpdateRemoveSpaceBeforePunctuation: (Boolean) -> Unit = {},
     onUpdateSuggestionBarMode: (String) -> Unit = {},
+    onUpdateSuggestionTextScale: (Float) -> Unit = {},
     onUpdateEmojiSuggestions: (Boolean) -> Unit = {},
     onBack: () -> Unit = {}
 ) {
@@ -218,6 +221,37 @@ fun CorrectionsSuggestionsScreen(
                     selected = preferences.suggestionBarMode == KiebordPreferences.SUGGESTION_BAR_MODE_NORMAL,
                     position = GroupPosition.BOTTOM,
                     onSelect = { onUpdateSuggestionBarMode(KiebordPreferences.SUGGESTION_BAR_MODE_NORMAL) }
+                )
+            }
+        }
+
+        if (preferences.suggestionsEnabled) {
+            Spacer(modifier = Modifier.height(8.dp))
+            SettingsCategoryHeader(title = stringResource(R.string.suggestion_text_size_title))
+
+            SettingsGroup(modifier = Modifier.padding(horizontal = 16.dp)) {
+                SettingsRadioOption(
+                    title = stringResource(R.string.suggestion_text_size_smaller),
+                    subtitle = stringResource(R.string.suggestion_text_size_smaller_summary),
+                    selected = preferences.suggestionTextScale == KiebordPreferences.SUGGESTION_TEXT_SCALE_SMALL,
+                    position = GroupPosition.TOP,
+                    onSelect = { onUpdateSuggestionTextScale(KiebordPreferences.SUGGESTION_TEXT_SCALE_SMALL) }
+                )
+
+                SettingsRadioOption(
+                    title = stringResource(R.string.suggestion_text_size_default),
+                    subtitle = stringResource(R.string.suggestion_text_size_default_summary),
+                    selected = preferences.suggestionTextScale == KiebordPreferences.SUGGESTION_TEXT_SCALE_DEFAULT,
+                    position = GroupPosition.MIDDLE,
+                    onSelect = { onUpdateSuggestionTextScale(KiebordPreferences.SUGGESTION_TEXT_SCALE_DEFAULT) }
+                )
+
+                SettingsRadioOption(
+                    title = stringResource(R.string.suggestion_text_size_larger),
+                    subtitle = stringResource(R.string.suggestion_text_size_larger_summary),
+                    selected = preferences.suggestionTextScale == KiebordPreferences.SUGGESTION_TEXT_SCALE_LARGE,
+                    position = GroupPosition.BOTTOM,
+                    onSelect = { onUpdateSuggestionTextScale(KiebordPreferences.SUGGESTION_TEXT_SCALE_LARGE) }
                 )
             }
         }

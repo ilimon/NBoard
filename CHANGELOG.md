@@ -5,12 +5,21 @@ All notable changes to NBoard Plus are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.1.0] — 2026-12-30
 
 ### Added
+- Suggestion text size setting (Smaller / Default / Larger) under
+  Corrections & Suggestions, applied to the keyboard suggestion strip
 - Landing page rebuilt to the approved design (`docs/styles/`, `docs/scripts/`,
   `docs/assets/`) with real keyboard preview images replacing CSS key mocks;
   README links the landing page and shows theme previews
+- Crisp vector-rendered keyboard preview images for the landing page and
+  README, rendered from the real theme and layout data; new release banner,
+  store feature graphic and social preview art
+
+### Fixed
+- Bangla phonetic: `eZ` now produces `এ্য` (for example `eZap` → `এ্যাপ`) in
+  both the Borno and Swadhin phonetic engines (upstream issue #66)
 
 
 ## [2.0.1] — 2026-12-30

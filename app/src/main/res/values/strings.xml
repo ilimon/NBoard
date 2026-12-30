@@ -118,4 +118,11 @@
     <string name="theme_apply">Apply Theme</string>
     <string name="theme_delete">Delete Theme</string>
     <string name="about_preset_credits">Theme Studio presets include community colour inspirations from Tokyo Night, Nord Frost, Catppuccin and Rosé Pine (MIT-licensed palettes).</string>
+    <string name="suggestion_text_size_title">Suggestion Text Size</string>
+    <string name="suggestion_text_size_smaller">Smaller</string>
+    <string name="suggestion_text_size_smaller_summary">Slightly smaller suggestion text</string>
+    <string name="suggestion_text_size_default">Default</string>
+    <string name="suggestion_text_size_default_summary">Standard suggestion text size</string>
+    <string name="suggestion_text_size_larger">Larger</string>
+    <string name="suggestion_text_size_larger_summary">Larger, more readable suggestion text</string>
 </resources>

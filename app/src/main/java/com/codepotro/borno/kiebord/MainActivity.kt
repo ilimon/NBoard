@@ -810,6 +810,9 @@ fun KiebordSettingsApp(
                             onUpdateSuggestionBarMode = { mode ->
                                 scope.launch { preferencesRepo.updateSuggestionBarMode(mode) }
                             },
+                            onUpdateSuggestionTextScale = { scale ->
+                                scope.launch { preferencesRepo.updateSuggestionTextScale(scale) }
+                            },
                             onUpdateEmojiSuggestions = { enabled ->
                                 scope.launch { preferencesRepo.updateEmojiSuggestions(enabled) }
                             },

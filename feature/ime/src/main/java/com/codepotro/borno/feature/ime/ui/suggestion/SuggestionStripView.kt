@@ -82,6 +82,7 @@ fun SuggestionStripView(
     mode: String = KiebordPreferences.SUGGESTION_BAR_MODE_SCROLLABLE,
     isExpanded: Boolean = false,
     scaleFactor: Float = 1.0f,
+    textScale: Float = 1.0f,
     isFloating: Boolean = false,
     maxVisibleCandidates: Int = 3,
     onExpandToggle: (() -> Unit)? = null,
@@ -110,8 +111,8 @@ fun SuggestionStripView(
             scaleFactor.coerceIn(0.85f, 1.25f)
         }
 
-        val primaryFontSize = (18.5f * effectiveScale).coerceIn(15f, 20f).sp
-        val secondaryFontSize = (17.5f * effectiveScale).coerceIn(14f, 19f).sp
+        val primaryFontSize = (18.5f * effectiveScale * textScale).coerceIn(15f, 24f).sp
+        val secondaryFontSize = (17.5f * effectiveScale * textScale).coerceIn(14f, 23f).sp
 
         val expandBtnSize = (36 * effectiveScale).coerceIn(28f, 38f).dp
         val expandBtnIconSize = (22 * effectiveScale).coerceIn(18f, 22f).dp

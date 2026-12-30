@@ -118,4 +118,11 @@
     <string name="theme_apply">থিম প্রয়োগ করুন</string>
     <string name="theme_delete">থিম মুছুন</string>
     <string name="about_preset_credits">থিম স্টুডিও প্রিসেটে টোকিও নাইট, নর্ড ফ্রস্ট, ক্যাটপাচিনো ও রোজ পাইন-এর কমিউনিটি কালার অনুপ্রাণিত প্যালেট রয়েছে (MIT-লাইসেন্সড)।</string>
+    <string name="suggestion_text_size_title">সাজেশন লেখার আকার</string>
+    <string name="suggestion_text_size_smaller">ছোট</string>
+    <string name="suggestion_text_size_smaller_summary">সাজেশনের লেখা একটু ছোট</string>
+    <string name="suggestion_text_size_default">সাধারণ</string>
+    <string name="suggestion_text_size_default_summary">মানক সাজেশন লেখার আকার</string>
+    <string name="suggestion_text_size_larger">বড়</string>
+    <string name="suggestion_text_size_larger_summary">সাজেশনের লেখা বড় ও স্পষ্ট</string>
 </resources>

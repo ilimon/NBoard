@@ -774,7 +774,7 @@ impl SwadhinPhonetic {
             ("mn", "ম্ন"), ("mp", "ম্প"), ("mv", "ম্ভ"), ("mm", "ম্ম"),
             ("ml", "ম্ল"), ("mb", "ম্ব"), ("mf", "ম্ফ"),
             ("Rg", "ড়্গ"),
-            ("oZ", "অ্য"), ("kO", "কও"),
+            ("oZ", "অ্য"), ("eZ", "এ্য"), ("kO", "কও"),
             ("lbh", "ল্ভ"), ("ldh", "ল্ধ"), ("lkh", "ল্খ"), ("lgh", "ল্ঘ"),
             ("lph", "ল্ফ"), ("lk", "ল্ক"), ("lg", "ল্গ"), ("lT", "ল্ট"),
             ("lD", "ল্ড"), ("lp", "ল্প"), ("lv", "ল্ভ"), ("lm", "ল্ম"),
@@ -1633,6 +1633,15 @@ mod tests {
         assert_eq!(SwadhinPhonetic::convert("aa"), "আআ");
         assert_eq!(SwadhinPhonetic::convert("ia"), "ইআ");
         assert_eq!(SwadhinPhonetic::convert("ka ba"), "কা বা");
+    }
+
+    #[test]
+    fn test_eZ_y_fola() {
+        assert_eq!(SwadhinPhonetic::convert("eZap"), "এ্যাপ");
+        assert_eq!(SwadhinPhonetic::convert_avro("eZap"), "এ্যাপ");
+        assert_eq!(SwadhinPhonetic::convert("EZap"), "এ্যাপ");
+        assert_eq!(SwadhinPhonetic::convert("oZap"), "অ্যাপ");
+        assert_eq!(SwadhinPhonetic::convert("eZ"), "এ্য");
     }
 
     #[test]
