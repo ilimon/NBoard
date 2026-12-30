@@ -585,7 +585,6 @@ fun AppearanceThemesScreen(
     }
 }
 
-@Composable
 private fun categoryTitleRes(category: ThemeCategory): Int = when (category) {
     ThemeCategory.SIGNATURE -> R.string.theme_cat_signature
     ThemeCategory.NBOARD_EXCLUSIVE -> R.string.theme_cat_exclusive
@@ -598,6 +597,7 @@ private fun categoryTitleRes(category: ThemeCategory): Int = when (category) {
     else -> R.string.theme_cat_colors
 }
 
+@Composable
 private fun BlankThemePlusCard(
     modifier: Modifier = Modifier,
     onClick: () -> Unit
@@ -750,11 +750,12 @@ private fun AbstractThemeCard(
                 color = cardBorderColor,
                 shape = cardShape
             )
-            .clickable(onClick = onSelect)
-            .semantics {
-                role = Role.Button
-                contentDescription = cardDescription
-            }
+            .clickable(
+                onClickLabel = cardDescription,
+                role = Role.Button,
+                onClick = onSelect
+            )
+            .semantics { contentDescription = cardDescription }
     ) {
         val imageSpec = scheme.themeSpec?.background?.image
         if (imageSpec != null) {
