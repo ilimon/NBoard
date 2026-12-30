@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] — 2026-12-30
+
 ### Added
 - Landing page at `docs/index.html`, built on the brand assets in `docs/brand/`
   for serving via GitHub Pages
@@ -15,14 +17,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   composed by `scripts/make_release_notes.py` (unit tests in `scripts/tests/`),
   tag-derived APK and artifact names, and a test gate in `release.yml`
   (Kotlin full + lite, Rust, composer tests) before any signed build
+- `scripts/verify.sh` gates: no new hardcoded colours outside `core/theme`,
+  no new hardcoded UI text in `ui/`, and `values-bn` translation parity
+- `BundledThemeQualityTest`: contrast and state rules for every bundled
+  theme, plus catalog and Theme Studio preset checks
+- New themes: NBoard Ink and NBoard Paper (signature pair) and the light
+  Exclusive Verdant; new Signature, Pastels and Deep gallery groups
+- `catalog.json` drives theme order, categories and descriptions
 
 ### Changed
+- Version 2.0.0 (`versionCode` 7)
 - Language pack catalog and all pack download URLs now point to `ilimon/NBoard`
   instead of the original `JayedAhsan/Kiebord` repository; all six `.bornolang`
   files are bundled in `language-packs/releases/` with matching SHA-256 hashes
 - Default pack catalog URL in `LanguagePackRepository` repointed to this repository
 - About screen update check identifies itself as `NBoard-Plus-UpdateCheck`
 - OpenRouter requests identify the app as `NBoard Plus`
+- New `BrandColors` palette in `core/theme` is the single source for settings,
+  keyboard and theme studio colours
+- Debug APK workflow now also builds on pull requests for pre-merge testing
+- All 42 Borno themes now set a contrast-checked active option highlight
+- Theme gallery follows the catalog order with localized titles, theme
+  names on cards and descriptions in the preview sheet
+- Default Dark/Default Light use the NBoard brand accents (the Default
+  Light action key no longer has white-on-grey 1.34:1 text)
+- Theme Studio presets credit Tokyo Night, Nord Frost, Catppuccin and
+  Rosé Pine (MIT) in About and the theme guide
 
 ### Removed
 - `bergamot-spike.yml` workflow (leftover experiment on a deleted branch)
@@ -55,31 +75,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Hardcoded accent-on colors replaced by a shared `onAccent` token; brand
   palette moved to `core/theme` (`BrandColors`)
 - IME status polling now stops while the app is paused (was a 300ms loop)
-
-### Changed
-- New `BrandColors` palette in `core/theme` is the single source for settings,
-  keyboard and theme studio colours
-- Debug APK workflow now also builds on pull requests for pre-merge testing
-
-### Added
-- `scripts/verify.sh` gates: no new hardcoded colours outside `core/theme`,
-  no new hardcoded UI text in `ui/`, and `values-bn` translation parity
-- `BundledThemeQualityTest`: contrast and state rules for every bundled
-  theme, plus catalog and Theme Studio preset checks
-- New themes: NBoard Ink and NBoard Paper (signature pair) and the light
-  Exclusive Verdant; new Signature, Pastels and Deep gallery groups
-- `catalog.json` drives theme order, categories and descriptions
-
-### Changed
-- All 42 Borno themes now set a contrast-checked active option highlight
-- Theme gallery follows the catalog order with localized titles, theme
-  names on cards and descriptions in the preview sheet
-- Default Dark/Default Light use the NBoard brand accents (the Default
-  Light action key no longer has white-on-grey 1.34:1 text)
-- Theme Studio presets credit Tokyo Night, Nord Frost, Catppuccin and
-  Rosé Pine (MIT) in About and the theme guide
-
-### Fixed
 - Orbit's popup label was the same colour as its background; Orbit Retro's
   enter-key gradient now meets 4.5:1 with its label
 
