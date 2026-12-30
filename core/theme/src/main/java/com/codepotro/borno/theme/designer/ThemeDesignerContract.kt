@@ -14,6 +14,7 @@ data class ThemeDesignerColors(
     val textPrimary: Color,
     val textSecondary: Color,
     val accent: Color,
+    val onAccent: Color,
     val divider: Color,
     val inputBackground: Color,
     val inputBorder: Color,

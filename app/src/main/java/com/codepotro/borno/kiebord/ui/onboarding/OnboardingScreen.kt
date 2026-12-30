@@ -53,7 +53,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -287,7 +286,7 @@ private fun WelcomeStep(
 
         // Morph Greeting Text (from Borno's GreetingAnimator)
         MorphGreetingText(
-            textColor = if (colors.isDark) Color.White else Color.Black
+            textColor = colors.textPrimary
         )
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -307,7 +306,7 @@ private fun WelcomeStep(
             shape = CircleShape,
             colors = ButtonDefaults.buttonColors(
                 containerColor = colors.accent,
-                contentColor = Color.White
+                contentColor = colors.onAccent
             ),
             contentPadding = PaddingValues(horizontal = 32.dp),
             modifier = Modifier

@@ -1730,7 +1730,7 @@ internal fun ThemeDesignerScreenContent(
                 Icon(
                     imageVector = Icons.Outlined.Check,
                     contentDescription = null,
-                    tint = if (colors.isDark) Color(0xFF0F141C) else Color.White,
+                    tint = colors.onAccent,
                     modifier = Modifier.size(20.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
@@ -1738,7 +1738,7 @@ internal fun ThemeDesignerScreenContent(
                     text = if (editingThemeId != null) "Update & Apply Theme" else "Save & Apply Theme",
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
-                    color = if (colors.isDark) Color(0xFF0F141C) else Color.White
+                    color = colors.onAccent
                 )
             }
         }
@@ -1850,7 +1850,7 @@ private fun SegmentPill(
     onClick: () -> Unit
 ) {
     val bg = if (selected) colors.accent else colors.inputBackground
-    val fg = if (selected) (if (colors.isDark) Color(0xFF0F141C) else Color.White) else colors.textPrimary
+    val fg = if (selected) colors.onAccent else colors.textPrimary
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(12.dp))
@@ -1983,7 +1983,7 @@ private fun DesignerToggleRow(
                 checked = checked,
                 onCheckedChange = onCheckedChange,
                 colors = SwitchDefaults.colors(
-                    checkedThumbColor = if (colors.isDark) Color(0xFF0F141C) else Color.White,
+                    checkedThumbColor = colors.onAccent,
                     checkedTrackColor = colors.accent
                 )
             )

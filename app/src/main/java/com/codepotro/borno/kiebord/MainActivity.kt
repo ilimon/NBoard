@@ -49,7 +49,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
@@ -57,6 +56,8 @@ import com.codepotro.borno.kiebord.ui.onboarding.OnboardingScreen
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import com.codepotro.borno.kiebord.ui.settings.AboutScreen
 import com.codepotro.borno.kiebord.ui.settings.ApiSettingsScreen
 import com.codepotro.borno.kiebord.ui.settings.TranslatorSettingsScreen
@@ -155,7 +156,7 @@ class MainActivity : ComponentActivity() {
                             background = settingsColors.background,
                             surface = settingsColors.cardBackground,
                             primary = settingsColors.accent,
-                            onPrimary = Color(0xFF0F141C),
+                            onPrimary = settingsColors.onAccent,
                             onSurface = settingsColors.textPrimary
                         )
                     } else {
@@ -163,7 +164,7 @@ class MainActivity : ComponentActivity() {
                             background = settingsColors.background,
                             surface = settingsColors.cardBackground,
                             primary = settingsColors.accent,
-                            onPrimary = Color(0xFFFFFFFF),
+                            onPrimary = settingsColors.onAccent,
                             onSurface = settingsColors.textPrimary
                         )
                     },
@@ -177,10 +178,13 @@ class MainActivity : ComponentActivity() {
                             updateImeStatus()
                         }
 
-                        LaunchedEffect(Unit) {
-                            while (true) {
-                                updateImeStatus()
-                                delay(300L)
+                        val lifecycleOwner = LocalLifecycleOwner.current
+                        LaunchedEffect(lifecycleOwner) {
+                            lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                                while (true) {
+                                    updateImeStatus()
+                                    delay(1000L)
+                                }
                             }
                         }
 
@@ -576,6 +580,7 @@ fun KiebordSettingsApp(
                                     textPrimary = settingsColors.textPrimary,
                                     textSecondary = settingsColors.textSecondary,
                                     accent = settingsColors.accent,
+                                    onAccent = settingsColors.onAccent,
                                     divider = settingsColors.divider,
                                     inputBackground = settingsColors.inputBackground,
                                     inputBorder = settingsColors.inputBorder,
