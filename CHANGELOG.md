@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.0.1] — 2026-12-30
 
+### Added
+- Repo cleanup: removed a stale `.gitignore` entry and the unreferenced
+  `en_sample.dict` asset (`gradle.properties` confirmed unchanged — CI showed
+  its AGP flags are load-bearing)
+- Design tokens wired in: `design/build.py --check` runs in CI (`guard.yml`),
+  the landing page consumes generated `docs/tokens.css`, and generated
+  `core/theme` `DesignTokens.kt` now backs `BrandColors` brand values
+
 ### Fixed
 - Full and Medium APKs built by CI now include the offline Bergamot engine:
   `release.yml` and `debug-apk.yml` build `libbergamot_jni.so` with CMake
