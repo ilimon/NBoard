@@ -6,89 +6,107 @@
 <title>NBoard Plus — Bangla-first, privacy-respecting Android keyboard</title>
 <meta name="description" content="NBoard Plus is a Bangla-first, privacy-respecting Android keyboard. Open source, no telemetry, signed releases.">
 <link rel="icon" href="brand/mark.svg" type="image/svg+xml">
+<!-- Design values mirror design/tokens.json (Kagoj). -->
 <style>
   :root {
-    --ink: #0F1A24;
-    --paper: #F6F1E7;
-    --coral: #F2603B;
-    --emerald: #0E8A6E;
+    --canvas:#F6F1E7; --surface:#FFFFFF; --surfaceAlt:#EFE8DA; --border:#E3DBCE; --outline:#7B7264;
+    --text:#0F1A24; --textMuted:#5E554A; --accent:#B93E0C; --onAccent:#FFFFFF;
+    --success:#0A6B55; --warning:#77500A; --danger:#B3261E;
+    --keyBg:#FFFFFF; --keyFg:#0F1A24; --keyBorder:#E3DBCE; --actionBg:#B93E0C; --actionFg:#FFFFFF;
+    --space-xs:4px; --space-sm:8px; --space-md:12px; --space-lg:16px; --space-xl:24px; --space-xxl:32px; --space-xxxl:48px;
+    --radius-sm:8px; --radius-md:12px; --radius-lg:20px; --radius-pill:999px;
   }
+  @media (prefers-color-scheme: dark) { :root {
+    --canvas:#0F1A24; --surface:#1A2733; --surfaceAlt:#22303E; --border:#2E3D4C; --outline:#8793A0;
+    --text:#F6F1E7; --textMuted:#B5AC9E; --accent:#FF7A57; --onAccent:#0F1A24;
+    --success:#6EE7B7; --warning:#FCD34D; --danger:#F87171;
+    --keyBg:#22303E; --keyFg:#F6F1E7; --keyBorder:#2E3D4C; --actionBg:#FF7A57; --actionFg:#0F1A24;
+  } }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--paper);
-    color: var(--ink);
-    line-height: 1.6;
+    font-family: Inter, 'Noto Sans Bengali', system-ui, sans-serif;
+    background: var(--canvas); color: var(--text); line-height: 1.5;
+    font-size: 16px;
   }
-  a { color: var(--emerald); }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 var(--space-xl); }
 
   header {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 20px 0; flex-wrap: wrap; gap: 12px;
+    padding: var(--space-xl) 0; flex-wrap: wrap; gap: var(--space-md);
   }
-  header img { height: 44px; width: auto; }
-  nav a {
-    color: var(--ink); text-decoration: none; margin-left: 20px;
-    font-size: 0.95rem; font-weight: 500;
-  }
-  nav a:hover, nav a:focus { color: var(--coral); }
+  header img { height: 40px; width: auto; }
+  nav a { color: var(--text); text-decoration: none; margin-left: var(--space-xl); font-size: 14px; font-weight: 600; }
+  nav a:hover, nav a:focus { color: var(--accent); }
 
-  .hero {
-    display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px;
-    align-items: center; padding: 48px 0;
-  }
-  .hero h1 { font-size: 2.4rem; line-height: 1.2; margin-bottom: 16px; }
-  .hero p { font-size: 1.1rem; margin-bottom: 24px; }
-  .hero img { width: 100%; height: auto; border-radius: 12px; }
-
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--space-xxl); align-items: center; padding: var(--space-xxxl) 0; }
+  .hero h1 { font-size: 32px; font-weight: 700; line-height: 40px; margin-bottom: var(--space-md); }
+  .hero p { color: var(--textMuted); margin-bottom: var(--space-xl); }
   .btn {
-    display: inline-block; background: var(--coral); color: #fff;
-    padding: 14px 28px; border-radius: 10px; text-decoration: none;
-    font-weight: 600; font-size: 1.05rem;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--accent); color: var(--onAccent);
+    padding: 0 var(--space-xl); min-height: 48px; border-radius: var(--radius-pill);
+    text-decoration: none; font-weight: 600; font-size: 14px; border: none; cursor: pointer;
+    transition: opacity 120ms;
   }
-  .btn:hover, .btn:focus { background: #d94e2b; }
-  .btn.secondary { background: var(--ink); margin-left: 12px; }
-  .btn.secondary:hover, .btn.secondary:focus { background: #1d2f42; }
+  .btn:hover, .btn:focus { opacity: 0.85; }
+  .btn.secondary { background: transparent; color: var(--text); border: 1px solid var(--outline); margin-left: var(--space-sm); }
 
-  section { padding: 40px 0; }
-  h2 { font-size: 1.6rem; margin-bottom: 20px; }
-
-  .grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
+  .keyboard { background: var(--surfaceAlt); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-md); }
+  .krow { display: flex; gap: var(--space-xs); margin-bottom: var(--space-xs); }
+  .krow:last-child { margin-bottom: 0; }
+  .key {
+    flex: 1; background: var(--keyBg); color: var(--keyFg); border: 1px solid var(--keyBorder);
+    border-radius: var(--radius-sm); min-height: 40px; display: flex; align-items: center; justify-content: center; font-size: 13px;
   }
-  .card {
-    background: #fff; border: 1px solid #e5ddcb; border-radius: 12px;
-    padding: 20px;
-  }
-  .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
-  .card p { font-size: 0.95rem; }
+  .key.action { background: var(--actionBg); color: var(--actionFg); border-color: transparent; }
+  .key.space { flex: 3; }
 
-  .privacy { background: var(--ink); color: var(--paper); border-radius: 16px; padding: 32px; }
-  .privacy h2 { color: var(--paper); }
-  .privacy a { color: #7fd4b8; }
-  .privacy ul { margin: 12px 0 0 20px; }
-  .privacy li { margin-bottom: 8px; }
+  section { padding: var(--space-xxl) 0; }
+  h2 { font-size: 18px; font-weight: 600; line-height: 24px; margin-bottom: var(--space-md); }
+  .muted { color: var(--textMuted); font-size: 14px; line-height: 20px; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-lg); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-xl); }
+  .card h3 { font-size: 16px; font-weight: 600; margin-bottom: var(--space-sm); }
+  .card p { font-size: 14px; color: var(--textMuted); }
+
+  .themes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); max-width: 560px; }
+  .theme-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-md); position: relative; }
+  .theme-card.selected { border: 2px solid var(--accent); }
+  .theme-card .check { position: absolute; top: var(--space-sm); right: var(--space-sm); width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--onAccent); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .theme-card .tname { font-size: 14px; font-weight: 600; margin-top: var(--space-sm); }
+  .theme-card .keyboard { margin: 0; padding: var(--space-sm); }
+
+  .privacy { background: var(--surfaceAlt); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-xxl); }
+  .privacy ul { margin: var(--space-md) 0 0 var(--space-xl); }
+  .privacy li { margin-bottom: var(--space-sm); }
+
+  .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); margin: var(--space-lg) 0; }
+  .dl-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-lg); }
+  .dl-card h3 { font-size: 14px; font-weight: 600; margin-bottom: var(--space-xs); }
+  .dl-card a { font-size: 13px; }
 
   .fingerprint {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.85rem; word-break: break-all;
-    background: #fff; border: 1px solid #e5ddcb; border-radius: 8px;
-    padding: 12px 16px; margin: 12px 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; word-break: break-all;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--space-md) var(--space-lg); margin: var(--space-md) 0;
   }
+  details { border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-md); margin-bottom: var(--space-sm); background: var(--surface); }
+  summary { font-weight: 600; font-size: 14px; cursor: pointer; }
+  details p { margin-top: var(--space-sm); }
 
-  footer {
-    border-top: 1px solid #e5ddcb; margin-top: 40px; padding: 24px 0 40px;
-    font-size: 0.9rem;
-  }
-  footer p { margin-bottom: 6px; }
+  footer { border-top: 1px solid var(--border); margin-top: var(--space-xxl); padding: var(--space-xl) 0 var(--space-xxxl); font-size: 14px; }
+  footer .fbrand { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm); }
+  footer .fbrand img { width: 28px; height: 28px; }
+  footer p { margin-bottom: var(--space-xs); color: var(--textMuted); }
+  footer a { color: var(--accent); }
 
   @media (max-width: 800px) {
     .hero { grid-template-columns: 1fr; }
-    .hero h1 { font-size: 1.8rem; }
-    nav a { margin-left: 12px; }
+    .hero h1 { font-size: 28px; line-height: 36px; }
+    nav a { margin-left: var(--space-md); }
+    .themes, .dl-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -102,6 +120,7 @@
     </a>
     <nav aria-label="Main navigation">
       <a href="#features">Features</a>
+      <a href="#themes">Themes</a>
       <a href="#privacy">Privacy</a>
       <a href="#download">Download</a>
       <a href="https://github.com/ilimon/NBoard">Source</a>
@@ -111,43 +130,48 @@
   <div class="hero">
     <div>
       <h1>Bangla-first typing.<br>Not a byte of telemetry.</h1>
-      <p>NBoard Plus is a community-maintained, open-source Android keyboard
-         built on the KieBoard+ lineage. No analytics, no tracking, no network
-         calls without your explicit opt-in.</p>
-      <a class="btn" href="#download">Download APK</a>
+      <p class="muted" style="font-size:16px;line-height:24px;">NBoard Plus is a community-maintained, open-source Android keyboard built on the KieBoard+ lineage. No analytics, no tracking, no network calls without your explicit opt-in.</p>
+      <a class="btn" href="#download">Download free</a>
       <a class="btn secondary" href="https://github.com/ilimon/NBoard/releases/latest">All releases</a>
     </div>
-    <div>
-      <img src="brand/art-feature-graphic.svg" alt="Illustration of a paper keycap with the NBoard Plus mark on a deep ink background">
+    <div class="keyboard" aria-label="Keyboard preview">
+      <div class="krow"><div class="key">q</div><div class="key">w</div><div class="key">e</div><div class="key">r</div><div class="key">t</div><div class="key">y</div><div class="key">u</div><div class="key">i</div><div class="key">o</div><div class="key">p</div></div>
+      <div class="krow"><div class="key">a</div><div class="key">s</div><div class="key">d</div><div class="key">f</div><div class="key">g</div><div class="key">h</div><div class="key">j</div><div class="key">k</div><div class="key">l</div></div>
+      <div class="krow"><div class="key action">shift</div><div class="key">z</div><div class="key">x</div><div class="key">c</div><div class="key">v</div><div class="key">b</div><div class="key">n</div><div class="key">m</div><div class="key action">enter</div></div>
+      <div class="krow"><div class="key space">space</div></div>
     </div>
   </div>
 
   <section id="features">
     <h2>Features</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Bangla first</h3>
-        <p>Borno Phonetic, Avro, Probhat, National, Unijoy and more, backed by the Rust <code>borno-engine</code> core.</p>
+    <div class="features">
+      <div class="card"><h3>Bangla first</h3><p>Borno Phonetic, Avro, Probhat, National, Unijoy and more, backed by the Rust borno-engine core.</p></div>
+      <div class="card"><h3>Gesture typing</h3><p>Swipe typing across supported layouts, with cursor-aware suggestions and next-word predictions on-device.</p></div>
+      <div class="card"><h3>Clipboard protection</h3><p>OTP-style codes, card numbers and password-like tokens are detected and never suggested or stored.</p></div>
+      <div class="card"><h3>Themes &amp; layouts</h3><p>JSON theme engine with import/export, dynamic layouts, and .bornolang language packs.</p></div>
+      <div class="card"><h3>Quick actions</h3><p>Long-press toggles and per-key remapping, such as Z → Undo.</p></div>
+      <div class="card"><h3>Opt-in translation</h3><p>On-device or online translation, disabled by default. Nothing leaves your device unless you enable it.</p></div>
+    </div>
+  </section>
+
+  <section id="themes">
+    <h2>Themes that feel like a keyboard</h2>
+    <p class="muted" style="margin-bottom: var(--space-lg);">Every preset shows real keys, legends, borders and shadows — not just flat colours.</p>
+    <div class="themes">
+      <div class="theme-card selected">
+        <span class="check">✓</span>
+        <div class="keyboard">
+          <div class="krow"><div class="key">a</div><div class="key">s</div><div class="key">d</div><div class="key">f</div></div>
+          <div class="krow"><div class="key space">space</div><div class="key action">enter</div></div>
+        </div>
+        <div class="tname">Paper</div>
       </div>
-      <div class="card">
-        <h3>Gesture typing</h3>
-        <p>Swipe typing across supported layouts, with cursor-aware suggestions and next-word predictions on-device.</p>
-      </div>
-      <div class="card">
-        <h3>Clipboard protection</h3>
-        <p>OTP-style codes, card numbers and password-like tokens are detected and never suggested or stored.</p>
-      </div>
-      <div class="card">
-        <h3>Themes &amp; layouts</h3>
-        <p>JSON theme engine with import/export, dynamic layouts, and <code>.bornolang</code> language packs.</p>
-      </div>
-      <div class="card">
-        <h3>Quick actions</h3>
-        <p>Long-press toggles and per-key remapping, such as <code>Z → Undo</code>.</p>
-      </div>
-      <div class="card">
-        <h3>Opt-in translation</h3>
-        <p>On-device or online translation, disabled by default. Nothing leaves your device unless you enable it.</p>
+      <div class="theme-card">
+        <div class="keyboard" style="background:#0F1A24;">
+          <div class="krow"><div class="key" style="background:#22303E;color:#F6F1E7;border-color:#2E3D4C;">a</div><div class="key" style="background:#22303E;color:#F6F1E7;border-color:#2E3D4C;">s</div><div class="key" style="background:#22303E;color:#F6F1E7;border-color:#2E3D4C;">d</div><div class="key" style="background:#22303E;color:#F6F1E7;border-color:#2E3D4C;">f</div></div>
+          <div class="krow"><div class="key space" style="background:#22303E;color:#F6F1E7;border-color:#2E3D4C;">space</div><div class="key action">enter</div></div>
+        </div>
+        <div class="tname">Ink</div>
       </div>
     </div>
   </section>
@@ -155,7 +179,7 @@
   <section id="privacy">
     <div class="privacy">
       <h2>Privacy by default</h2>
-      <ul>
+      <ul class="muted" style="font-size:14px;">
         <li>No telemetry, analytics, or tracking SDKs of any kind.</li>
         <li>No network call without explicit user opt-in.</li>
         <li>Clipboard sensitive-data detection keeps OTPs and card numbers out of suggestions.</li>
@@ -166,22 +190,31 @@
 
   <section id="download">
     <h2>Download &amp; verify</h2>
-    <p>Grab the latest signed build from the
-       <a href="https://github.com/ilimon/NBoard/releases/latest">Releases page</a>.
-       Full and Lite editions are available for <code>arm64-v8a</code> and
-       <code>armeabi-v7a</code>. Both editions share one app ID — install only one.</p>
-    <p>Verify the signing certificate of any APK with <code>apksigner verify --print-certs</code>.
-       Expected SHA-256 digest:</p>
+    <p class="muted" style="font-size:16px;line-height:24px;">Grab the latest signed build from the <a href="https://github.com/ilimon/NBoard/releases/latest">Releases page</a>. Pick the edition and ABI that match your device.</p>
+    <div class="dl-grid">
+      <div class="dl-card"><h3>Full edition</h3><p class="muted">All features, incl. ML Kit and Bergamot translation</p><p style="margin-top:8px;"><a href="https://github.com/ilimon/NBoard/releases/latest">arm64-v8a</a> · <a href="https://github.com/ilimon/NBoard/releases/latest">armeabi-v7a</a></p></div>
+      <div class="dl-card"><h3>Lite edition</h3><p class="muted">Smaller install, core typing features</p><p style="margin-top:8px;"><a href="https://github.com/ilimon/NBoard/releases/latest">arm64-v8a</a> · <a href="https://github.com/ilimon/NBoard/releases/latest">armeabi-v7a</a></p></div>
+    </div>
+    <p class="muted"><strong>Which one?</strong> Most phones need <strong>arm64-v8a</strong>. Choose <strong>Lite</strong> for a smaller install, <strong>Full</strong> for all features. Full and Lite share one app ID — install only one edition.</p>
+    <p class="muted" style="margin-top: var(--space-lg);">Verify the signing certificate with <code>apksigner verify --print-certs</code>. Expected SHA-256 digest:</p>
     <p class="fingerprint">94:31:83:76:1F:A7:0D:F7:9C:67:00:A8:62:6A:F7:62:2C:20:63:7C:E0:92:6F:C4:FA:61:B7:CC:26:CD:4C:BE</p>
-    <p>If your APK shows a different certificate, do not install it —
-       <a href="https://github.com/ilimon/NBoard/issues">open an issue</a>.</p>
+    <p class="muted">If your APK shows a different certificate, do not install it — <a href="https://github.com/ilimon/NBoard/issues">open an issue</a>.</p>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <details><summary>Is it free?</summary><p class="muted">Yes. NBoard Plus is free and open source under GPL-3.0.</p></details>
+    <details><summary>Does it collect my typing?</summary><p class="muted">No. There is no telemetry, and no network call happens without your explicit opt-in.</p></details>
+    <details><summary>Which ABI should I pick?</summary><p class="muted">Most modern phones use arm64-v8a. Older devices may need armeabi-v7a.</p></details>
   </section>
 
   <footer>
-    <p><strong>NBoard Plus</strong> — open source under
-       <a href="https://github.com/ilimon/NBoard/blob/main/LICENSE">GPL-3.0</a>.
-       A community fork of <a href="https://github.com/Aapan19/Kiebord">KieBoard+</a> by Aapan19,
-       itself a fork of <a href="https://github.com/JayedAhsan/Kiebord">Kiebord</a> by Jayed Ahsan Saad (Codepotro).</p>
+    <div class="fbrand">
+      <img src="brand/mark.svg" alt="">
+      <strong>NBoard Plus</strong>
+    </div>
+    <p>Crafted by ilimon · Bangla-first · Open source · No telemetry</p>
+    <p>Open source under <a href="https://github.com/ilimon/NBoard/blob/main/LICENSE">GPL-3.0</a>. A community fork of <a href="https://github.com/Aapan19/Kiebord">KieBoard+</a> by Aapan19, itself a fork of <a href="https://github.com/JayedAhsan/Kiebord">Kiebord</a> by Jayed Ahsan Saad (Codepotro).</p>
     <p>
       <a href="https://github.com/ilimon/NBoard">Source</a> ·
       <a href="https://github.com/ilimon/NBoard/blob/main/CHANGELOG.md">Changelog</a> ·
