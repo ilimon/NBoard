@@ -38,6 +38,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.codepotro.borno.theme.KeyboardColorScheme
+import androidx.compose.ui.res.stringResource
+import com.codepotro.borno.feature.ime.R
 
 /**
  * CardView containing 2-row horizontally scrollable emoji search results on top,
@@ -121,7 +123,7 @@ fun EmojiSearchResultsGrid(
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = "No emoji found",
+                text = stringResource(R.string.emoji_no_found),
                 color = colorScheme.keyForeground.copy(alpha = 0.5f),
                 fontSize = 13.sp
             )
@@ -200,7 +202,7 @@ fun EmojiSearchBarRow(
         ) {
             Icon(
                 imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                contentDescription = "Back",
+                contentDescription = stringResource(R.string.common_back),
                 tint = colorScheme.keyForeground,
                 modifier = Modifier.size(20.dp)
             )
@@ -238,7 +240,7 @@ fun EmojiSearchBarRow(
                 if (query.isNotEmpty()) {
                     Icon(
                         imageVector = Icons.Outlined.Close,
-                        contentDescription = "Clear",
+                        contentDescription = stringResource(R.string.common_clear),
                         tint = colorScheme.keyForeground.copy(alpha = 0.6f),
                         modifier = Modifier
                             .size(18.dp)

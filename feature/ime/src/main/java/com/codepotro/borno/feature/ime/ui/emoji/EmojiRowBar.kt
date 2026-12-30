@@ -44,6 +44,8 @@ import com.codepotro.borno.theme.effectiveToolbarForeground
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.codepotro.borno.feature.ime.R
 
 val DEFAULT_EMOJI_ROW_ITEMS: List<String> = listOf("😊", "😁", "😂", "❤️", "😍", "🙁", "😎", "👍", "🔥", "🎉")
 
@@ -199,7 +201,7 @@ fun EmojiRowBar(
             ) {
                 Icon(
                     imageVector = Icons.Outlined.Close,
-                    contentDescription = "Hide Emoji Row",
+                    contentDescription = stringResource(R.string.emoji_hide_row),
                     tint = colorScheme.effectiveToolbarForeground,
                     modifier = Modifier.size(closeIconSize)
                 )

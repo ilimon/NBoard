@@ -33,6 +33,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.codepotro.borno.theme.KiebordTheme
+import androidx.compose.ui.res.stringResource
+import com.codepotro.borno.feature.ime.R
 
 /** Offline kaomoji picker panel. Tapping a kaomoji inserts it as text. */
 @Composable
@@ -59,7 +61,7 @@ fun KaomojiPanelView(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Kaomoji",
+                text = stringResource(R.string.kaomoji_title),
                 color = colorScheme.keyForeground,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -69,7 +71,7 @@ fun KaomojiPanelView(
             IconButton(onClick = onClose) {
                 Icon(
                     imageVector = Icons.Outlined.Close,
-                    contentDescription = "Close",
+                    contentDescription = stringResource(R.string.common_close),
                     tint = colorScheme.keyForeground
                 )
             }

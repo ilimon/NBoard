@@ -155,6 +155,7 @@ import com.codepotro.borno.feature.ime.clipboard.ClipboardEntry
 import com.codepotro.borno.feature.ime.clipboard.ScreenshotWatcher
 import com.codepotro.borno.feature.ime.ui.clipboard.ClipboardImage
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.ui.res.stringResource
 
 sealed class UndoRedoPillState {
     data class CanUndo(val text: String, val isPaste: Boolean = false, val isBatchDelete: Boolean = false) : UndoRedoPillState()
@@ -1555,14 +1556,14 @@ fun KeyboardRootView(
                         } else if (isIncognitoMode) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_incognito),
-                                contentDescription = "Incognito Mode",
+                                contentDescription = stringResource(R.string.incognito_mode),
                                 tint = colorScheme.effectiveToolbarForeground,
                                 modifier = Modifier.size((24 * scaleFactor).coerceAtLeast(18f).dp)
                             )
                         } else {
                             Icon(
                                 painter = painterResource(R.drawable.ic_kiebord_top),
-                                contentDescription = "All Tools",
+                                contentDescription = stringResource(R.string.all_tools),
                                 tint = colorScheme.effectiveToolbarForeground,
                                 modifier = Modifier.size((26 * scaleFactor).coerceAtLeast(18f).dp)
                             )
@@ -1694,7 +1695,7 @@ fun KeyboardRootView(
                                                 .clip(RoundedCornerShape(8.dp))
                                         )
                                         Text(
-                                            text = "Paste screenshot",
+                                            text = stringResource(R.string.paste_screenshot),
                                             color = colorScheme.effectiveToolbarForeground,
                                             fontSize = pillFontSize,
                                             fontWeight = FontWeight.SemiBold,
@@ -1710,7 +1711,7 @@ fun KeyboardRootView(
                                     ) {
                                         Icon(
                                             imageVector = Icons.Outlined.Close,
-                                            contentDescription = "Dismiss",
+                                            contentDescription = stringResource(R.string.common_dismiss),
                                             tint = colorScheme.effectiveToolbarForeground,
                                             modifier = Modifier.size(pillIconSize)
                                         )
@@ -1737,7 +1738,7 @@ fun KeyboardRootView(
                                 ) {
                                     Icon(
                                         imageVector = Icons.AutoMirrored.Outlined.Assignment,
-                                        contentDescription = "Quick paste",
+                                        contentDescription = stringResource(R.string.quick_paste),
                                         tint = pillFg,
                                         modifier = Modifier.size(pillIconSize)
                                     )
@@ -1778,12 +1779,12 @@ fun KeyboardRootView(
                                         ) {
                                             Icon(
                                                 painter = painterResource(id = R.drawable.ic_undo),
-                                                contentDescription = "Undo",
+                                                contentDescription = stringResource(R.string.common_undo),
                                                 tint = undoFg,
                                                 modifier = Modifier.size(undoIconSize)
                                             )
                                             Text(
-                                                text = "Undo",
+                                                text = stringResource(R.string.common_undo),
                                                 color = undoFg,
                                                 fontSize = pillFontSize,
                                                 fontWeight = FontWeight.SemiBold
@@ -1819,12 +1820,12 @@ fun KeyboardRootView(
                                         ) {
                                             Icon(
                                                 painter = painterResource(id = R.drawable.ic_redo),
-                                                contentDescription = "Redo",
+                                                contentDescription = stringResource(R.string.common_redo),
                                                 tint = redoFg,
                                                 modifier = Modifier.size(undoIconSize)
                                             )
                                             Text(
-                                                text = "Redo",
+                                                text = stringResource(R.string.common_redo),
                                                 color = redoFg,
                                                 fontSize = pillFontSize,
                                                 fontWeight = FontWeight.SemiBold

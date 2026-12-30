@@ -1,6 +1,6 @@
-# Kiebord Keyboard Layout Development Guide
+# NBoard Plus Keyboard Layout Development Guide (Kiebord format)
 
-This guide describes how to create, test, and package custom keyboard layouts for Kiebord using the JSON layout format.
+This guide describes how to create, test, and package custom keyboard layouts for NBoard Plus using the JSON layout format, inherited from Kiebord.
 
 ---
 

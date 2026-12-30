@@ -43,6 +43,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.codepotro.borno.theme.KiebordTheme
+import androidx.compose.ui.res.stringResource
+import com.codepotro.borno.feature.ime.R
 
 @Composable
 fun LiveResizerOverlay(
@@ -421,7 +423,7 @@ fun LiveResizerOverlay(
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.DragHandle,
-                            contentDescription = "Move Keyboard",
+                            contentDescription = stringResource(R.string.rz_move_keyboard),
                             tint = colorScheme.keyForeground.copy(alpha = 0.85f),
                             modifier = Modifier.size(20.dp)
                         )
@@ -442,7 +444,7 @@ fun LiveResizerOverlay(
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.RestartAlt,
-                            contentDescription = "Reset",
+                            contentDescription = stringResource(R.string.common_reset),
                             tint = colorScheme.keyForeground,
                             modifier = Modifier.size(20.dp)
                         )
@@ -471,7 +473,7 @@ fun LiveResizerOverlay(
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.Close,
-                            contentDescription = "Cancel",
+                            contentDescription = stringResource(R.string.common_cancel),
                             tint = colorScheme.keyForeground.copy(alpha = 0.85f),
                             modifier = Modifier.size(20.dp)
                         )
@@ -491,7 +493,7 @@ fun LiveResizerOverlay(
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.Check,
-                                contentDescription = "Save",
+                                contentDescription = stringResource(R.string.common_save),
                                 tint = Color.White,
                                 modifier = Modifier.size(18.dp)
                             )

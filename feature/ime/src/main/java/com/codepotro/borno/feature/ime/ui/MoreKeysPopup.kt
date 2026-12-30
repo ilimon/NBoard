@@ -63,6 +63,7 @@ import kotlin.math.abs
 import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.roundToInt
+import androidx.compose.ui.res.stringResource
 
 private const val HOVER_FOLLOW = 0.35f
 
@@ -352,7 +353,7 @@ private fun MoreKeyCell(
             "ACTION_EMOJI", "action:emoji", "EMOJI" -> {
                 Icon(
                     imageVector = Icons.Outlined.Mood,
-                    contentDescription = "Emoji",
+                    contentDescription = stringResource(R.string.key_emoji),
                     tint = contentColor,
                     modifier = Modifier.size(actionIconSize)
                 )
@@ -360,7 +361,7 @@ private fun MoreKeyCell(
             "ACTION_NEW_LINE", "ACTION_NEWLINE", "action:newline", "NEWLINE" -> {
                 Icon(
                     imageVector = Icons.AutoMirrored.Outlined.KeyboardReturn,
-                    contentDescription = "New Line",
+                    contentDescription = stringResource(R.string.me_new_line),
                     tint = contentColor,
                     modifier = Modifier.size(actionIconSize)
                 )
@@ -368,7 +369,7 @@ private fun MoreKeyCell(
             "ACTION_SELECT_ALL", "action:select_all", "SELECT_ALL" -> {
                 Icon(
                     imageVector = Icons.Outlined.SelectAll,
-                    contentDescription = "Select All",
+                    contentDescription = stringResource(R.string.common_select_all),
                     tint = contentColor,
                     modifier = Modifier.size(actionIconSize)
                 )
@@ -376,7 +377,7 @@ private fun MoreKeyCell(
             "ACTION_CUT", "action:cut", "CUT" -> {
                 Icon(
                     imageVector = Icons.Outlined.ContentCut,
-                    contentDescription = "Cut",
+                    contentDescription = stringResource(R.string.common_cut),
                     tint = contentColor,
                     modifier = Modifier.size(actionIconSize)
                 )
@@ -384,7 +385,7 @@ private fun MoreKeyCell(
             "ACTION_COPY", "action:copy", "COPY" -> {
                 Icon(
                     imageVector = Icons.Outlined.ContentCopy,
-                    contentDescription = "Copy",
+                    contentDescription = stringResource(R.string.common_copy),
                     tint = contentColor,
                     modifier = Modifier.size(actionIconSize)
                 )
@@ -392,7 +393,7 @@ private fun MoreKeyCell(
             "ACTION_PASTE", "action:paste", "PASTE" -> {
                 Icon(
                     imageVector = Icons.Outlined.ContentPaste,
-                    contentDescription = "Paste",
+                    contentDescription = stringResource(R.string.common_paste),
                     tint = contentColor,
                     modifier = Modifier.size(actionIconSize)
                 )
@@ -400,7 +401,7 @@ private fun MoreKeyCell(
             "ACTION_UNDO", "action:undo", "UNDO" -> {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_undo),
-                    contentDescription = "Undo",
+                    contentDescription = stringResource(R.string.common_undo),
                     tint = contentColor,
                     modifier = Modifier.size(actionIconSize)
                 )
@@ -408,7 +409,7 @@ private fun MoreKeyCell(
             "ACTION_REDO", "action:redo", "REDO" -> {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_redo),
-                    contentDescription = "Redo",
+                    contentDescription = stringResource(R.string.common_redo),
                     tint = contentColor,
                     modifier = Modifier.size(actionIconSize)
                 )
@@ -416,7 +417,7 @@ private fun MoreKeyCell(
             "ACTION_SETTINGS", "action:settings", "SETTINGS" -> {
                 Icon(
                     imageVector = Icons.Filled.Settings,
-                    contentDescription = "Settings",
+                    contentDescription = stringResource(R.string.common_settings),
                     tint = contentColor,
                     modifier = Modifier.size(actionIconSize)
                 )
@@ -424,7 +425,7 @@ private fun MoreKeyCell(
             "ACTION_ONE_HANDED", "action:one_handed", "ONE_HANDED" -> {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_one_handed),
-                    contentDescription = "One-Handed",
+                    contentDescription = stringResource(R.string.me_one_handed),
                     tint = contentColor,
                     modifier = Modifier.size(actionIconSize)
                 )

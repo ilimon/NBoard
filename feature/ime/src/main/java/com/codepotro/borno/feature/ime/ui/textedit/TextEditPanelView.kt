@@ -41,6 +41,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.codepotro.borno.theme.KiebordTheme
 import com.codepotro.borno.theme.ThemeColorUtils
+import androidx.compose.ui.res.stringResource
+import com.codepotro.borno.feature.ime.R
 
 @Composable
 fun TextEditPanelView(
@@ -124,14 +126,14 @@ fun TextEditPanelView(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                        contentDescription = "Back",
+                        contentDescription = stringResource(R.string.common_back),
                         tint = headerFg,
                         modifier = Modifier.size(20.dp)
                     )
                 }
 
                 Text(
-                    text = "Text editing",
+                    text = stringResource(R.string.te_title),
                     color = headerFg,
                     fontWeight = FontWeight.Normal,
                     fontSize = headerTitleSize,
@@ -159,7 +161,7 @@ fun TextEditPanelView(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowLeft,
-                        contentDescription = "Left",
+                        contentDescription = stringResource(R.string.te_left),
                         tint = navKeyFg,
                         modifier = Modifier.size(24.dp)
                     )
@@ -184,7 +186,7 @@ fun TextEditPanelView(
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.KeyboardArrowUp,
-                            contentDescription = "Up",
+                            contentDescription = stringResource(R.string.te_up),
                             tint = navKeyFg,
                             modifier = Modifier.size(24.dp)
                         )
@@ -205,7 +207,7 @@ fun TextEditPanelView(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "Select",
+                            text = stringResource(R.string.te_select),
                             color = if (isSelecting) activeSelectFg else navKeyFg,
                             fontSize = selectFontSize,
                             fontWeight = if (isSelecting) FontWeight.SemiBold else FontWeight.Normal,
@@ -228,7 +230,7 @@ fun TextEditPanelView(
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.KeyboardArrowDown,
-                            contentDescription = "Down",
+                            contentDescription = stringResource(R.string.te_down),
                             tint = navKeyFg,
                             modifier = Modifier.size(24.dp)
                         )
@@ -247,7 +249,7 @@ fun TextEditPanelView(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
-                        contentDescription = "Right",
+                        contentDescription = stringResource(R.string.te_right),
                         tint = navKeyFg,
                         modifier = Modifier.size(24.dp)
                     )
@@ -275,7 +277,7 @@ fun TextEditPanelView(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "Select all",
+                            text = stringResource(R.string.te_select_all),
                             color = actionKeyFg,
                             fontSize = actionFontSize,
                             fontWeight = FontWeight.Normal,
@@ -298,7 +300,7 @@ fun TextEditPanelView(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "Cut",
+                            text = stringResource(R.string.common_cut),
                             color = actionKeyFg,
                             fontSize = actionFontSize,
                             fontWeight = FontWeight.Normal,
@@ -321,7 +323,7 @@ fun TextEditPanelView(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "Copy",
+                            text = stringResource(R.string.common_copy),
                             color = actionKeyFg,
                             fontSize = actionFontSize,
                             fontWeight = FontWeight.Normal,
@@ -344,7 +346,7 @@ fun TextEditPanelView(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "Paste",
+                            text = stringResource(R.string.common_paste),
                             color = actionKeyFg,
                             fontSize = actionFontSize,
                             fontWeight = FontWeight.Normal,
@@ -412,7 +414,7 @@ fun TextEditPanelView(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Outlined.Backspace,
-                        contentDescription = "Backspace",
+                        contentDescription = stringResource(R.string.key_backspace),
                         tint = actionKeyFg,
                         modifier = Modifier.size(22.dp)
                     )

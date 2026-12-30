@@ -27,6 +27,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.codepotro.borno.theme.KiebordTheme
 import com.codepotro.borno.theme.ThemeColorUtils
+import androidx.compose.ui.res.stringResource
+import com.codepotro.borno.feature.ime.R
 
 /**
  * Overlay dialog shown when a suggestion candidate is long-pressed.
@@ -95,7 +97,7 @@ fun SuggestionLongPressDialog(
                 Spacer(modifier = Modifier.height(6.dp))
 
                 Text(
-                    text = "Choose an action for this learned word",
+                    text = stringResource(R.string.lw_title),
                     color = colorScheme.keyForeground.copy(alpha = 0.78f),
                     fontSize = 13.sp,
                     fontFamily = KiebordTheme.fontFamily,
@@ -134,7 +136,7 @@ fun SuggestionLongPressDialog(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Remove Word",
+                        text = stringResource(R.string.lw_remove_word),
                         color = secondaryBtnFg,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
@@ -154,7 +156,7 @@ fun SuggestionLongPressDialog(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Block suggestion",
+                        text = stringResource(R.string.lw_block),
                         color = secondaryBtnFg,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
@@ -172,7 +174,7 @@ fun SuggestionLongPressDialog(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Cancel",
+                        text = stringResource(R.string.common_cancel),
                         color = colorScheme.keyForeground.copy(alpha = 0.7f),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
@@ -221,7 +223,7 @@ fun SuggestionLongPressDialog(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "Cancel",
+                            text = stringResource(R.string.common_cancel),
                             color = colorScheme.keyForeground.copy(alpha = 0.7f),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Medium,
@@ -261,7 +263,7 @@ fun SuggestionLongPressDialog(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Block suggestion",
+                        text = stringResource(R.string.lw_block),
                         color = secondaryBtnFg,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,

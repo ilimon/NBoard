@@ -79,6 +79,8 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.stateDescription
 
 /**
  * Checks whether the given string contains any Bengali characters (letters, vowel signs, digits, punctuation).
@@ -753,11 +755,14 @@ fun KeycapView(
         } else when (key.type) {
             KeyType.SHIFT -> {
                 val shiftIconSize = (25f * iconScaleFactor).coerceAtLeast(14f).dp
+                val shiftLabel = stringResource(R.string.key_shift)
+                val oneShotLabel = stringResource(R.string.key_shift_one_shot)
+                val capsLockLabel = stringResource(R.string.key_caps_lock)
                 when (shiftState) {
                     ShiftState.UNSHIFTED -> {
                         Icon(
                             painter = painterResource(R.drawable.ic_shift),
-                            contentDescription = "Shift",
+                            contentDescription = shiftLabel,
                             tint = foregroundColor,
                             modifier = Modifier.size(shiftIconSize)
                         )
@@ -765,17 +770,21 @@ fun KeycapView(
                     ShiftState.ONE_SHOT -> {
                         Icon(
                             painter = painterResource(R.drawable.ic_shift_active),
-                            contentDescription = "Shift One-Shot",
+                            contentDescription = shiftLabel,
                             tint = foregroundColor,
-                            modifier = Modifier.size(shiftIconSize)
+                            modifier = Modifier
+                                .size(shiftIconSize)
+                                .semantics { stateDescription = oneShotLabel }
                         )
                     }
                     ShiftState.CAPS_LOCK -> {
                         Icon(
                             painter = painterResource(R.drawable.ic_caps_lock),
-                            contentDescription = "Caps Lock",
+                            contentDescription = shiftLabel,
                             tint = foregroundColor,
-                            modifier = Modifier.size(shiftIconSize)
+                            modifier = Modifier
+                                .size(shiftIconSize)
+                                .semantics { stateDescription = capsLockLabel }
                         )
                     }
                 }
@@ -783,7 +792,7 @@ fun KeycapView(
             KeyType.DELETE -> {
                 Icon(
                     imageVector = Icons.AutoMirrored.Outlined.Backspace,
-                    contentDescription = "Backspace",
+                    contentDescription = stringResource(R.string.key_backspace),
                     tint = foregroundColor,
                     modifier = Modifier.size(actionIconSize)
                 )
@@ -820,7 +829,7 @@ fun KeycapView(
             KeyType.EMOJI -> {
                 Icon(
                     imageVector = Icons.Outlined.Mood,
-                    contentDescription = "Emoji",
+                    contentDescription = stringResource(R.string.key_emoji),
                     tint = foregroundColor,
                     modifier = Modifier.size((20 * iconScaleFactor).coerceAtLeast(11f).dp)
                 )
@@ -828,7 +837,7 @@ fun KeycapView(
             KeyType.SWITCH_LANGUAGE -> {
                 Icon(
                     imageVector = Icons.Outlined.Language,
-                    contentDescription = "Switch Language",
+                    contentDescription = stringResource(R.string.key_switch_language),
                     tint = foregroundColor,
                     modifier = Modifier.size((20 * iconScaleFactor).coerceAtLeast(11f).dp)
                 )
@@ -848,7 +857,7 @@ fun KeycapView(
                 } else {
                     Icon(
                         imageVector = Icons.Outlined.SpaceBar,
-                        contentDescription = "Space",
+                        contentDescription = stringResource(R.string.key_space),
                         tint = foregroundColor,
                         modifier = Modifier.size((22 * iconScaleFactor).coerceAtLeast(12f).dp)
                     )

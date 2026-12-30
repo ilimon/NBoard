@@ -44,7 +44,7 @@ data class KeyboardColorScheme(
                 return shiftActiveColor
             }
             val isDark = themeSpec?.isDark ?: ThemeColorUtils.isColorDark(containerBackground)
-            return if (isDark) Color(0xFF38BDF8) else Color(0xFF0284C7)
+            return if (isDark) Color(0xFF34D399) else Color(0xFF0E8A6E)
         }
 
     fun resolveKeycapVisual(

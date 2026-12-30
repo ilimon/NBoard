@@ -316,7 +316,7 @@ data class ThemeDesignerState(
             schemaVersion = 2,
             id = id,
             name = name.ifBlank { "My Theme" },
-            author = designerName.trim().ifBlank { "Kiebord" },
+            author = designerName.trim().ifBlank { "NBoard Plus" },
             isDark = isDark,
             background = background,
             characterKey = KeycapStyleSpec(

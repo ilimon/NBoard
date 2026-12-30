@@ -7,12 +7,14 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -40,12 +42,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.codepotro.borno.kiebord.R
 import com.codepotro.borno.kiebord.ui.settings.LocalSettingsColors
 import com.codepotro.borno.common.model.ShiftState
 import com.codepotro.borno.data.layout.PredefinedLayouts
@@ -96,7 +102,7 @@ fun OnboardingPreferencesStep(
                 .padding(horizontal = 12.dp, vertical = 6.dp)
         ) {
             Text(
-                text = "Step 4 of 4",
+                text = stringResource(R.string.onb_step_of, 4, 4),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
                 color = colors.accent
@@ -106,7 +112,7 @@ fun OnboardingPreferencesStep(
         Spacer(modifier = Modifier.height(14.dp))
 
         Text(
-            text = "Personalize Your Typing",
+            text = stringResource(R.string.onb_prefs_title),
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             color = colors.textPrimary
@@ -115,7 +121,7 @@ fun OnboardingPreferencesStep(
         Spacer(modifier = Modifier.height(6.dp))
 
         Text(
-            text = "Customize borders, quick number access, and secondary key hints. The keyboard below updates live with your choices.",
+            text = stringResource(R.string.onb_prefs_desc),
             fontSize = 13.sp,
             lineHeight = 18.sp,
             color = colors.textSecondary
@@ -125,7 +131,7 @@ fun OnboardingPreferencesStep(
 
         // Live Real Keyboard View Preview
         Text(
-            text = "REAL KEYBOARD PREVIEW",
+            text = stringResource(R.string.onb_preview_label),
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
             color = colors.accent,
@@ -186,21 +192,21 @@ fun OnboardingPreferencesStep(
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             // Toggle 1: Key Borders
             PreferenceToggleCard(
-                title = "Key Borders",
+                title = stringResource(R.string.onb_opt_borders),
                 checked = showKeyBorders,
                 onCheckedChange = { showKeyBorders = it }
             )
 
             // Toggle 2: Number Row
             PreferenceToggleCard(
-                title = "Number Row",
+                title = stringResource(R.string.onb_opt_number_row),
                 checked = showNumberRow,
                 onCheckedChange = { showNumberRow = it }
             )
 
             // Toggle 3: Show Secondary Keys
             PreferenceToggleCard(
-                title = "Show Secondary Keys",
+                title = stringResource(R.string.onb_opt_secondary),
                 checked = showSecondaryKeys,
                 onCheckedChange = { showSecondaryKeys = it }
             )
@@ -214,11 +220,11 @@ fun OnboardingPreferencesStep(
             shape = CircleShape,
             colors = ButtonDefaults.buttonColors(
                 containerColor = colors.accent,
-                contentColor = Color.White
+                contentColor = colors.onAccent
             ),
             modifier = Modifier
                 .fillMaxWidth()
-                .height(48.dp)
+                .defaultMinSize(minHeight = 48.dp)
         ) {
             Icon(
                 imageVector = Icons.Default.Check,
@@ -227,7 +233,7 @@ fun OnboardingPreferencesStep(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "Finish Setup",
+                text = stringResource(R.string.onb_finish),
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -242,13 +248,20 @@ private fun PreferenceToggleCard(
     onCheckedChange: (Boolean) -> Unit
 ) {
     val colors = LocalSettingsColors.current
+    val stateLabel =
+        if (checked) stringResource(R.string.state_on) else stringResource(R.string.state_off)
 
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
             .border(1.dp, colors.cardBorder, RoundedCornerShape(14.dp))
-            .clickable { onCheckedChange(!checked) },
+            .toggleable(
+                value = checked,
+                role = Role.Switch,
+                onValueChange = onCheckedChange
+            )
+            .semantics { stateDescription = stateLabel },
         colors = CardDefaults.cardColors(containerColor = colors.cardBackground)
     ) {
         Row(
@@ -267,9 +280,9 @@ private fun PreferenceToggleCard(
 
             Switch(
                 checked = checked,
-                onCheckedChange = onCheckedChange,
+                onCheckedChange = null,
                 colors = SwitchDefaults.colors(
-                    checkedThumbColor = Color.White,
+                    checkedThumbColor = colors.onAccent,
                     checkedTrackColor = colors.accent,
                     uncheckedThumbColor = colors.textSecondary,
                     uncheckedTrackColor = colors.iconBackground

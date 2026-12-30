@@ -57,6 +57,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.res.stringResource
 import com.codepotro.borno.kiebord.R
 
 private val GITHUB_REPO_URL = "https://github.com/" + com.codepotro.borno.kiebord.BuildConfig.REPO_SLUG
@@ -386,7 +387,7 @@ fun AboutScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "KieBoard+ is the result of over 6 years of development on Borno Keyboard and heavily relies on its foundational source code and transliteration architecture, though Borno Keyboard itself is closed source. This codebase underwent an intensive AI-driven migration and heavy refactoring (transitioning from Java & C++ to modern Kotlin & Rust), with each change carefully reviewed and verified by me. KieBoard+ also proudly builds upon many remarkable open-source components. We gratefully acknowledge the following projects:",
+                        text = stringResource(R.string.about_credits),
                         fontSize = 12.sp,
                         color = colors.textSecondary,
                         lineHeight = 16.sp,

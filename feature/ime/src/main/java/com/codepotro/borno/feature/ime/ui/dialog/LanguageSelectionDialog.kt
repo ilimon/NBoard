@@ -57,6 +57,8 @@ import com.codepotro.borno.data.layout.PredefinedLayouts
 import kotlinx.coroutines.launch
 import com.codepotro.borno.theme.KiebordTheme
 import com.codepotro.borno.theme.ThemeColorUtils
+import androidx.compose.ui.res.stringResource
+import com.codepotro.borno.feature.ime.R
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -137,7 +139,7 @@ fun LanguageSelectionDialog(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Select Layout",
+                    text = stringResource(R.string.lang_select_layout),
                     color = colorScheme.keyForeground,
                     fontSize = 14.5.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -220,7 +222,7 @@ fun LanguageSelectionDialog(
                             ) {
                                 Icon(
                                     imageVector = Icons.Filled.Check,
-                                    contentDescription = "Active",
+                                    contentDescription = stringResource(R.string.lang_active),
                                     tint = activeAccent,
                                     modifier = Modifier.size(13.dp)
                                 )
@@ -267,7 +269,7 @@ fun LanguageSelectionDialog(
                     )
                     Spacer(modifier = Modifier.width(5.dp))
                     Text(
-                        text = "More Layouts...",
+                        text = stringResource(R.string.lang_more_layouts),
                         color = colorScheme.keyForeground.copy(alpha = 0.88f),
                         fontSize = 12.sp,
                         maxLines = 1,
@@ -297,7 +299,7 @@ fun LanguageSelectionDialog(
                     )
                     Spacer(modifier = Modifier.width(5.dp))
                     Text(
-                        text = "Other Keyboards",
+                        text = stringResource(R.string.lang_other_keyboards),
                         color = colorScheme.keyForeground.copy(alpha = 0.88f),
                         fontSize = 12.sp,
                         maxLines = 1,

@@ -26,6 +26,8 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.codepotro.borno.theme.KiebordTheme
+import androidx.compose.ui.res.stringResource
+import com.codepotro.borno.feature.ime.R
 
 @Composable
 fun OneHandedSideBar(
@@ -80,7 +82,7 @@ fun OneHandedSideBar(
             ) {
                 Icon(
                     imageVector = Icons.Outlined.DragHandle,
-                    contentDescription = "Adjust one-handed padding",
+                    contentDescription = stringResource(R.string.oh_adjust_padding),
                     tint = colorScheme.keyForeground,
                     modifier = Modifier.size(22.dp)
                 )
@@ -104,7 +106,7 @@ fun OneHandedSideBar(
             ) {
                 Icon(
                     imageVector = Icons.Outlined.Fullscreen,
-                    contentDescription = "Expand keyboard to full width",
+                    contentDescription = stringResource(R.string.oh_expand_full),
                     tint = colorScheme.keyForeground,
                     modifier = Modifier.size(24.dp)
                 )
@@ -132,7 +134,7 @@ fun OneHandedSideBar(
                     } else {
                         Icons.AutoMirrored.Outlined.KeyboardArrowLeft
                     },
-                    contentDescription = "Change one-handed direction",
+                    contentDescription = stringResource(R.string.oh_change_direction),
                     tint = colorScheme.keyForeground,
                     modifier = Modifier.size(24.dp)
                 )

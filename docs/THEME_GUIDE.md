@@ -1,6 +1,6 @@
-# Kiebord Keyboard Theme Development & Import Guide
+# NBoard Plus Keyboard Theme Development & Import Guide (Kiebord format)
 
-This guide describes how to create, customize, and import keyboard themes for Kiebord using the unified `.bornotheme` format.
+This guide describes how to create, customize, and import keyboard themes for NBoard Plus using the unified `.bornotheme` format, inherited from Kiebord.
 
 ---
 

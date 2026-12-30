@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.toggleable
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -50,12 +51,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.codepotro.borno.kiebord.R
-import com.codepotro.borno.kiebord.ui.onboarding.MorphGreetingText
+import com.codepotro.borno.theme.BrandColors
 
 @Immutable
 data class SettingsColors(
@@ -89,74 +95,77 @@ data class SettingsColors(
     val activeBtnBg: Color,
     val activeBtnText: Color,
     val activeBtnBorder: Color,
+    val onAccent: Color,
     val isDark: Boolean
 )
 
 val DarkSettingsColors = SettingsColors(
-    background = Color(0xFF0F1A24),
-    cardBackground = Color(0xFF1A2733),
-    cardBorder = Color(0x1AFFFFFF),
-    iconBackground = Color(0xFF22303E),
-    textPrimary = Color(0xFFF6F1E7),
-    textSecondary = Color(0xFFB5AC9E),
-    accent = Color(0xFFF2603B),
-    destructive = Color(0xFFF87171),
-    sectionTitle = Color(0xFFF2603B),
-    divider = Color(0xFF22303E),
-    inputBackground = Color(0xFF16222E),
-    inputBorder = Color(0xFF2E3D4C),
-    dialogBackground = Color(0xFF1A2733),
-    warningCardBg = Color(0xFF2A1F14),
-    warningCardBorder = Color(0x4DFBBF24),
-    warningCardText = Color(0xFFFCD34D),
-    warningCardSubtext = Color(0xFFFBBF24),
-    warningBtnBg = Color(0xFFFBBF24),
-    warningBtnText = Color(0xFF0F1A24),
-    warningSecondaryBtnBg = Color(0x26FFFFFF),
-    warningSecondaryBtnText = Color(0xFFF6F1E7),
-    warningSecondaryBtnBorder = Color(0x33FFFFFF),
-    activeCardBg = Color(0xFF0F2A22),
-    activeCardBorder = Color(0x4D34D399),
-    activeCardText = Color(0xFFA7F3D0),
-    activeCardSubtext = Color(0xFF6EE7B7),
-    activeCardIcon = Color(0xFF34D399),
-    activeBtnBg = Color(0x2634D399),
-    activeBtnText = Color(0xFF6EE7B7),
-    activeBtnBorder = Color(0x4D34D399),
+    background = BrandColors.Dark.background,
+    cardBackground = BrandColors.Dark.cardBackground,
+    cardBorder = BrandColors.Dark.cardBorder,
+    iconBackground = BrandColors.Dark.iconBackground,
+    textPrimary = BrandColors.Dark.textPrimary,
+    textSecondary = BrandColors.Dark.textSecondary,
+    accent = BrandColors.Dark.accent,
+    destructive = BrandColors.Dark.destructive,
+    sectionTitle = BrandColors.Dark.sectionTitle,
+    divider = BrandColors.Dark.divider,
+    inputBackground = BrandColors.Dark.inputBackground,
+    inputBorder = BrandColors.Dark.inputBorder,
+    dialogBackground = BrandColors.Dark.dialogBackground,
+    warningCardBg = BrandColors.Dark.warningCardBg,
+    warningCardBorder = BrandColors.Dark.warningCardBorder,
+    warningCardText = BrandColors.Dark.warningCardText,
+    warningCardSubtext = BrandColors.Dark.warningCardSubtext,
+    warningBtnBg = BrandColors.Dark.warningBtnBg,
+    warningBtnText = BrandColors.Dark.warningBtnText,
+    warningSecondaryBtnBg = BrandColors.Dark.warningSecondaryBtnBg,
+    warningSecondaryBtnText = BrandColors.Dark.warningSecondaryBtnText,
+    warningSecondaryBtnBorder = BrandColors.Dark.warningSecondaryBtnBorder,
+    activeCardBg = BrandColors.Dark.activeCardBg,
+    activeCardBorder = BrandColors.Dark.activeCardBorder,
+    activeCardText = BrandColors.Dark.activeCardText,
+    activeCardSubtext = BrandColors.Dark.activeCardSubtext,
+    activeCardIcon = BrandColors.Dark.activeCardIcon,
+    activeBtnBg = BrandColors.Dark.activeBtnBg,
+    activeBtnText = BrandColors.Dark.activeBtnText,
+    activeBtnBorder = BrandColors.Dark.activeBtnBorder,
+    onAccent = BrandColors.Dark.onAccent,
     isDark = true
 )
 
 val LightSettingsColors = SettingsColors(
-    background = Color(0xFFF6F1E7),
-    cardBackground = Color(0xFFFFFFFF),
-    cardBorder = Color(0xFFE7DFD0),
-    iconBackground = Color(0xFFEFE8DA),
-    textPrimary = Color(0xFF0F1A24),
-    textSecondary = Color(0xFF6E6255),
-    accent = Color(0xFFC2410C),
-    destructive = Color(0xFFA83A16),
-    sectionTitle = Color(0xFFC2410C),
-    divider = Color(0xFFE7DFD0),
-    inputBackground = Color(0xFFFBF8F1),
-    inputBorder = Color(0xFFD8CDB8),
-    dialogBackground = Color(0xFFFFFFFF),
-    warningCardBg = Color(0xFFFDF1E3),
-    warningCardBorder = Color(0xFFF0D9B5),
-    warningCardText = Color(0xFF7C3A06),
-    warningCardSubtext = Color(0xFF9A5A12),
-    warningBtnBg = Color(0xFFC2410C),
-    warningBtnText = Color(0xFFFFFFFF),
-    warningSecondaryBtnBg = Color(0xFFFFFFFF),
-    warningSecondaryBtnText = Color(0xFF7C3A06),
-    warningSecondaryBtnBorder = Color(0xFFF0D9B5),
-    activeCardBg = Color(0xFFE9F5EF),
-    activeCardBorder = Color(0xFFA9DCC3),
-    activeCardText = Color(0xFF085C48),
-    activeCardSubtext = Color(0xFF0E6B4F),
-    activeCardIcon = Color(0xFF0E8A6E),
-    activeBtnBg = Color(0xFFFFFFFF),
-    activeBtnText = Color(0xFF085C48),
-    activeBtnBorder = Color(0xFFA9DCC3),
+    background = BrandColors.Light.background,
+    cardBackground = BrandColors.Light.cardBackground,
+    cardBorder = BrandColors.Light.cardBorder,
+    iconBackground = BrandColors.Light.iconBackground,
+    textPrimary = BrandColors.Light.textPrimary,
+    textSecondary = BrandColors.Light.textSecondary,
+    accent = BrandColors.Light.accent,
+    destructive = BrandColors.Light.destructive,
+    sectionTitle = BrandColors.Light.sectionTitle,
+    divider = BrandColors.Light.divider,
+    inputBackground = BrandColors.Light.inputBackground,
+    inputBorder = BrandColors.Light.inputBorder,
+    dialogBackground = BrandColors.Light.dialogBackground,
+    warningCardBg = BrandColors.Light.warningCardBg,
+    warningCardBorder = BrandColors.Light.warningCardBorder,
+    warningCardText = BrandColors.Light.warningCardText,
+    warningCardSubtext = BrandColors.Light.warningCardSubtext,
+    warningBtnBg = BrandColors.Light.warningBtnBg,
+    warningBtnText = BrandColors.Light.warningBtnText,
+    warningSecondaryBtnBg = BrandColors.Light.warningSecondaryBtnBg,
+    warningSecondaryBtnText = BrandColors.Light.warningSecondaryBtnText,
+    warningSecondaryBtnBorder = BrandColors.Light.warningSecondaryBtnBorder,
+    activeCardBg = BrandColors.Light.activeCardBg,
+    activeCardBorder = BrandColors.Light.activeCardBorder,
+    activeCardText = BrandColors.Light.activeCardText,
+    activeCardSubtext = BrandColors.Light.activeCardSubtext,
+    activeCardIcon = BrandColors.Light.activeCardIcon,
+    activeBtnBg = BrandColors.Light.activeBtnBg,
+    activeBtnText = BrandColors.Light.activeBtnText,
+    activeBtnBorder = BrandColors.Light.activeBtnBorder,
+    onAccent = BrandColors.Light.onAccent,
     isDark = false
 )
 
@@ -189,45 +198,45 @@ fun SettingsUnifiedTopBar(
 ) {
     val colors = LocalSettingsColors.current
     val title = when (screen) {
-        is SettingsScreen.Main -> "NBoard Plus"
-        is SettingsScreen.AppearanceThemes -> "Appearance & Themes"
-        is SettingsScreen.ThemeDesigner -> "Theme Studio"
-        is SettingsScreen.KeyboardLayouts -> "Keyboard Layouts"
-        is SettingsScreen.LanguageExtensions -> "Language Extensions"
-        is SettingsScreen.Preferences -> "Preferences"
-        is SettingsScreen.SmartGestures -> "Smart Gestures"
-        is SettingsScreen.QuickActions -> "Quick Actions"
-        is SettingsScreen.CorrectionsSuggestions -> "Corrections & Suggestions"
-        is SettingsScreen.PersonalDictionary -> "Personal Dictionary"
-        is SettingsScreen.Clipboard -> "Clipboard"
-        is SettingsScreen.ClipboardManager -> "Manage Clips"
-        is SettingsScreen.Translator -> "Translator"
-        is SettingsScreen.Api -> "API"
-        is SettingsScreen.VoiceTyping -> "Voice Typing"
-        is SettingsScreen.BackupRestore -> "Backup & Restore"
-        is SettingsScreen.About -> "About NBoard Plus"
-        is SettingsScreen.Onboarding -> "Setup Wizard"
+        is SettingsScreen.Main -> stringResource(R.string.app_name)
+        is SettingsScreen.AppearanceThemes -> stringResource(R.string.nav_appearance_themes)
+        is SettingsScreen.ThemeDesigner -> stringResource(R.string.title_theme_studio)
+        is SettingsScreen.KeyboardLayouts -> stringResource(R.string.nav_keyboard_layouts)
+        is SettingsScreen.LanguageExtensions -> stringResource(R.string.nav_language_extensions)
+        is SettingsScreen.Preferences -> stringResource(R.string.nav_preferences)
+        is SettingsScreen.SmartGestures -> stringResource(R.string.nav_smart_gestures)
+        is SettingsScreen.QuickActions -> stringResource(R.string.pref_quick_actions)
+        is SettingsScreen.CorrectionsSuggestions -> stringResource(R.string.nav_corrections_suggestions)
+        is SettingsScreen.PersonalDictionary -> stringResource(R.string.nav_personal_dictionary)
+        is SettingsScreen.Clipboard -> stringResource(R.string.nav_clipboard)
+        is SettingsScreen.ClipboardManager -> stringResource(R.string.title_manage_clips)
+        is SettingsScreen.Translator -> stringResource(R.string.nav_translator)
+        is SettingsScreen.Api -> stringResource(R.string.nav_api)
+        is SettingsScreen.VoiceTyping -> stringResource(R.string.nav_voice_typing)
+        is SettingsScreen.BackupRestore -> stringResource(R.string.nav_backup_restore)
+        is SettingsScreen.About -> stringResource(R.string.nav_about)
+        is SettingsScreen.Onboarding -> stringResource(R.string.setup_wizard)
     }
 
     val subtitle: String? = when (screen) {
-        is SettingsScreen.Main -> "Bangla-first · No telemetry"
-        is SettingsScreen.AppearanceThemes -> "Themes & key styling"
-        is SettingsScreen.ThemeDesigner -> if (screen.editingThemeId != null) "Edit custom theme" else "Create & customize theme"
-        is SettingsScreen.KeyboardLayouts -> "Active layouts & preview"
-        is SettingsScreen.LanguageExtensions -> "Download & sideload languages, layouts & dictionaries"
-        is SettingsScreen.Preferences -> "Haptics, key display & feedback"
-        is SettingsScreen.SmartGestures -> "Delete gestures & spacebar trackpad"
-        is SettingsScreen.QuickActions -> "Long-press action overrides"
-        is SettingsScreen.CorrectionsSuggestions -> "Candidate strip, auto-fix & glide typing"
-        is SettingsScreen.PersonalDictionary -> "Custom words & shortcut mappings"
-        is SettingsScreen.Clipboard -> "Clipboard preferences & cleanup"
-        is SettingsScreen.ClipboardManager -> "Search, filter & organize clips"
-        is SettingsScreen.Translator -> "Engines, languages & offline packs"
-        is SettingsScreen.Api -> "API keys for online translators"
-        is SettingsScreen.VoiceTyping -> "Speech recognition & providers"
-        is SettingsScreen.BackupRestore -> "Import, export & data migration"
+        is SettingsScreen.Main -> stringResource(R.string.sub_main)
+        is SettingsScreen.AppearanceThemes -> stringResource(R.string.sub_appearance)
+        is SettingsScreen.ThemeDesigner -> if (screen.editingThemeId != null) stringResource(R.string.sub_studio_edit) else stringResource(R.string.sub_studio_create)
+        is SettingsScreen.KeyboardLayouts -> stringResource(R.string.sub_layouts)
+        is SettingsScreen.LanguageExtensions -> stringResource(R.string.sub_lang_ext)
+        is SettingsScreen.Preferences -> stringResource(R.string.sub_preferences)
+        is SettingsScreen.SmartGestures -> stringResource(R.string.sub_gestures)
+        is SettingsScreen.QuickActions -> stringResource(R.string.sub_quick_actions)
+        is SettingsScreen.CorrectionsSuggestions -> stringResource(R.string.sub_corrections)
+        is SettingsScreen.PersonalDictionary -> stringResource(R.string.sub_personal_dict)
+        is SettingsScreen.Clipboard -> stringResource(R.string.sub_clipboard)
+        is SettingsScreen.ClipboardManager -> stringResource(R.string.sub_manage_clips)
+        is SettingsScreen.Translator -> stringResource(R.string.sub_translator)
+        is SettingsScreen.Api -> stringResource(R.string.sub_api)
+        is SettingsScreen.VoiceTyping -> stringResource(R.string.sub_voice)
+        is SettingsScreen.BackupRestore -> stringResource(R.string.sub_backup)
         is SettingsScreen.About -> null
-        is SettingsScreen.Onboarding -> "Welcome to Kiebord"
+        is SettingsScreen.Onboarding -> stringResource(R.string.sub_welcome)
     }
 
     val isMain = screen == SettingsScreen.Main
@@ -259,20 +268,34 @@ fun SettingsUnifiedTopBar(
                     )
                 }
             } else {
+                val backLabel = stringResource(R.string.back)
                 Box(
                     modifier = Modifier
-                        .size(40.dp)
+                        .size(48.dp)
                         .clip(RoundedCornerShape(AppRadius.pill))
-                        .background(colors.iconBackground)
-                        .clickable(onClick = onBack),
+                        .clickable(
+                            onClickLabel = backLabel,
+                            role = Role.Button,
+                            onClick = onBack
+                        )
+                        .semantics { contentDescription = backLabel }
+                        .padding(4.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Back",
-                        tint = colors.textPrimary,
-                        modifier = Modifier.size(22.dp)
-                    )
+                    Box(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(RoundedCornerShape(AppRadius.pill))
+                            .background(colors.iconBackground),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = null,
+                            tint = colors.textPrimary,
+                            modifier = Modifier.size(22.dp)
+                        )
+                    }
                 }
             }
         }
@@ -286,24 +309,13 @@ fun SettingsUnifiedTopBar(
             modifier = Modifier.weight(1f)
         ) { (t, s) ->
             Column {
-                if (isMain) {
-                    MorphGreetingText(
-                        words = listOf("NBoard Plus"),
-                        textColor = colors.textPrimary,
-                        fontSize = 26.sp,
-                        height = 34.dp,
-                        centerAligned = false,
-                        holdDurationMs = 2600L
-                    )
-                } else {
-                    Text(
-                        text = t,
-                        fontSize = 22.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = colors.textPrimary,
-                        lineHeight = 28.sp
-                    )
-                }
+                Text(
+                    text = t,
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colors.textPrimary,
+                    lineHeight = 28.sp
+                )
                 if (!s.isNullOrBlank()) {
                     Text(
                         text = s,
@@ -339,27 +351,27 @@ fun SettingsFooter() {
         )
         Spacer(modifier = Modifier.height(Spacing.sm))
         Text(
-            text = "NBoard Plus",
+            text = stringResource(R.string.app_name),
             fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold,
             color = colors.textPrimary
         )
         if (version.isNotBlank()) {
             Text(
-                text = "Version $version",
+                text = stringResource(R.string.footer_version, version),
                 fontSize = 11.sp,
                 color = colors.textSecondary,
                 modifier = Modifier.padding(top = Spacing.xs)
             )
         }
         Text(
-            text = "Crafted with \u2665 by ilimon",
+            text = stringResource(R.string.footer_credit),
             fontSize = 12.sp,
             color = colors.textSecondary,
             modifier = Modifier.padding(top = Spacing.sm)
         )
         Text(
-            text = "Bangla-first · Open source · No telemetry",
+            text = stringResource(R.string.footer_tagline),
             fontSize = 11.sp,
             color = colors.textSecondary.copy(alpha = 0.7f),
             modifier = Modifier.padding(top = Spacing.xs)
@@ -605,10 +617,17 @@ fun SettingsNavigationItem(
     }
 
     val clickableRow: @Composable () -> Unit = {
+        val openLabel = stringResource(R.string.open_item, title)
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier)
+                .then(
+                    if (enabled) Modifier.clickable(
+                        onClickLabel = openLabel,
+                        role = Role.Button,
+                        onClick = onClick
+                    ) else Modifier
+                )
                 .then(if (!enabled) Modifier.alpha(0.5f) else Modifier)
         ) { row() }
     }
@@ -687,7 +706,7 @@ fun SettingsToggleItem(
                 Spacer(modifier = Modifier.width(Spacing.md))
                 Switch(
                     checked = checked,
-                    onCheckedChange = onCheckedChange,
+                    onCheckedChange = null,
                     enabled = enabled,
                     colors = SwitchDefaults.colors(
                         checkedThumbColor = Color.White,
@@ -702,10 +721,18 @@ fun SettingsToggleItem(
     }
 
     val clickableRow: @Composable () -> Unit = {
+        val stateLabel =
+            if (checked) stringResource(R.string.state_on) else stringResource(R.string.state_off)
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .then(if (enabled) Modifier.clickable { onCheckedChange(!checked) } else Modifier)
+                .toggleable(
+                    value = checked,
+                    enabled = enabled,
+                    role = Role.Switch,
+                    onValueChange = onCheckedChange
+                )
+                .semantics { stateDescription = stateLabel }
                 .then(if (!enabled) Modifier.alpha(0.5f) else Modifier)
         ) { row() }
     }

@@ -63,6 +63,7 @@ import androidx.compose.ui.res.painterResource
 import com.codepotro.borno.feature.ime.R
 import com.codepotro.borno.theme.KiebordTheme
 import com.codepotro.borno.theme.effectiveToolbarForeground
+import androidx.compose.ui.res.stringResource
 
 enum class ToolbarAction {
     TEXT_EDIT,
@@ -145,7 +146,7 @@ fun ReorderableToolbar(
         ) {
             if (isCustomizeMode) {
                 Text(
-                    text = "Drag tools here",
+                    text = stringResource(R.string.tools_drag_here),
                     style = MaterialTheme.typography.bodySmall,
                     color = colorScheme.keyForeground.copy(alpha = 0.45f)
                 )
