@@ -13,7 +13,7 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Rust](https://img.shields.io/badge/Core-Rust%20borno--engine-orange?logo=rust&logoColor=white)](native/borno-engine)
 
-**[Download APK](https://github.com/ilimon/NBoard/releases/latest)** · **[Report an Issue](https://github.com/ilimon/NBoard/issues)** · **[Changelog](CHANGELOG.md)** · **[Fork Notes](FORK.md)**
+**[Download APK](https://github.com/ilimon/NBoard/releases/latest)** · **[Landing page](https://ilimon.github.io/NBoard/)** · **[Report an Issue](https://github.com/ilimon/NBoard/issues)** · **[Changelog](CHANGELOG.md)** · **[Fork Notes](FORK.md)**
 
 </div>
 
@@ -80,6 +80,18 @@ See [`FORK.md`](FORK.md) for the complete fork history, backport candidates, and
 - Immediate theme re-application on keyboard show
 - Defensive resource loading (adaptive icon + vector fallback)
 - Signed APK compatibility across file managers and installers (v1 + v2 signatures)
+
+---
+
+## Keyboard & Theme Previews
+
+Real keyboard renders from the app — **49 built-in themes**, including the
+NBoard Exclusive set (Emerald, Meridian, Orbit, Orbit Retro) and the
+NBoard Ink / NBoard Paper signature pair.
+
+![NBoard Exclusive keyboard themes](docs/assets/images/keyboards/exclusive-grid.jpg)
+
+See the [landing page](https://ilimon.github.io/NBoard/) for the full design, theme showcase and downloads.
 
 ---
 

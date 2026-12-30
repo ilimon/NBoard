@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Landing page rebuilt to the approved design (`docs/styles/`, `docs/scripts/`,
+  `docs/assets/`) with real keyboard preview images replacing CSS key mocks;
+  README links the landing page and shows theme previews
+
+
 ## [2.0.1] — 2026-12-30
 
 ### Added
