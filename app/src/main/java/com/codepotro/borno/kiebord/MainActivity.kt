@@ -677,6 +677,9 @@ fun KiebordSettingsApp(
                             onUpdateCursorTrackpad = { enabled ->
                                 scope.launch { preferencesRepo.updateCursorTrackpadEnabled(enabled) }
                             },
+                            onUpdateSplitKeyboardEnabled = { enabled ->
+                                scope.launch { preferencesRepo.updateSplitKeyboardEnabled(enabled) }
+                            },
                             onUpdateOneHandedMode = { mode ->
                                 scope.launch { preferencesRepo.updateOneHandedMode(mode) }
                             },

@@ -79,6 +79,7 @@ data class KiebordPreferences(
     val learnedWordsMinOccurrences: Int = DEFAULT_LEARNED_WORDS_MIN_OCCURRENCES,
     val gestureTypingEnabled: Boolean = false,
     val showGestureTrail: Boolean = true,
+    val splitKeyboardEnabled: Boolean = false,
     val autoCapitalization: Boolean = true,
     val doubleSpacePeriod: Boolean = true,
     val autoSpaceAfterSuggestion: Boolean = true,

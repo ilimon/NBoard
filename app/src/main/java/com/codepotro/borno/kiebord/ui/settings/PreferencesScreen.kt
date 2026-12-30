@@ -63,6 +63,7 @@ fun PreferencesScreen(
     onUpdateShowEmojiKey: (Boolean) -> Unit = {},
     onUpdateCursorTrackpad: (Boolean) -> Unit = {},
     onUpdateOneHandedMode: (String) -> Unit,
+    onUpdateSplitKeyboardEnabled: (Boolean) -> Unit = {},
     onUpdateLongPressDelete: (Boolean) -> Unit = {},
     onUpdateSelectiveDeleteMode: (String) -> Unit = {},
     onUpdateHardwareKeyboardEnabled: (Boolean) -> Unit = {},
@@ -92,6 +93,18 @@ fun PreferencesScreen(
                 checked = preferences.multilingualTyping,
                 position = GroupPosition.ALONE,
                 onCheckedChange = onUpdateMultilingualTyping
+            )
+        }
+
+        SettingsCategoryHeader(title = "Keyboard Layout")
+
+        SettingsGroup(modifier = Modifier.padding(horizontal = 16.dp)) {
+            SettingsToggleItem(
+                title = "Split Keyboard",
+                subtitle = "Split the keyboard into left and right halves on tablets and foldables",
+                checked = preferences.splitKeyboardEnabled,
+                position = GroupPosition.ALONE,
+                onCheckedChange = onUpdateSplitKeyboardEnabled
             )
         }
 
