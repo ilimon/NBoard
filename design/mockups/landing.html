@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NBoard Plus — landing mockup (Kagoj)</title>
+<!-- Mockup only. Values mirror design/tokens.json (Kagoj). Open in a browser at phone width. -->
+<style>
+  :root {
+    --canvas:#F6F1E7; --surface:#FFFFFF; --surfaceAlt:#EFE8DA; --border:#E3DBCE; --outline:#7B7264;
+    --text:#0F1A24; --textMuted:#5E554A; --accent:#B93E0C; --onAccent:#FFFFFF;
+    --success:#0A6B55; --warning:#77500A; --danger:#B3261E;
+    --keyBg:#FFFFFF; --keyFg:#0F1A24; --keyBorder:#E3DBCE; --actionBg:#B93E0C; --actionFg:#FFFFFF;
+    --space-xs:4px; --space-sm:8px; --space-md:12px; --space-lg:16px; --space-xl:24px; --space-xxl:32px; --space-xxxl:48px;
+    --radius-sm:8px; --radius-md:12px; --radius-lg:20px; --radius-pill:999px;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --canvas:#0F1A24; --surface:#1A2733; --surfaceAlt:#22303E; --border:#2E3D4C; --outline:#8793A0;
+    --text:#F6F1E7; --textMuted:#B5AC9E; --accent:#FF7A57; --onAccent:#0F1A24;
+    --success:#6EE7B7; --warning:#FCD34D; --danger:#F87171;
+    --keyBg:#22303E; --keyFg:#F6F1E7; --keyBorder:#2E3D4C; --actionBg:#FF7A57; --actionFg:#0F1A24;
+  } }
+  :root[data-theme="dark"] {
+    --canvas:#0F1A24; --surface:#1A2733; --surfaceAlt:#22303E; --border:#2E3D4C; --outline:#8793A0;
+    --text:#F6F1E7; --textMuted:#B5AC9E; --accent:#FF7A57; --onAccent:#0F1A24;
+    --success:#6EE7B7; --warning:#FCD34D; --danger:#F87171;
+    --keyBg:#22303E; --keyFg:#F6F1E7; --keyBorder:#2E3D4C; --actionBg:#FF7A57; --actionFg:#0F1A24;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: var(--canvas); color: var(--text);
+    font-family: Inter, 'Noto Sans Bengali', system-ui, sans-serif;
+    font-size: 16px; line-height: 24px;
+    display: flex; justify-content: center;
+  }
+  .phone { width: 100%; max-width: 420px; }
+  .topbar {
+    display: flex; align-items: center; gap: var(--space-md);
+    padding: var(--space-xl) var(--space-lg) var(--space-md);
+  }
+  .topbar img { width: 40px; height: 40px; border-radius: var(--radius-md); }
+  .topbar .name { font-size: 22px; font-weight: 600; line-height: 28px; }
+  .theme-toggle {
+    margin-left: auto; border: 1px solid var(--outline); background: transparent; color: var(--text);
+    border-radius: var(--radius-pill); padding: 6px 12px; font-size: 12px; cursor: pointer; min-height: 48px;
+  }
+  .hero { padding: var(--space-lg); text-align: center; }
+  .hero h1 { font-size: 32px; font-weight: 700; line-height: 40px; margin-bottom: var(--space-sm); }
+  .hero p { color: var(--textMuted); margin-bottom: var(--space-lg); }
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--accent); color: var(--onAccent);
+    border-radius: var(--radius-pill); min-height: 48px; padding: 0 var(--space-xl);
+    font-size: 14px; font-weight: 600; text-decoration: none; border: none; cursor: pointer;
+    transition: opacity 120ms;
+  }
+  .btn-primary:active { opacity: 0.85; }
+  .keyboard {
+    background: var(--surfaceAlt); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: var(--space-md); margin: var(--space-lg) 0;
+  }
+  .krow { display: flex; gap: var(--space-xs); margin-bottom: var(--space-xs); }
+  .krow:last-child { margin-bottom: 0; }
+  .key {
+    flex: 1; background: var(--keyBg); color: var(--keyFg); border: 1px solid var(--keyBorder);
+    border-radius: var(--radius-sm); min-height: 40px;
+    display: flex; align-items: center; justify-content: center; font-size: 13px;
+  }
+  .key.action { background: var(--actionBg); color: var(--actionFg); border-color: transparent; }
+  .key.space { flex: 3; }
+  .key.enter { flex: 1; }
+  section { padding: var(--space-lg); }
+  h2 { font-size: 18px; font-weight: 600; line-height: 24px; margin-bottom: var(--space-sm); }
+  .muted { color: var(--textMuted); font-size: 14px; line-height: 20px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: var(--space-lg); margin-bottom: var(--space-md);
+  }
+  .themes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+  .theme-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: var(--space-md); position: relative;
+  }
+  .theme-card.selected { border: 2px solid var(--accent); }
+  .theme-card .check {
+    position: absolute; top: var(--space-sm); right: var(--space-sm);
+    width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--onAccent);
+    display: flex; align-items: center; justify-content: center; font-size: 14px;
+  }
+  .theme-card .tname { font-size: 14px; font-weight: 600; margin-top: var(--space-sm); }
+  .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+  .dl-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-md); }
+  .dl-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .dl-card a { color: var(--accent); font-size: 13px; text-decoration: none; }
+  details { border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-md); margin-bottom: var(--space-sm); background: var(--surface); }
+  summary { font-weight: 600; font-size: 14px; cursor: pointer; }
+  footer {
+    text-align: center; padding: var(--space-xxl) var(--space-lg);
+    border-top: 1px solid var(--border); margin-top: var(--space-xl);
+  }
+  footer img { width: 28px; height: 28px; margin-bottom: var(--space-sm); }
+  footer .fname { font-size: 14px; font-weight: 600; }
+  footer .muted { font-size: 12px; line-height: 16px; margin-top: var(--space-xs); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="topbar">
+    <img src="../../docs/brand/mark.svg" alt="NBoard Plus mark">
+    <span class="name">NBoard Plus</span>
+    <button class="theme-toggle" onclick="toggleTheme()">Dark / Light</button>
+  </div>
+
+  <div class="hero">
+    <h1>Bangla-first typing.<br>Private by design.</h1>
+    <p class="muted">A privacy-respecting Android keyboard for Bangla and English. No telemetry. No ads.</p>
+    <!-- Accurate keyboard preview (theme colours) -->
+    <div class="keyboard" aria-label="Keyboard preview">
+      <div class="krow"><div class="key">q</div><div class="key">w</div><div class="key">e</div><div class="key">r</div><div class="key">t</div><div class="key">y</div><div class="key">u</div><div class="key">i</div><div class="key">o</div><div class="key">p</div></div>
+      <div class="krow"><div class="key">a</div><div class="key">s</div><div class="key">d</div><div class="key">f</div><div class="key">g</div><div class="key">h</div><div class="key">j</div><div class="key">k</div><div class="key">l</div></div>
+      <div class="krow"><div class="key action">shift</div><div class="key">z</div><div class="key">x</div><div class="key">c</div><div class="key">v</div><div class="key">b</div><div class="key">n</div><div class="key">m</div><div class="key action enter">enter</div></div>
+      <div class="krow"><div class="key space">space</div></div>
+    </div>
+    <a class="btn-primary" href="#downloads">Download free</a>
+  </div>
+
+  <section>
+    <h2>Built for Bangla</h2>
+    <p class="muted">Phonetic and Probhat layouts, Bangla dictionaries, and correct matra and conjunct rendering at every size.</p>
+  </section>
+
+  <section>
+    <h2>Private by design</h2>
+    <p class="muted">Everything runs on your device. Online translation is opt-in. Your typing is never logged or transmitted.</p>
+  </section>
+
+  <section>
+    <h2>Themes that feel like a keyboard</h2>
+    <p class="muted" style="margin-bottom: var(--space-md)">Every preset shows real keys, legends, borders and shadows - not just flat colours.</p>
+    <div class="themes">
+      <div class="theme-card selected">
+        <span class="check">✓</span>
+        <div class="keyboard" style="margin: 0; padding: var(--space-sm);">
+          <div class="krow"><div class="key">a</div><div class="key">s</div><div class="key">d</div><div class="key">f</div></div>
+          <div class="krow"><div class="key space">space</div><div class="key action enter">↵</div></div>
+        </div>
+        <div class="tname">Paper</div>
+      </div>
+      <div class="theme-card">
+        <div class="keyboard" style="margin: 0; padding: var(--space-sm); background:#0F1A24;">
+          <div class="krow"><div class="key" style="background:#22303E;color:#F6F1E7;border-color:#2E3D4C;">a</div><div class="key" style="background:#22303E;color:#F6F1E7;border-color:#2E3D4C;">s</div><div class="key" style="background:#22303E;color:#F6F1E7;border-color:#2E3D4C;">d</div><div class="key" style="background:#22303E;color:#F6F1E7;border-color:#2E3D4C;">f</div></div>
+          <div class="krow"><div class="key space" style="background:#22303E;color:#F6F1E7;border-color:#2E3D4C;">space</div><div class="key action enter">↵</div></div>
+        </div>
+        <div class="tname">Ink</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="downloads">
+    <h2>Download</h2>
+    <p class="muted" style="margin-bottom: var(--space-md)">Free and open source (GPL-3.0). Pick the edition and ABI that match your device.</p>
+    <div class="dl-grid">
+      <div class="dl-card"><h3>Full</h3><span class="muted">All features</span><br><a href="#">arm64-v8a</a> · <a href="#">armeabi-v7a</a></div>
+      <div class="dl-card"><h3>Lite</h3><span class="muted">Smaller, core features</span><br><a href="#">arm64-v8a</a> · <a href="#">armeabi-v7a</a></div>
+    </div>
+    <p class="muted" style="margin-top: var(--space-md)"><strong>Which one?</strong> Most phones need <strong>arm64-v8a</strong>. Choose <strong>Lite</strong> for a smaller install; <strong>Full</strong> adds ML Kit and Bergamot translation.</p>
+  </section>
+
+  <section>
+    <h2>Verify your download</h2>
+    <p class="muted">APKs are signed with the NBoard Plus release key. You can check the signer certificate SHA-256 after install.</p>
+  </section>
+
+  <section>
+    <h2>FAQ</h2>
+    <details><summary>Is it free?</summary><p class="muted">Yes. NBoard Plus is free and open source under GPL-3.0.</p></details>
+    <details><summary>Does it collect my typing?</summary><p class="muted">No. There is no telemetry, and no network call happens without your explicit opt-in.</p></details>
+    <details><summary>Which ABI should I pick?</summary><p class="muted">Most modern phones use arm64-v8a. Older devices may need armeabi-v7a.</p></details>
+  </section>
+
+  <footer>
+    <img src="../../docs/brand/mark.svg" alt="">
+    <div class="fname">NBoard Plus</div>
+    <div class="muted">Version 1.5.0 · Crafted by ilimon</div>
+    <div class="muted">Bangla-first · Open source · No telemetry</div>
+  </footer>
+</div>
+<script>
+  function toggleTheme() {
+    var root = document.documentElement;
+    var isDark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.hasAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  }
+</script>
+</body>
+</html>
