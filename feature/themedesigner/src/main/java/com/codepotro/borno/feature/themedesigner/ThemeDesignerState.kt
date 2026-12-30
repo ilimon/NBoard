@@ -537,6 +537,80 @@ object ThemeStudioPresets {
 
     val SolidPresets: List<ThemeStudioPreset> = listOf(
         ThemeStudioPreset(
+            id = "nboard_signature_ink",
+            name = "NBoard Ink",
+            isGradient = false,
+            circle1 = Color(0xFF0B131B),
+            circle2 = Color(0xFF1A2836),
+            circle3 = Color(0xFFF2603B),
+            applyTo = { s ->
+                ThemeDesignerState.defaultDark(s.id).copy(
+                    name = s.name,
+                    perKeyOverrides = s.perKeyOverrides,
+                    icons = s.icons,
+                    backgroundColor = Color(0xFF0B131B),
+                    keyBackground = Color(0xFF1A2836),
+                    keyForeground = Color(0xFFF4EFE5),
+                    flatKeyForeground = Color(0xFFF4EFE5),
+                    keyPressedBackground = Color(0xFF24344A),
+                    spaceBackground = Color(0xFF1A2836),
+                    spaceForeground = Color(0xFFF4EFE5),
+                    spacePressedBackground = Color(0xFF24344A),
+                    spaceIsPill = true,
+                    functionalBackground = Color(0xFF141F2E),
+                    functionalForeground = Color(0xFFB9C4D1),
+                    actionBackground = Color(0xFFF2603B),
+                    actionForeground = Color(0xFF0F1A24),
+                    actionIsPill = true,
+                    accentColor = Color(0xFFF2603B),
+                    shiftActiveColor = Color(0xFFF2603B),
+                    activeOptionHighlightColor = Color(0xFFF2603B),
+                    suggestionBackground = Color(0xFF0B131B),
+                    suggestionForeground = Color(0xFFB9C4D1),
+                    moreKeysBackground = Color(0xFF1A2836),
+                    strokeEnabled = false,
+                    shadowEnabled = false
+                )
+            }
+        ),
+        ThemeStudioPreset(
+            id = "nboard_signature_paper",
+            name = "NBoard Paper",
+            isGradient = false,
+            circle1 = Color(0xFFF6F1E7),
+            circle2 = Color(0xFFFFFCF7),
+            circle3 = Color(0xFF0A6B55),
+            applyTo = { s ->
+                ThemeDesignerState.defaultLight(s.id).copy(
+                    name = s.name,
+                    perKeyOverrides = s.perKeyOverrides,
+                    icons = s.icons,
+                    backgroundColor = Color(0xFFF6F1E7),
+                    keyBackground = Color(0xFFFFFCF7),
+                    keyForeground = Color(0xFF0F1A24),
+                    flatKeyForeground = Color(0xFF0F1A24),
+                    keyPressedBackground = Color(0xFFF0E9DB),
+                    spaceBackground = Color(0xFFFFFCF7),
+                    spaceForeground = Color(0xFF0F1A24),
+                    spacePressedBackground = Color(0xFFF0E9DB),
+                    spaceIsPill = true,
+                    functionalBackground = Color(0xFFEFE8DA),
+                    functionalForeground = Color(0xFF5E554A),
+                    actionBackground = Color(0xFF0A6B55),
+                    actionForeground = Color(0xFFFFFFFF),
+                    actionIsPill = true,
+                    accentColor = Color(0xFF0A6B55),
+                    shiftActiveColor = Color(0xFF0A6B55),
+                    activeOptionHighlightColor = Color(0xFF0A6B55),
+                    suggestionBackground = Color(0xFFF6F1E7),
+                    suggestionForeground = Color(0xFF5E554A),
+                    moreKeysBackground = Color(0xFFFFFCF7),
+                    strokeEnabled = false,
+                    shadowEnabled = false
+                )
+            }
+        ),
+        ThemeStudioPreset(
             id = "solid_default_dark",
             name = "Default Dark",
             isGradient = false,

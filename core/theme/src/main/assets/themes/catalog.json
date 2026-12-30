@@ -1,0 +1,322 @@
+{
+  "themes": [
+    {
+      "id": "nboard_signature_ink",
+      "order": 1,
+      "category": "SIGNATURE",
+      "description": "Signature dark theme: matte ink surfaces, coral accent, pill enter and space keys."
+    },
+    {
+      "id": "nboard_signature_paper",
+      "order": 2,
+      "category": "SIGNATURE",
+      "description": "Signature light theme: warm paper surfaces, deep emerald accent, pill enter and space keys."
+    },
+    {
+      "id": "nboard_exclusive_emerald",
+      "order": 3,
+      "category": "NBOARD_EXCLUSIVE",
+      "description": "Deep emerald gradients with soft glow and a mint active highlight."
+    },
+    {
+      "id": "nboard_exclusive_meridian",
+      "order": 4,
+      "category": "NBOARD_EXCLUSIVE",
+      "description": "Warm sand and slate tones with a golden active highlight."
+    },
+    {
+      "id": "nboard_exclusive_orbit",
+      "order": 5,
+      "category": "NBOARD_EXCLUSIVE",
+      "description": "Calm slate surfaces with teal accents and light letter keycaps."
+    },
+    {
+      "id": "nboard_exclusive_orbit_retro",
+      "order": 6,
+      "category": "NBOARD_EXCLUSIVE",
+      "description": "Retro red-orange gradients on deep blue-grey keys."
+    },
+    {
+      "id": "nboard_exclusive_verdant",
+      "order": 7,
+      "category": "NBOARD_EXCLUSIVE",
+      "description": "Light paper base with emerald gradient keys and a coral accent."
+    },
+    {
+      "id": "default_dark",
+      "order": 8,
+      "category": "ORIGINALS",
+      "description": "The original dark keyboard with the NBoard coral accent."
+    },
+    {
+      "id": "default_light",
+      "order": 9,
+      "category": "ORIGINALS",
+      "description": "The original light keyboard with the NBoard emerald accent."
+    },
+    {
+      "id": "dynamic_adaptive",
+      "order": 10,
+      "category": "ADAPTIVE",
+      "description": "Adapts to your device wallpaper and the system light or dark theme."
+    },
+    {
+      "id": "dynamic_adaptive_stroked",
+      "order": 11,
+      "category": "ADAPTIVE",
+      "description": "Wallpaper-adaptive colours with visible keycap borders."
+    },
+    {
+      "id": "borno_5",
+      "order": 12,
+      "category": "BORNO_GRADIENT",
+      "description": "Dark aurora gradient with glassy translucent keys."
+    },
+    {
+      "id": "borno_6",
+      "order": 13,
+      "category": "BORNO_GRADIENT",
+      "description": "Deep ocean gradient with cool blue highlights."
+    },
+    {
+      "id": "borno_7",
+      "order": 14,
+      "category": "BORNO_GRADIENT",
+      "description": "Rich crimson dusk gradient with warm highlights."
+    },
+    {
+      "id": "borno_8",
+      "order": 15,
+      "category": "BORNO_GRADIENT",
+      "description": "Neon synthwave gradient with electric cyan accents."
+    },
+    {
+      "id": "borno_9",
+      "order": 16,
+      "category": "BORNO_GRADIENT",
+      "description": "Emerald lagoon gradient with fresh green highlights."
+    },
+    {
+      "id": "borno_10",
+      "order": 17,
+      "category": "BORNO_GRADIENT",
+      "description": "Sunset prism gradient blending orange and pink."
+    },
+    {
+      "id": "borno_11",
+      "order": 18,
+      "category": "BORNO_GRADIENT",
+      "description": "Cosmic purple nebula gradient with soft glow."
+    },
+    {
+      "id": "borno_12",
+      "order": 19,
+      "category": "BORNO_GRADIENT",
+      "description": "Dramatic solar gradient with golden eclipse tones."
+    },
+    {
+      "id": "borno_1",
+      "order": 20,
+      "category": "PASTELS",
+      "description": "Soft peach-to-lilac gradient with translucent white keys."
+    },
+    {
+      "id": "borno_2",
+      "order": 21,
+      "category": "PASTELS",
+      "description": "Dreamy pink gradient with delicate rose accents."
+    },
+    {
+      "id": "borno_3",
+      "order": 22,
+      "category": "PASTELS",
+      "description": "Fresh mint-and-cream gradient for a bright start."
+    },
+    {
+      "id": "borno_4",
+      "order": 23,
+      "category": "PASTELS",
+      "description": "Warm golden gradient with a soft sunny glow."
+    },
+    {
+      "id": "borno_13",
+      "order": 24,
+      "category": "PASTELS",
+      "description": "Clean chalk-white surfaces with soft grey keys."
+    },
+    {
+      "id": "borno_14",
+      "order": 25,
+      "category": "PASTELS",
+      "description": "Minimal platinum greys with crisp monochrome keys."
+    },
+    {
+      "id": "borno_15",
+      "order": 26,
+      "category": "PASTELS",
+      "description": "Cool slate greys with crisp modern contrast."
+    },
+    {
+      "id": "borno_16",
+      "order": 27,
+      "category": "PASTELS",
+      "description": "Soft lavender-blue mirage with dreamy pastel tones."
+    },
+    {
+      "id": "borno_17",
+      "order": 28,
+      "category": "PASTELS",
+      "description": "Gentle blue hydrangea pastels with calm contrast."
+    },
+    {
+      "id": "borno_18",
+      "order": 29,
+      "category": "PASTELS",
+      "description": "Light sky-blue pastels with airy soft keys."
+    },
+    {
+      "id": "borno_19",
+      "order": 30,
+      "category": "PASTELS",
+      "description": "Fresh eucalyptus mist with soft green-grey tones."
+    },
+    {
+      "id": "borno_20",
+      "order": 31,
+      "category": "PASTELS",
+      "description": "Sweet pistachio gelato pastels with light green hints."
+    },
+    {
+      "id": "borno_21",
+      "order": 32,
+      "category": "PASTELS",
+      "description": "Dreamy lilac haze with soft purple pastels."
+    },
+    {
+      "id": "borno_22",
+      "order": 33,
+      "category": "PASTELS",
+      "description": "Playful cotton-candy sunset pastels in pink and peach."
+    },
+    {
+      "id": "borno_23",
+      "order": 34,
+      "category": "PASTELS",
+      "description": "Delicate sakura blossom pastels with soft pink tones."
+    },
+    {
+      "id": "borno_24",
+      "order": 35,
+      "category": "PASTELS",
+      "description": "Sweet raspberry parfait pastels with berry-pink hints."
+    },
+    {
+      "id": "borno_25",
+      "order": 36,
+      "category": "PASTELS",
+      "description": "Cool coral sorbet pastels with warm peach tones."
+    },
+    {
+      "id": "borno_26",
+      "order": 37,
+      "category": "PASTELS",
+      "description": "Bright bubblegum pop pastels with cheerful pink."
+    },
+    {
+      "id": "borno_27",
+      "order": 38,
+      "category": "PASTELS",
+      "description": "Soft cashmere rose with muted warm pink tones."
+    },
+    {
+      "id": "borno_28",
+      "order": 39,
+      "category": "PASTELS",
+      "description": "Warm toasted almond neutrals with gentle beige tones."
+    },
+    {
+      "id": "borno_29",
+      "order": 40,
+      "category": "DEEP",
+      "description": "Deep cobalt blue with rich dark navy keys."
+    },
+    {
+      "id": "borno_30",
+      "order": 41,
+      "category": "DEEP",
+      "description": "Midnight blue pacific depths with cool dark tones."
+    },
+    {
+      "id": "borno_31",
+      "order": 42,
+      "category": "DEEP",
+      "description": "Deep oceanic teal with rich dark green-blue keys."
+    },
+    {
+      "id": "borno_32",
+      "order": 43,
+      "category": "DEEP",
+      "description": "Rich imperial iris purples on deep dark keys."
+    },
+    {
+      "id": "borno_33",
+      "order": 44,
+      "category": "DEEP",
+      "description": "Mystic orchid purples with deep violet tones."
+    },
+    {
+      "id": "borno_34",
+      "order": 45,
+      "category": "DEEP",
+      "description": "Forged crimson reds on deep charcoal keys."
+    },
+    {
+      "id": "borno_35",
+      "order": 46,
+      "category": "DEEP",
+      "description": "Roasted espresso browns with warm dark tones."
+    },
+    {
+      "id": "borno_36",
+      "order": 47,
+      "category": "DEEP",
+      "description": "Deep slate mirage with cool blue-grey darkness."
+    },
+    {
+      "id": "borno_37",
+      "order": 48,
+      "category": "DEEP",
+      "description": "Twilight ember glow with warm dark red tones."
+    },
+    {
+      "id": "borno_38",
+      "order": 49,
+      "category": "DEEP",
+      "description": "Deep charcoal greys for low-light typing."
+    },
+    {
+      "id": "borno_39",
+      "order": 50,
+      "category": "DEEP",
+      "description": "Obsidian black shadows with subtle dark keys."
+    },
+    {
+      "id": "borno_40",
+      "order": 51,
+      "category": "DEEP",
+      "description": "Midnight carbon black with muted dark keys."
+    },
+    {
+      "id": "borno_41",
+      "order": 52,
+      "category": "DEEP",
+      "description": "Abyssal void black for true darkness."
+    },
+    {
+      "id": "borno_42",
+      "order": 53,
+      "category": "DEEP",
+      "description": "True AMOLED black with neon cyber accents."
+    }
+  ]
+}
