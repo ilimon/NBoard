@@ -2605,7 +2605,7 @@ class KiebordService : InputMethodService() {
                 val pendingCorrection = autoCorrectionUndo.pendingCorrected
                 if (pendingCorrection != null && !isPass && !isDirect) {
                     val before = try {
-                        ic.getTextBeforeCursor(pendingCorrection.length + 1, 0)
+                        ic.getTextBeforeCursor(pendingCorrection.length + 1, 0)?.toString()
                     } catch (_: Exception) { null }
                     val raw = autoCorrectionUndo.consumeUndo(before, SystemClock.uptimeMillis())
                     if (raw != null) {
@@ -2806,7 +2806,7 @@ class KiebordService : InputMethodService() {
                         val prevWord = getPrecedingWord(excludeComposing = true).takeIf { it.isNotBlank() }
                         userDictionaryRepo.recordWord(cleanCommitted, prevWord)
                     }
-                    if (shortcutMatch == null && translitMgr.isAutoCorrected) {
+                    if (shortcutMatch == null && (translitMgr as? GenericTransliterationManager)?.isAutoCorrected == true) {
                         autoCorrectionUndo.record(raw, committed, SystemClock.uptimeMillis())
                     }
                     ic.commitText(committed + " ", 1)
