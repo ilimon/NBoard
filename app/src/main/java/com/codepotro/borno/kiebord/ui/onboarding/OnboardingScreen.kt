@@ -55,6 +55,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -148,7 +151,7 @@ fun OnboardingScreen(
                 IconButton(onClick = { navigateBack() }) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Back",
+                        contentDescription = stringResource(R.string.back),
                         tint = colors.textPrimary
                     )
                 }
@@ -167,7 +170,11 @@ fun OnboardingScreen(
                     OnboardingStep.PREFERENCES -> 3
                     else -> 0
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                val stepLabel = stringResource(R.string.onb_step_of, stepIdx + 1, 4)
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier.semantics { contentDescription = stepLabel }
+                ) {
                     for (i in 0..3) {
                         Box(
                             modifier = Modifier
@@ -277,7 +284,7 @@ private fun WelcomeStep(
         // Hero brand mark
         Icon(
             painter = painterResource(id = R.drawable.ic_nboard_mark),
-            contentDescription = "NBoard Plus",
+            contentDescription = stringResource(R.string.app_name),
             tint = colors.accent,
             modifier = Modifier.size(72.dp)
         )
@@ -286,6 +293,12 @@ private fun WelcomeStep(
 
         // Morph Greeting Text (from Borno's GreetingAnimator)
         MorphGreetingText(
+            words = listOf(
+                stringResource(R.string.onb_morph_free),
+                stringResource(R.string.onb_morph_open),
+                stringResource(R.string.onb_morph_multi),
+                stringResource(R.string.onb_morph_privacy)
+            ),
             textColor = colors.textPrimary
         )
 
@@ -293,7 +306,7 @@ private fun WelcomeStep(
 
         // Tagline
         Text(
-            text = "Privacy-first typing for Bangla & English",
+            text = stringResource(R.string.onb_tagline),
             fontSize = 14.sp,
             color = colors.textSecondary,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -314,7 +327,7 @@ private fun WelcomeStep(
                 .height(48.dp)
         ) {
             Text(
-                text = "Get Started",
+                text = stringResource(R.string.onb_get_started),
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -351,7 +364,7 @@ private fun EnableStep(
                 .padding(horizontal = 12.dp, vertical = 6.dp)
         ) {
             Text(
-                text = "Step 1 of 4",
+                text = stringResource(R.string.onb_step_of, 1, 4),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
                 color = colors.accent
@@ -361,7 +374,7 @@ private fun EnableStep(
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "Enable NBoard Plus",
+            text = stringResource(R.string.onb_enable_title),
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             color = colors.textPrimary
@@ -370,7 +383,7 @@ private fun EnableStep(
         Spacer(modifier = Modifier.height(6.dp))
 
         Text(
-            text = "Turn on NBoard Plus in your device's language and input settings to activate keyboard services.",
+            text = stringResource(R.string.onb_enable_desc),
             fontSize = 13.sp,
             lineHeight = 18.sp,
             color = colors.textSecondary
@@ -386,17 +399,24 @@ private fun EnableStep(
         ) {
             Column(modifier = Modifier.padding(20.dp)) {
                 Text(
-                    text = "Quick Instructions:",
+                    text = stringResource(R.string.onb_instructions),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.textPrimary
                 )
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
-                    text = "1. Tap 'Enable in Settings' below\n2. Find 'NBoard Plus' in the keyboard list\n3. Toggle the switch to ON\n4. Return to this screen to continue",
+                    text = stringResource(R.string.onb_enable_steps),
                     fontSize = 13.sp,
                     lineHeight = 22.sp,
                     color = colors.textSecondary
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                Text(
+                    text = if (isImeEnabled) stringResource(R.string.onb_status_enabled) else stringResource(R.string.onb_status_pending),
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = if (isImeEnabled) colors.activeCardIcon else colors.textSecondary
                 )
             }
         }
@@ -405,8 +425,8 @@ private fun EnableStep(
 
         // Morph Action Button
         MorphActionButton(
-            text = "Enable in Settings",
-            successText = "NBoard Plus Enabled!",
+            text = stringResource(R.string.onb_enable_action),
+            successText = stringResource(R.string.onb_enable_done),
             icon = Icons.Outlined.Settings,
             isCompleted = isImeEnabled,
             onClick = onOpenSettings,
@@ -436,7 +456,7 @@ private fun SelectStep(
                 .padding(horizontal = 12.dp, vertical = 6.dp)
         ) {
             Text(
-                text = "Step 2 of 4",
+                text = stringResource(R.string.onb_step_of, 2, 4),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
                 color = colors.accent
@@ -446,7 +466,7 @@ private fun SelectStep(
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "Select NBoard Plus",
+            text = stringResource(R.string.onb_select_title),
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             color = colors.textPrimary
@@ -455,7 +475,7 @@ private fun SelectStep(
         Spacer(modifier = Modifier.height(6.dp))
 
         Text(
-            text = "Choose NBoard Plus as your active input method so you can type in all your favorite apps.",
+            text = stringResource(R.string.onb_select_desc),
             fontSize = 13.sp,
             lineHeight = 18.sp,
             color = colors.textSecondary
@@ -470,17 +490,24 @@ private fun SelectStep(
         ) {
             Column(modifier = Modifier.padding(20.dp)) {
                 Text(
-                    text = "Almost Ready:",
+                    text = stringResource(R.string.onb_instructions),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.textPrimary
                 )
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
-                    text = "1. Tap 'Switch Input Method' below\n2. Select 'NBoard Plus' from the list\n",
+                    text = stringResource(R.string.onb_select_steps),
                     fontSize = 13.sp,
                     lineHeight = 22.sp,
                     color = colors.textSecondary
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                Text(
+                    text = if (isImeSelected) stringResource(R.string.onb_status_selected) else stringResource(R.string.onb_status_not_selected),
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = if (isImeSelected) colors.activeCardIcon else colors.textSecondary
                 )
             }
         }
@@ -489,8 +516,8 @@ private fun SelectStep(
 
         // Morph Action Button
         MorphActionButton(
-            text = "Switch Input Method",
-            successText = "NBoard Plus Selected!",
+            text = stringResource(R.string.onb_select_action),
+            successText = stringResource(R.string.onb_select_done),
             icon = Icons.Outlined.SwapHoriz,
             isCompleted = isImeSelected,
             onClick = onSwitchIme,

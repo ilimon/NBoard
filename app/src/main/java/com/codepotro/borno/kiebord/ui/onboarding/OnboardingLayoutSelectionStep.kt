@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -36,10 +37,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.codepotro.borno.kiebord.R
 import com.codepotro.borno.kiebord.ui.settings.GroupPosition
 import com.codepotro.borno.kiebord.ui.settings.LocalSettingsColors
 import com.codepotro.borno.kiebord.ui.settings.SettingsGroup
@@ -64,45 +66,43 @@ fun OnboardingLayoutSelectionStep(
     val colors = LocalSettingsColors.current
     val scrollState = rememberScrollState()
 
-    val layoutOptions = remember {
-        listOf(
-            LayoutOption(
-                id = KiebordPreferences.LAYOUT_EN_QWERTY,
-                title = "English",
-                subtitle = "Standard Latin layout with gesture typing"
-            ),
-            LayoutOption(
-                id = KiebordPreferences.LAYOUT_BN_SWADHIN,
-                title = "স্বাধীন",
-                subtitle = "Smart transliteration: type 'ami' -> 'আমি'"
-            ),
-            LayoutOption(
-                id = KiebordPreferences.LAYOUT_BN_BORNO_PHONETIC,
-                title = "বর্ণ ফোনেটিক",
-                subtitle = "Original Borno Phonetic: type 'ami' -> 'আমি'"
-            ),
-            LayoutOption(
-                id = KiebordPreferences.LAYOUT_BN_NATIONAL,
-                title = "জাতীয় (BSTI)",
-                subtitle = "Official national standard Bengali layout"
-            ),
-            LayoutOption(
-                id = KiebordPreferences.LAYOUT_BN_AVRO,
-                title = "অভ্র",
-                subtitle = "Popular phonetic parser by OmicronLab"
-            ),
-            LayoutOption(
-                id = KiebordPreferences.LAYOUT_BN_EASY,
-                title = "বর্ণ ইজি",
-                subtitle = "Easy alphabetical layout"
-            ),
-            LayoutOption(
-                id = KiebordPreferences.LAYOUT_BN_PROBHAT,
-                title = "প্রভাত",
-                subtitle = "Popular fixed Bengali layout"
-            )
+    val layoutOptions = listOf(
+        LayoutOption(
+            id = KiebordPreferences.LAYOUT_EN_QWERTY,
+            title = "English",
+            subtitle = stringResource(R.string.onb_layout_sub_en)
+        ),
+        LayoutOption(
+            id = KiebordPreferences.LAYOUT_BN_SWADHIN,
+            title = "স্বাধীন",
+            subtitle = stringResource(R.string.onb_layout_sub_swadhin)
+        ),
+        LayoutOption(
+            id = KiebordPreferences.LAYOUT_BN_BORNO_PHONETIC,
+            title = "বর্ণ ফোনেটিক",
+            subtitle = stringResource(R.string.onb_layout_sub_borno)
+        ),
+        LayoutOption(
+            id = KiebordPreferences.LAYOUT_BN_NATIONAL,
+            title = "জাতীয় (BSTI)",
+            subtitle = stringResource(R.string.onb_layout_sub_national)
+        ),
+        LayoutOption(
+            id = KiebordPreferences.LAYOUT_BN_AVRO,
+            title = "অভ্র",
+            subtitle = stringResource(R.string.onb_layout_sub_avro)
+        ),
+        LayoutOption(
+            id = KiebordPreferences.LAYOUT_BN_EASY,
+            title = "বর্ণ ইজি",
+            subtitle = stringResource(R.string.onb_layout_sub_easy)
+        ),
+        LayoutOption(
+            id = KiebordPreferences.LAYOUT_BN_PROBHAT,
+            title = "প্রভাত",
+            subtitle = stringResource(R.string.onb_layout_sub_probhat)
         )
-    }
+    )
 
     val displayedLayouts = remember(layoutOptions) { layoutOptions.take(7) }
 
@@ -129,7 +129,7 @@ fun OnboardingLayoutSelectionStep(
                 .padding(horizontal = 12.dp, vertical = 6.dp)
         ) {
             Text(
-                text = "Step 3 of 4",
+                text = stringResource(R.string.onb_step_of, 3, 4),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
                 color = colors.accent
@@ -139,7 +139,7 @@ fun OnboardingLayoutSelectionStep(
         Spacer(modifier = Modifier.height(14.dp))
 
         Text(
-            text = "Make it yours",
+            text = stringResource(R.string.onb_layout_title),
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             color = colors.textPrimary
@@ -148,7 +148,7 @@ fun OnboardingLayoutSelectionStep(
         Spacer(modifier = Modifier.height(6.dp))
 
         Text(
-            text = "Choose the layouts you'd like to use. You can easily switch between them anytime while typing.",
+            text = stringResource(R.string.onb_layout_desc),
             fontSize = 13.sp,
             lineHeight = 18.sp,
             color = colors.textSecondary
@@ -171,7 +171,7 @@ fun OnboardingLayoutSelectionStep(
                 SettingsToggleItem(
                     title = opt.title,
                     subtitle = opt.subtitle,
-                    badge = if (isPrimary) "Primary" else null,
+                    badge = if (isPrimary) stringResource(R.string.onb_primary_badge) else null,
                     checked = isChecked,
                     position = position,
                     onCheckedChange = { checked ->
@@ -197,7 +197,7 @@ fun OnboardingLayoutSelectionStep(
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .height(50.dp),
+                .defaultMinSize(minHeight = 48.dp),
             contentPadding = PaddingValues(horizontal = 16.dp),
             colors = ButtonDefaults.outlinedButtonColors(
                 containerColor = colors.cardBackground,
@@ -213,7 +213,7 @@ fun OnboardingLayoutSelectionStep(
             )
             Spacer(modifier = Modifier.width(10.dp))
             Text(
-                text = "All Layouts",
+                text = stringResource(R.string.onb_all_layouts),
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.textPrimary
@@ -238,10 +238,10 @@ fun OnboardingLayoutSelectionStep(
             TextButton(
                 onClick = onSkip,
                 shape = CircleShape,
-                modifier = Modifier.height(46.dp)
+                modifier = Modifier.defaultMinSize(minHeight = 48.dp)
             ) {
                 Text(
-                    text = "Skip",
+                    text = stringResource(R.string.onb_skip),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.textSecondary
@@ -253,14 +253,14 @@ fun OnboardingLayoutSelectionStep(
                 shape = CircleShape,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = colors.accent,
-                    contentColor = Color.White
+                    contentColor = colors.onAccent
                 ),
                 modifier = Modifier
-                    .height(46.dp)
+                    .defaultMinSize(minHeight = 48.dp)
                     .padding(start = 12.dp)
             ) {
                 Text(
-                    text = "Next",
+                    text = stringResource(R.string.onb_next),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold
                 )
