@@ -25,6 +25,19 @@ main=(':(glob)**/src/main/**/*.kt')
 deny "new !! assertion" '!!' "${main[@]}"
 deny "new debug logging" 'Log\.[vdi]\(|println\(' "${main[@]}"
 deny "hardcoded UI text" 'Text\([[:space:]]*(text[[:space:]]*=[[:space:]]*)?"[A-Za-z]' "${main[@]}"
+deny "hardcoded colour outside core/theme and studio palette" 'Color\(0x[0-9A-Fa-f]{6,8}\)' \
+  ':(glob)**/src/main/**/*.kt' ':(exclude,glob)**/core/theme/**' ':(exclude,glob)**/ThemeDesignerPalette.kt'
+deny "hardcoded UI text in ui/" '(text|contentDescription)[[:space:]]*=[[:space:]]*"[A-Za-z]' \
+  ':(glob)**/src/main/**/ui/**/*.kt'
+
+# Every app/IME string must have a Bengali entry (values-bn parity).
+for f in app/src/main/res/values/strings.xml feature/ime/src/main/res/values/strings.xml; do
+  [ -f "$f" ] || continue
+  bn=$(echo "$f" | sed 's|/values/|/values-bn/|')
+  if [ ! -f "$bn" ]; then echo "FAIL: $bn missing"; fail=1; continue; fi
+  missing=$(comm -23 <(grep -oE 'name="[^"]+"' "$f" | sort -u) <(grep -oE 'name="[^"]+"' "$bn" | sort -u))
+  [ -z "$missing" ] || { echo "FAIL: strings missing Bengali translation in $bn: $missing"; fail=1; }
+done
 
 git diff --check "$base" -- '*.kt' '*.rs' '*.kts' || { echo "FAIL: whitespace errors"; fail=1; }
 untracked=$(git ls-files --others --exclude-standard)

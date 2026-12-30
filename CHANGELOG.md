@@ -33,6 +33,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CONTRIBUTING.md clone URL corrected to `ilimon/NBoard`
 - IME module build fallback for REPO_SLUG corrected from `Aapan19/Kiebord`
   to `ilimon/NBoard` (affected local builds' OpenRouter referer)
+- Remaining "Kiebord" brand leaks: setup-wizard subtitle, theme export author
+  default, system clipboard label, About credits opening, docs guide titles
+- Keyboard active-option highlight fallback was off-palette sky blue; now
+  brand emerald
+- Settings accessibility: 48dp back-button touch target with localized label,
+  single switch focus stop with state description on toggle rows, navigation
+  row roles and click labels, warning buttons no longer clip at large font
+- Settings top bar and footer copy localized (English + Bengali); footer heart
+  removed; main title no longer replays its animation on every return
+- Onboarding wizard fully localized (English + Bengali) with live enabled/
+  selected status and an accessible step indicator
+- IME keyboard UI strings localized (English + Bengali) across keycaps,
+  toolbar, clipboard, text-edit, emoji, kaomoji, translator, suggestions,
+  language, one-handed, resizer and more-keys panels; shift key now exposes
+  one-shot/caps-lock state to TalkBack; tools drawer gained an empty state
+- Hardcoded accent-on colors replaced by a shared `onAccent` token; brand
+  palette moved to `core/theme` (`BrandColors`)
+- IME status polling now stops while the app is paused (was a 300ms loop)
+
+### Changed
+- New `BrandColors` palette in `core/theme` is the single source for settings,
+  keyboard and theme studio colours
+- Debug APK workflow now also builds on pull requests for pre-merge testing
+
+### Added
+- `scripts/verify.sh` gates: no new hardcoded colours outside `core/theme`,
+  no new hardcoded UI text in `ui/`, and `values-bn` translation parity
 
 ## [1.5.0] — 2026-12-26
 

@@ -97,4 +97,8 @@
     <string name="onb_morph_open">ওপেন সোর্স</string>
     <string name="onb_morph_multi">বহুভাষা</string>
     <string name="onb_morph_privacy">প্রাইভেসি-ফার্স্ট</string>
+    <string name="about_credits">NBoard Plus হলো KieBoard+ থেকে তৈরি একটি রক্ষণাবেক্ষণকৃত ফর্ক, যা Borno Keyboard-এর ৬ বছরেরও বেশি সময়ের উন্নয়নের ফল এবং এর ফাউন্ডেশনাল সোর্স কোড ও ট্রান্সলিটারেশন আর্কিটেকচারের ওপর ব্যাপকভাবে নির্ভর করে, যদিও Borno Keyboard নিজেই ক্লোজড-সোর্স। এই কোডবেসটি ইনটেনসিভ AI-চালিত মাইগ্রেশন ও হেভি রিফ্যাক্টরিং-এর মধ্য দিয়ে গেছে (Java ও C++ থেকে আধুনিক Kotlin ও Rust-এ), এবং প্রতিটি পরিবর্তন যত্নসহকারে রিভিউ ও ভেরিফাই করা হয়েছে। KieBoard+ অনেক চমৎকার ওপেন-সোর্স কম্পোনেন্টের ওপরও নির্ভর করে। আমরা নিম্নলিখিত প্রকল্পগুলোকে কৃতজ্ঞতার সাথে স্বীকৃতি দিচ্ছি:</string>
+    <string name="app_name">NBoard Plus</string>
+    <string name="ime_name">NBoard Plus</string>
+    <string name="ime_settings">NBoard Plus সেটিংস</string>
 </resources>
