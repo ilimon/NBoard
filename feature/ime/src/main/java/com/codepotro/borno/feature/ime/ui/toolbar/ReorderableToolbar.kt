@@ -21,6 +21,7 @@ import androidx.compose.material.icons.outlined.CropFree
 import androidx.compose.material.icons.outlined.Dialpad
 import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.material.icons.outlined.Mood
+import androidx.compose.material.icons.outlined.TagFaces
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.filled.Pin
@@ -73,6 +74,7 @@ enum class ToolbarAction {
     SECONDARY_KEYS_TOGGLE,
     KEY_POPUP_TOGGLE,
     EMOJI,
+    KAOMOJI,
     ONE_HANDED,
     SETTINGS,
     TRADITIONAL_MODE,
@@ -163,6 +165,7 @@ fun ReorderableToolbar(
             ToolbarAction.SECONDARY_KEYS_TOGGLE to ToolbarItem(ToolbarAction.SECONDARY_KEYS_TOGGLE, iconResId = R.drawable.ic_key_hints, description = "Key Hints"),
             ToolbarAction.KEY_POPUP_TOGGLE to ToolbarItem(ToolbarAction.KEY_POPUP_TOGGLE, iconResId = R.drawable.ic_key_popup, description = "Key Popup"),
             ToolbarAction.EMOJI to ToolbarItem(ToolbarAction.EMOJI, icon = Icons.Outlined.Mood, description = "Emojis"),
+            ToolbarAction.KAOMOJI to ToolbarItem(ToolbarAction.KAOMOJI, icon = Icons.Outlined.TagFaces, description = "Kaomoji"),
             ToolbarAction.ONE_HANDED to ToolbarItem(ToolbarAction.ONE_HANDED, iconResId = R.drawable.ic_one_handed, description = "One-Handed"),
             ToolbarAction.SETTINGS to ToolbarItem(ToolbarAction.SETTINGS, icon = Icons.Filled.Settings, description = "Settings"),
             ToolbarAction.TRADITIONAL_MODE to ToolbarItem(ToolbarAction.TRADITIONAL_MODE, iconResId = R.drawable.ic_traditional, description = "Traditional Mode"),
