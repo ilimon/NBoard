@@ -21,13 +21,20 @@ import java.util.concurrent.ConcurrentHashMap
 enum class ThemeCategory(val title: String) {
     ADAPTIVE("Adaptive"),
     ORIGINALS("Originals"),
+    SIGNATURE("Signature"),
     BORNO_GRADIENT("Gradients"),
-    BORNO_AMOLED("Dark & AMOLED"),
-    BORNO_AESTHETIC("Aesthetic"),
-    BORNO_COLORS("Colors"),
+    PASTELS("Pastels"),
+    DEEP("Deep"),
     NBOARD_EXCLUSIVE("NBoard Exclusive"),
     CUSTOM("Custom Themes")
 }
+
+data class ThemeCatalogEntry(
+    val id: String,
+    val order: Int,
+    val category: String,
+    val description: String
+)
 
 data class ThemeOptionItem(
     val id: String,
@@ -35,7 +42,7 @@ data class ThemeOptionItem(
     val description: String,
     val scheme: KeyboardColorScheme,
     val isCustom: Boolean = false,
-    val category: ThemeCategory = ThemeCategory.BORNO_COLORS
+    val category: ThemeCategory
 )
 
 data class ParsedThemeBundle(
@@ -59,14 +66,14 @@ class ThemeRepository private constructor(private val context: Context) {
         "default_light" to ThemeOptionItem(
             id = "default_light",
             name = "Default Light",
-            description = "Crisp white floating keycaps on cool alpine grey with vibrant blue accents",
+            description = "The original light keyboard with the NBoard emerald accent.",
             scheme = KeyboardColorScheme.DefaultLight,
             category = ThemeCategory.ORIGINALS
         ),
         "default_dark" to ThemeOptionItem(
             id = "default_dark",
             name = "Default Dark",
-            description = "Velvet graphite dark keycaps with vibrant indigo-blue accents",
+            description = "The original dark keyboard with the NBoard coral accent.",
             scheme = KeyboardColorScheme.DefaultDark,
             category = ThemeCategory.ORIGINALS
         )
@@ -289,7 +296,95 @@ class ThemeRepository private constructor(private val context: Context) {
         return originalThemes["default_dark"]!!
     }
 
+    private fun loadCatalog(targetContext: Context): List<ThemeCatalogEntry> {
+        return try {
+            val stream = targetContext.assets.open("themes/catalog.json")
+            val content = stream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+            val root = json.parseToJsonElement(content).jsonObject
+            root.getValue("themes").jsonArray.map { element ->
+                val e = element.jsonObject
+                ThemeCatalogEntry(
+                    id = e.getValue("id").jsonPrimitive.content,
+                    order = e.getValue("order").jsonPrimitive.content.toInt(),
+                    category = e.getValue("category").jsonPrimitive.content,
+                    description = e.getValue("description").jsonPrimitive.content
+                )
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to load theme catalog; using legacy ordering", e)
+            emptyList()
+        }
+    }
+
     fun getAvailableThemes(context: Context? = null, isDark: Boolean? = null): List<ThemeOptionItem> {
+        val targetContext = context ?: this.context
+        val catalog = loadCatalog(targetContext)
+        if (catalog.isEmpty()) return getAvailableThemesLegacy(context, isDark)
+
+        reloadIfLoadedWhileLocked()
+        val result = mutableListOf<ThemeOptionItem>()
+        val seenIds = mutableSetOf<String>()
+
+        for (entry in catalog.sortedBy { it.order }) {
+            if (!seenIds.add(entry.id)) continue
+            when (entry.id) {
+                DynamicKeyboardTheme.THEME_ADAPTIVE_ID,
+                DynamicKeyboardTheme.THEME_ADAPTIVE_STROKED_ID -> {
+                    if (!DynamicKeyboardTheme.isSupported()) continue
+                    val name = if (entry.id == DynamicKeyboardTheme.THEME_ADAPTIVE_STROKED_ID) {
+                        "Dynamic Color (Stroked)"
+                    } else {
+                        "Dynamic Color"
+                    }
+                    result += ThemeOptionItem(
+                        id = entry.id,
+                        name = name,
+                        description = entry.description,
+                        scheme = getColorScheme(entry.id, targetContext, isDark),
+                        isCustom = false,
+                        category = ThemeCategory.ADAPTIVE
+                    )
+                }
+                "default_dark", "default_light" -> {
+                    originalThemes[entry.id]?.let { original ->
+                        result += original.copy(description = entry.description)
+                    }
+                }
+                else -> {
+                    val def = bundledThemes[entry.id] ?: continue
+                    val richSpec = richThemes[entry.id]
+                    val scheme = richSpec?.toKeyboardColorScheme() ?: def.toKeyboardColorScheme()
+                    result += ThemeOptionItem(
+                        id = entry.id,
+                        name = def.name,
+                        description = entry.description,
+                        scheme = scheme,
+                        isCustom = false,
+                        category = runCatching { ThemeCategory.valueOf(entry.category) }
+                            .getOrDefault(categoryForThemeId(def.id))
+                    )
+                }
+            }
+        }
+
+        for (def in customThemes.values) {
+            if (seenIds.add(def.id)) {
+                val richSpec = richThemes[def.id]
+                val scheme = richSpec?.toKeyboardColorScheme() ?: def.toKeyboardColorScheme()
+                result += ThemeOptionItem(
+                    id = def.id,
+                    name = def.name,
+                    description = "Custom imported theme",
+                    scheme = scheme,
+                    isCustom = true,
+                    category = ThemeCategory.CUSTOM
+                )
+            }
+        }
+        return result
+    }
+
+    private fun getAvailableThemesLegacy(context: Context? = null, isDark: Boolean? = null): List<ThemeOptionItem> {
         reloadIfLoadedWhileLocked()
         val result = mutableListOf<ThemeOptionItem>()
         val seenIds = mutableSetOf<String>()
@@ -403,7 +498,11 @@ class ThemeRepository private constructor(private val context: Context) {
         if (numId != null && numId in 1..12) {
             return ThemeCategory.BORNO_GRADIENT
         }
-        return ThemeCategory.BORNO_COLORS
+        val solid = rich?.background?.solidColor
+        val dark = solid != null && runCatching {
+            ThemeColorUtils.isColorDark(ThemeColorUtils.parseHexColor(solid))
+        }.getOrDefault(false)
+        return if (dark) ThemeCategory.DEEP else ThemeCategory.PASTELS
     }
 
     private fun saveBackgroundImage(ctx: Context?, base64: String): String? {

@@ -537,6 +537,80 @@ object ThemeStudioPresets {
 
     val SolidPresets: List<ThemeStudioPreset> = listOf(
         ThemeStudioPreset(
+            id = "nboard_signature_ink",
+            name = "NBoard Ink",
+            isGradient = false,
+            circle1 = ThemeDesignerPalette.signatureInkBackground,
+            circle2 = ThemeDesignerPalette.signatureInkKey,
+            circle3 = ThemeDesignerPalette.signatureInkAccent,
+            applyTo = { s ->
+                ThemeDesignerState.defaultDark(s.id).copy(
+                    name = s.name,
+                    perKeyOverrides = s.perKeyOverrides,
+                    icons = s.icons,
+                    backgroundColor = ThemeDesignerPalette.signatureInkBackground,
+                    keyBackground = ThemeDesignerPalette.signatureInkKey,
+                    keyForeground = ThemeDesignerPalette.signatureInkKeyForeground,
+                    flatKeyForeground = ThemeDesignerPalette.signatureInkKeyForeground,
+                    keyPressedBackground = ThemeDesignerPalette.signatureInkPressed,
+                    spaceBackground = ThemeDesignerPalette.signatureInkKey,
+                    spaceForeground = ThemeDesignerPalette.signatureInkKeyForeground,
+                    spacePressedBackground = ThemeDesignerPalette.signatureInkPressed,
+                    spaceIsPill = true,
+                    functionalBackground = ThemeDesignerPalette.signatureInkFunctional,
+                    functionalForeground = ThemeDesignerPalette.signatureInkFunctionalForeground,
+                    actionBackground = ThemeDesignerPalette.signatureInkAccent,
+                    actionForeground = ThemeDesignerPalette.signatureInkOnAccent,
+                    actionIsPill = true,
+                    accentColor = ThemeDesignerPalette.signatureInkAccent,
+                    shiftActiveColor = ThemeDesignerPalette.signatureInkAccent,
+                    activeOptionHighlightColor = ThemeDesignerPalette.signatureInkAccent,
+                    suggestionBackground = ThemeDesignerPalette.signatureInkBackground,
+                    suggestionForeground = ThemeDesignerPalette.signatureInkFunctionalForeground,
+                    moreKeysBackground = ThemeDesignerPalette.signatureInkKey,
+                    strokeEnabled = false,
+                    shadowEnabled = false
+                )
+            }
+        ),
+        ThemeStudioPreset(
+            id = "nboard_signature_paper",
+            name = "NBoard Paper",
+            isGradient = false,
+            circle1 = ThemeDesignerPalette.signaturePaperBackground,
+            circle2 = ThemeDesignerPalette.signaturePaperKey,
+            circle3 = ThemeDesignerPalette.signaturePaperAccent,
+            applyTo = { s ->
+                ThemeDesignerState.defaultLight(s.id).copy(
+                    name = s.name,
+                    perKeyOverrides = s.perKeyOverrides,
+                    icons = s.icons,
+                    backgroundColor = ThemeDesignerPalette.signaturePaperBackground,
+                    keyBackground = ThemeDesignerPalette.signaturePaperKey,
+                    keyForeground = ThemeDesignerPalette.signaturePaperKeyForeground,
+                    flatKeyForeground = ThemeDesignerPalette.signaturePaperKeyForeground,
+                    keyPressedBackground = ThemeDesignerPalette.signaturePaperPressed,
+                    spaceBackground = ThemeDesignerPalette.signaturePaperKey,
+                    spaceForeground = ThemeDesignerPalette.signatureInkOnAccent,
+                    spacePressedBackground = ThemeDesignerPalette.signaturePaperPressed,
+                    spaceIsPill = true,
+                    functionalBackground = ThemeDesignerPalette.signaturePaperFunctional,
+                    functionalForeground = ThemeDesignerPalette.signaturePaperFunctionalForeground,
+                    actionBackground = ThemeDesignerPalette.signaturePaperAccent,
+                    actionForeground = ThemeDesignerPalette.signaturePaperOnAccent,
+                    actionIsPill = true,
+                    accentColor = ThemeDesignerPalette.signaturePaperAccent,
+                    shiftActiveColor = ThemeDesignerPalette.signaturePaperAccent,
+                    activeOptionHighlightColor = ThemeDesignerPalette.signaturePaperAccent,
+                    suggestionBackground = ThemeDesignerPalette.signaturePaperBackground,
+                    suggestionForeground = ThemeDesignerPalette.signaturePaperFunctionalForeground,
+                    moreKeysBackground = ThemeDesignerPalette.signaturePaperKey,
+                    strokeEnabled = false,
+                    shadowEnabled = false
+                )
+            }
+        ),
+        ThemeStudioPreset(
             id = "solid_default_dark",
             name = "Default Dark",
             isGradient = false,

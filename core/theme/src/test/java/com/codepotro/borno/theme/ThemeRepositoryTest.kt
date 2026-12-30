@@ -1519,9 +1519,14 @@ class ThemeRepositoryTest {
         assertEquals(Color(0xFFF8F5EC), capsuleMoaScheme.effectiveToolbarChipForeground)
         assertEquals(Color(0xFF2A2F38), capsuleMoaScheme.effectivePanelForeground)
 
-        // 4. Standard dark & light schemes preserve their keycap styling and crisp contrast
+        // 4. Standard schemes keep crisp toolbar chip contrast. Default Dark keeps its
+        // keycap chip; Default Light's brand emerald action key intentionally drives its chip.
         assertEquals(KeyboardColorScheme.DefaultDark.keyBackground, KeyboardColorScheme.DefaultDark.effectiveToolbarChipBackground)
-        assertEquals(KeyboardColorScheme.DefaultLight.keyBackground, KeyboardColorScheme.DefaultLight.effectiveToolbarChipBackground)
+        assertEquals(KeyboardColorScheme.DefaultLight.actionKeyBackground, KeyboardColorScheme.DefaultLight.effectiveToolbarChipBackground)
+        assertTrue(ThemeColorUtils.contrastRatio(
+            KeyboardColorScheme.DefaultLight.effectiveToolbarChipBackground,
+            KeyboardColorScheme.DefaultLight.effectiveToolbarChipForeground
+        ) >= 4.5f)
 
         // 5. Semi-transparent dark glass themes keep translucent dark chip & light foreground
         val eclipseSpec = KeyboardThemeSpec(

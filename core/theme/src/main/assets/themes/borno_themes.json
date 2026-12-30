@@ -32,7 +32,8 @@
           "spaceColor": "#80ffffff",
           "stripColor": "#00000000",
           "stripIcoColor": "#ff383866",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FF595AE1"
         },
         {
           "id": 2,
@@ -64,7 +65,8 @@
           "spaceColor": "#80ffffff",
           "stripColor": "#00000000",
           "stripIcoColor": "#ff602b33",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FFC02577"
         },
         {
           "id": 3,
@@ -96,7 +98,8 @@
           "spaceColor": "#80ffffff",
           "stripColor": "#00000000",
           "stripIcoColor": "#ff004a38",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FF008277"
         },
         {
           "id": 4,
@@ -128,7 +131,8 @@
           "spaceColor": "#80ffffff",
           "stripColor": "#00000000",
           "stripIcoColor": "#ff612e20",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FFBC4300"
         },
         {
           "id": 5,
@@ -160,7 +164,8 @@
           "spaceColor": "#26ffffff",
           "stripColor": "#00000000",
           "stripIcoColor": "#ffe7e6f2",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FF62CBFF"
         },
         {
           "id": 6,
@@ -192,7 +197,8 @@
           "spaceColor": "#26ffffff",
           "stripColor": "#00000000",
           "stripIcoColor": "#ffe1e9f2",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FF62CBFF"
         },
         {
           "id": 7,
@@ -224,7 +230,8 @@
           "spaceColor": "#26ffffff",
           "stripColor": "#00000000",
           "stripIcoColor": "#fff0e4ea",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FFFF9EA8"
         },
         {
           "id": 8,
@@ -256,7 +263,8 @@
           "spaceColor": "#26ffffff",
           "stripColor": "#00000000",
           "stripIcoColor": "#ffe7e7f2",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FF00DCBE"
         },
         {
           "id": 9,
@@ -288,7 +296,8 @@
           "spaceColor": "#26ffffff",
           "stripColor": "#00000000",
           "stripIcoColor": "#ffddebee",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FF00DF9E"
         },
         {
           "id": 10,
@@ -320,7 +329,8 @@
           "spaceColor": "#26ffffff",
           "stripColor": "#00000000",
           "stripIcoColor": "#ffeee5ed",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FFFFA570"
         },
         {
           "id": 11,
@@ -352,7 +362,8 @@
           "spaceColor": "#26ffffff",
           "stripColor": "#00000000",
           "stripIcoColor": "#ffe6e7f2",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FFD1A8FF"
         },
         {
           "id": 12,
@@ -384,7 +395,8 @@
           "spaceColor": "#26ffffff",
           "stripColor": "#00000000",
           "stripIcoColor": "#ffe2e8f2",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FFFFA829"
         },
         {
           "id": 13,
@@ -416,7 +428,8 @@
           "spaceColor": "#ffeef3f9",
           "stripColor": "#ffe6eaee",
           "stripIcoColor": "#ff33404e",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FF008D83"
         },
         {
           "id": 14,
@@ -481,7 +494,8 @@
           "spaceColor": "#ffeef3f9",
           "stripColor": "#ffcfd4da",
           "stripIcoColor": "#ff33404e",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FF0066DE"
         },
         {
           "id": 16,
@@ -513,7 +527,8 @@
           "spaceColor": "#ff181d2d",
           "stripColor": "#ffeef5f6",
           "stripIcoColor": "#ff242d45",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FF182137"
         },
         {
           "id": 17,
@@ -545,7 +560,8 @@
           "spaceColor": "#ffeef3f9",
           "stripColor": "#ffe0e3e7",
           "stripIcoColor": "#ff1e3f6a",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FF6276BB"
         },
         {
           "id": 18,
@@ -577,7 +593,8 @@
           "spaceColor": "#ffedf2ff",
           "stripColor": "#ffd1dbfb",
           "stripIcoColor": "#ff393e4f",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FF4975B4"
         },
         {
           "id": 19,
@@ -609,7 +626,8 @@
           "spaceColor": "#ffeef3f9",
           "stripColor": "#ffe6eaef",
           "stripIcoColor": "#ff32404e",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FF008E80"
         },
         {
           "id": 20,
@@ -641,7 +659,8 @@
           "spaceColor": "#fff2f6da",
           "stripColor": "#ffe3e9be",
           "stripIcoColor": "#ff3e402e",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FF008E80"
         },
         {
           "id": 21,
@@ -673,7 +692,8 @@
           "spaceColor": "#fff7efff",
           "stripColor": "#ffe4d1fb",
           "stripIcoColor": "#ff423a4b",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FF6F6AB2"
         },
         {
           "id": 22,
@@ -705,7 +725,8 @@
           "spaceColor": "#fff9f0ed",
           "stripColor": "#fff5e6e0",
           "stripIcoColor": "#ff4d3932",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FFD34B52"
         },
         {
           "id": 23,
@@ -737,7 +758,8 @@
           "spaceColor": "#fff9f0f1",
           "stripColor": "#ffffd2d6",
           "stripIcoColor": "#ff4d383a",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FFB15D6C"
         },
         {
           "id": 24,
@@ -769,7 +791,8 @@
           "spaceColor": "#ffffedf3",
           "stripColor": "#fffccfde",
           "stripIcoColor": "#ff4c383f",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FFAF5C72"
         },
         {
           "id": 25,
@@ -801,7 +824,8 @@
           "spaceColor": "#ffffeeef",
           "stripColor": "#fffbd0d0",
           "stripIcoColor": "#ff4d3838",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FFCC444C"
         },
         {
           "id": 26,
@@ -833,7 +857,8 @@
           "spaceColor": "#ffffedf3",
           "stripColor": "#fffcb5c5",
           "stripIcoColor": "#ff4c383c",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FFA84A6D"
         },
         {
           "id": 27,
@@ -865,7 +890,8 @@
           "spaceColor": "#fff7f1eb",
           "stripColor": "#ffe6ddd4",
           "stripIcoColor": "#ff493c2d",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FFCC444C"
         },
         {
           "id": 28,
@@ -897,7 +923,8 @@
           "spaceColor": "#fff9f1ed",
           "stripColor": "#ffdccac2",
           "stripIcoColor": "#ff4c3a31",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FFA55254"
         },
         {
           "id": 29,
@@ -929,7 +956,8 @@
           "spaceColor": "#ff0f5fb5",
           "stripColor": "#ff004e9b",
           "stripIcoColor": "#ffe1e9f2",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FF58B1FF"
         },
         {
           "id": 30,
@@ -961,7 +989,8 @@
           "spaceColor": "#ff3d5ea4",
           "stripColor": "#ff2c4c91",
           "stripIcoColor": "#ffe3e8f2",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FF4FB3FF"
         },
         {
           "id": 31,
@@ -993,7 +1022,8 @@
           "spaceColor": "#ff007164",
           "stripColor": "#ff005d53",
           "stripIcoColor": "#ffdeebe8",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FF00C5B5"
         },
         {
           "id": 32,
@@ -1025,7 +1055,8 @@
           "spaceColor": "#ff60539f",
           "stripColor": "#ff50418d",
           "stripIcoColor": "#ffe7e6f2",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FFFF6EC3"
         },
         {
           "id": 33,
@@ -1057,7 +1088,8 @@
           "spaceColor": "#ff644ea9",
           "stripColor": "#ff533b97",
           "stripIcoColor": "#ffe8e6f1",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FFF76EDF"
         },
         {
           "id": 34,
@@ -1089,7 +1121,8 @@
           "spaceColor": "#ffa83030",
           "stripColor": "#ff94151d",
           "stripIcoColor": "#fff2e4e3",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FFFF815A"
         },
         {
           "id": 35,
@@ -1121,7 +1154,8 @@
           "spaceColor": "#ff684e48",
           "stripColor": "#ff573d38",
           "stripIcoColor": "#fff2e4e2",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FFFF7D7F"
         },
         {
           "id": 36,
@@ -1153,7 +1187,8 @@
           "spaceColor": "#ff455861",
           "stripColor": "#ff344750",
           "stripIcoColor": "#ffdeeaf0",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FF00BAF9"
         },
         {
           "id": 37,
@@ -1185,7 +1220,8 @@
           "spaceColor": "#ff3b3f42",
           "stripColor": "#ff2b2e32",
           "stripIcoColor": "#ffa1dcf9",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FFFFAD8D"
         },
         {
           "id": 38,
@@ -1217,7 +1253,8 @@
           "spaceColor": "#ff323e44",
           "stripColor": "#ff222d33",
           "stripIcoColor": "#ffdeeaf0",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FF00DACE"
         },
         {
           "id": 39,
@@ -1249,7 +1286,8 @@
           "spaceColor": "#ff35393e",
           "stripColor": "#ff25292d",
           "stripIcoColor": "#ffe1e9f2",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FF98BFFF"
         },
         {
           "id": 40,
@@ -1281,7 +1319,8 @@
           "spaceColor": "#ff1f242c",
           "stripColor": "#ff11141c",
           "stripIcoColor": "#ffe3e8f2",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FFB4B5FF"
         },
         {
           "id": 41,
@@ -1313,7 +1352,8 @@
           "spaceColor": "#ff131414",
           "stripColor": "#ff000000",
           "stripIcoColor": "#ffe6e8ea",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FFD3D4D5"
         },
         {
           "id": 42,
@@ -1345,7 +1385,8 @@
           "spaceColor": "#ff151617",
           "stripColor": "#ff000000",
           "stripIcoColor": "#ffe6e8ea",
-          "textSize": 0
+          "textSize": 0,
+          "activeOptionHighlightColor": "#FFEFF02A"
         }
       ]
     }

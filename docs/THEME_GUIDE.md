@@ -6,14 +6,21 @@ This guide describes how to create, customize, and import keyboard themes for NB
 
 ## 1. Overview
 
-Kiebord supports:
-- Built-in original themes (Default Dark, AMOLED Black, Tokyo Night, Nord Frost, Default Light).
-- Bundled Borno color presets (Classics, AMOLED, Aesthetic, Pastels, and Accent colors).
-- Dynamic custom themes loaded from storage via `.bornotheme` files.
+NBoard Plus ships these built-in theme groups:
+- **Signature** — NBoard Ink and NBoard Paper, the signature dark and light themes.
+- **NBoard Exclusive** — Emerald, Meridian, Orbit, Orbit Retro and Verdant.
+- **Originals** — Default Dark and Default Light with the NBoard brand accents.
+- **Adaptive** — Dynamic Color themes that follow your device wallpaper.
+- **Gradients, Pastels and Deep** — the bundled Borno colour collection.
+
+The Theme Studio also offers 21 starting presets, including community palette
+inspirations credited to Tokyo Night, Nord Frost, Catppuccin and Rosé Pine
+(MIT-licensed colour schemes). Custom themes load from storage via
+`.bornotheme` files.
 
 The **`.bornotheme`** format is versioned by `schemaVersion`:
-- **`.bornotheme` Version 1 (`schemaVersion: 1`)**: Borno's legacy format for backward compatibility.
-- **`.bornotheme` Version 2 (`schemaVersion: 2`)**: Kiebord's transformed modern native format retaining all advanced engine capabilities.
+- **`.bornotheme` Version 1 (`schemaVersion: 1`)**: legacy format kept for backward compatibility.
+- **`.bornotheme` Version 2 (`schemaVersion: 2`)**: modern native format with advanced engine capabilities.
 
 ---
 

@@ -101,4 +101,21 @@
     <string name="onb_morph_multi">Multilingual</string>
     <string name="onb_morph_privacy">Privacy Focused</string>
     <string name="about_credits">NBoard Plus is a maintained fork of KieBoard+, which is the result of over 6 years of development on Borno Keyboard and heavily relies on its foundational source code and transliteration architecture, though Borno Keyboard itself is closed source. This codebase underwent an intensive AI-driven migration and heavy refactoring (transitioning from Java &amp; C++ to modern Kotlin &amp; Rust), with each change carefully reviewed and verified by me. KieBoard+ also proudly builds upon many remarkable open-source components. We gratefully acknowledge the following projects:</string>
+    <string name="theme_cat_signature">Signature</string>
+    <string name="theme_cat_exclusive">NBoard Exclusive</string>
+    <string name="theme_cat_originals">Originals</string>
+    <string name="theme_cat_custom">Custom Themes</string>
+    <string name="theme_cat_adaptive">Adaptive</string>
+    <string name="theme_cat_gradients">Gradients</string>
+    <string name="theme_cat_pastels">Pastels</string>
+    <string name="theme_cat_deep">Deep</string>
+    <string name="theme_cat_colors">Colors</string>
+    <string name="theme_card_selected">%1$s theme, selected</string>
+    <string name="theme_card_open">Open %1$s theme</string>
+    <string name="theme_selected">Selected</string>
+    <string name="theme_import_label">Import: %1$s</string>
+    <string name="theme_import">Import Theme</string>
+    <string name="theme_apply">Apply Theme</string>
+    <string name="theme_delete">Delete Theme</string>
+    <string name="about_preset_credits">Theme Studio presets include community colour inspirations from Tokyo Night, Nord Frost, Catppuccin and Rosé Pine (MIT-licensed palettes).</string>
 </resources>

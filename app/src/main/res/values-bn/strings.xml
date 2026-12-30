@@ -101,4 +101,21 @@
     <string name="app_name">NBoard Plus</string>
     <string name="ime_name">NBoard Plus</string>
     <string name="ime_settings">NBoard Plus সেটিংস</string>
+    <string name="theme_cat_signature">স্বাক্ষর</string>
+    <string name="theme_cat_exclusive">NBoard বিশেষ</string>
+    <string name="theme_cat_originals">আসল</string>
+    <string name="theme_cat_custom">কাস্টম থিম</string>
+    <string name="theme_cat_adaptive">অ্যাডাপটিভ</string>
+    <string name="theme_cat_gradients">গ্রেডিয়েন্ট</string>
+    <string name="theme_cat_pastels">প্যাস্টেল</string>
+    <string name="theme_cat_deep">ডিপ</string>
+    <string name="theme_cat_colors">রং</string>
+    <string name="theme_card_selected">%1$s থিম, নির্বাচিত</string>
+    <string name="theme_card_open">%1$s থিম খুলুন</string>
+    <string name="theme_selected">নির্বাচিত</string>
+    <string name="theme_import_label">ইম্পোর্ট: %1$s</string>
+    <string name="theme_import">থিম ইম্পোর্ট করুন</string>
+    <string name="theme_apply">থিম প্রয়োগ করুন</string>
+    <string name="theme_delete">থিম মুছুন</string>
+    <string name="about_preset_credits">থিম স্টুডিও প্রিসেটে টোকিও নাইট, নর্ড ফ্রস্ট, ক্যাটপাচিনো ও রোজ পাইন-এর কমিউনিটি কালার অনুপ্রাণিত প্যালেট রয়েছে (MIT-লাইসেন্সড)।</string>
 </resources>
