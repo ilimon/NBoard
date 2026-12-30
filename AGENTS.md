@@ -82,6 +82,12 @@ JDK 17, compileSdk/targetSdk 36, minSdk 24, NDK 26.2.11394342, Gradle 9.1.0, AGP
 ## Release
 Tag `v*` triggers `release.yml`: signed Full and Lite APKs for arm64-v8a and armeabi-v7a. Secrets: `KEYSTORE_B64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` (`nboard`), `KEY_PASSWORD`. Bump `versionCode` and `versionName` first.
 
+The workflow runs Kotlin (full + lite), Rust and release-notes composer tests
+before building. APK and artifact names carry the tag version. The GitHub
+release body is composed by `scripts/make_release_notes.py` from
+`.github/RELEASE_TEMPLATE.md` and the tag's CHANGELOG.md section (unit tests
+in `scripts/tests/`, run with `python3 -m unittest discover -s scripts/tests`).
+
 Certificate SHA-256:
 `94:31:83:76:1F:A7:0D:F7:9C:67:00:A8:62:6A:F7:62:2C:20:63:7C:E0:92:6F:C4:FA:61:B7:CC:26:CD:4C:BE`
 

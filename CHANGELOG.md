@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Landing page at `docs/index.html`, built on the brand assets in `docs/brand/`
   for serving via GitHub Pages
 - Quick Actions settings screen, now reachable from the main settings list
+- Release process: polished release-notes template (`.github/RELEASE_TEMPLATE.md`)
+  composed by `scripts/make_release_notes.py` (unit tests in `scripts/tests/`),
+  tag-derived APK and artifact names, and a test gate in `release.yml`
+  (Kotlin full + lite, Rust, composer tests) before any signed build
 
 ### Changed
 - Language pack catalog and all pack download URLs now point to `ilimon/NBoard`
