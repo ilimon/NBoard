@@ -71,6 +71,7 @@ android {
             signingConfig = releaseSigning.takeIf { it.storeFile != null }
         }
         debug {
+            applicationIdSuffix = ".debug"
         }
     }
 
