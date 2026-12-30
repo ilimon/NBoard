@@ -1,0 +1,19 @@
+name: Guard
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: scripts/verify.sh --guard-only
+        env:
+          BASE: origin/${{ github.base_ref }}
