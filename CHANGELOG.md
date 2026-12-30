@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Landing page rebuilt to the approved design (`docs/styles/`, `docs/scripts/`,
   `docs/assets/`) with real keyboard preview images replacing CSS key mocks;
   README links the landing page and shows theme previews
+- Assets optimized: keyboard previews delivered as WebP with explicit
+  dimensions (no layout shift); in-app brand and notification icons now ship
+  in every density bucket (mdpi through xxxhdpi, light and dark). Store art
+  and launcher icons verified already matches their `docs/brand/` SVG sources
 
 
 ## [2.0.1] — 2026-12-30
