@@ -1,5 +1,6 @@
-// Original "বর্ণ ফোনেটিক" engine, kept exactly as published by the upstream project
+// Original "বর্ণ ফোনেটিক" engine, ported from the upstream project
 // (JayedAhsan/Kiebord). It backs the separate layout "bn_borno_phonetic".
+// Fork fix: "eZ" → "এ্য" (upstream issue #66).
 // The Borno+ engine (borno_phonetic.rs) is a different, enhanced copy and is untouched.
 //! Complete, clean-room port of Jayed Ahsan's BornoPhonetic transliterator from BornoTSF.
 //! Reference: https://github.com/JayedAhsan/BornoTSF/blob/main/layoutParsers/Transliterators/BornoPhonetic.hpp
@@ -672,7 +673,7 @@ impl BornoPhonetic {
             ("mn", "ম্ন"), ("mp", "ম্প"), ("mv", "ম্ভ"), ("mm", "ম্ম"),
             ("ml", "ম্ল"), ("mb", "ম্ব"), ("mf", "ম্ফ"),
             ("Rg", "ড়্গ"),
-            ("oZ", "অ্য"),
+            ("oZ", "অ্য"), ("eZ", "এ্য"),
             ("lbh", "ল্ভ"), ("ldh", "ল্ধ"), ("lkh", "ল্খ"), ("lgh", "ল্ঘ"),
             ("lph", "ল্ফ"), ("lk", "ল্ক"), ("lg", "ল্গ"), ("lT", "ল্ট"),
             ("lD", "ল্ড"), ("lp", "ল্প"), ("lv", "ল্ভ"), ("lm", "ল্ম"),
@@ -1395,6 +1396,15 @@ mod tests {
         assert_eq!(BornoPhonetic::convert("aa"), "আআ");
         assert_eq!(BornoPhonetic::convert("ia"), "ইআ");
         assert_eq!(BornoPhonetic::convert("ka ba"), "কা বা");
+    }
+
+    #[test]
+    fn test_eZ_y_fola() {
+        assert_eq!(BornoPhonetic::convert("eZap"), "এ্যাপ");
+        assert_eq!(BornoPhonetic::convert_avro("eZap"), "এ্যাপ");
+        assert_eq!(BornoPhonetic::convert("EZap"), "এ্যাপ");
+        assert_eq!(BornoPhonetic::convert("oZap"), "অ্যাপ");
+        assert_eq!(BornoPhonetic::convert("eZ"), "এ্য");
     }
 
     #[test]
