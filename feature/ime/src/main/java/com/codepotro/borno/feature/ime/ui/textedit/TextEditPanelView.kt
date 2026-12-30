@@ -286,6 +286,29 @@ fun TextEditPanelView(
                         )
                     }
 
+                    // Cut
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f)
+                            .clip(buttonShape)
+                            .background(actionKeyBg)
+                            .clickable { onTextAction(TextAction.CUT, isSelecting) }
+                            .padding(horizontal = 2.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = "Cut",
+                            color = actionKeyFg,
+                            fontSize = actionFontSize,
+                            fontWeight = FontWeight.Normal,
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = TextOverflow.Ellipsis,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+
                     // Copy (dimmed if not selecting, active when selecting)
                     Box(
                         modifier = Modifier
