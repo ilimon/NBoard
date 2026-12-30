@@ -203,6 +203,45 @@ class BundledThemeQualityTest {
     }
 
     @Test
+    fun signaturePresetColoursMatchBundledJson() {
+        val paletteFile = File(
+            "../../feature/themedesigner/src/main/java/com/codepotro/borno/feature/themedesigner/ThemeDesignerPalette.kt"
+        )
+        check(paletteFile.exists()) { "ThemeDesignerPalette.kt not found at ${paletteFile.path}" }
+        if (!paletteFile.exists()) return
+        val source = paletteFile.readText().lowercase()
+        val root = load("src/main/assets/themes/nboard_exclusive_themes.json")
+
+        for (id in listOf("nboard_signature_ink", "nboard_signature_paper")) {
+            val theme = root.getValue("themes").jsonArray.first {
+                it.jsonObject.getValue("id").jsonPrimitive.content == id
+            }.jsonObject
+            val hexValues = mutableListOf<String>()
+            fun add(hex: String?) {
+                if (!hex.isNullOrBlank() && hex.startsWith("#") && hex.length == 9 && !hex.startsWith("#00")) {
+                    hexValues += hex.lowercase().removePrefix("#")
+                }
+            }
+            add(theme.getValue("background").jsonObject.getValue("solidColor").jsonPrimitive.content)
+            for (key in listOf("characterKey", "functionalKey", "actionKey")) {
+                val k = theme.getValue(key).jsonObject
+                add(k.getValue("background").jsonPrimitive.content)
+                add(k.getValue("foreground").jsonPrimitive.content)
+            }
+            add(theme.getValue("accentColor").jsonPrimitive.content)
+            add(theme.getValue("activeOptionHighlightColor").jsonPrimitive.content)
+            add(theme.getValue("suggestionForeground").jsonPrimitive.content)
+            add(theme.getValue("moreKeysBackground").jsonPrimitive.content)
+            add(theme.getValue("flatKeyLabelColor").jsonPrimitive.content)
+            for (hex in hexValues) {
+                check(hex in source,
+                    "$id: colour #$hex missing from ThemeDesignerPalette — presets and bundled JSON must not drift")
+            }
+        }
+        assertTrue(failures.joinToString("\n"), failures.isEmpty())
+    }
+
+    @Test
     fun catalogMetadataIsCompleteAndConsistent() {
         val catalogFile = File("src/main/assets/themes/catalog.json")
         check(catalogFile.exists()) { "catalog.json missing" }

@@ -32,4 +32,23 @@ object ThemeDesignerPalette {
 
     val pickerSurfaceDark = Color(0xFF2C2C32)
     val pickerSurfaceLight = Color(0xFFE0E2EC)
+
+    // Signature preset colours — must stay in sync with the signature
+    // themes in nboard_exclusive_themes.json (enforced by the quality test).
+    val signatureInkBackground = Color(0xFF0B131B)
+    val signatureInkKey = Color(0xFF1A2836)
+    val signatureInkKeyForeground = Color(0xFFF4EFE5)
+    val signatureInkFunctional = Color(0xFF141F2E)
+    val signatureInkFunctionalForeground = Color(0xFFB9C4D1)
+    val signatureInkPressed = Color(0xFF24344A)
+    val signatureInkAccent = Color(0xFFF2603B)
+    val signatureInkOnAccent = Color(0xFF0F1A24)
+    val signaturePaperBackground = Color(0xFFF6F1E7)
+    val signaturePaperKey = Color(0xFFFFFCF7)
+    val signaturePaperKeyForeground = Color(0xFF0F1A24)
+    val signaturePaperFunctional = Color(0xFFEFE8DA)
+    val signaturePaperFunctionalForeground = Color(0xFF5E554A)
+    val signaturePaperPressed = Color(0xFFF0E9DB)
+    val signaturePaperAccent = Color(0xFF0A6B55)
+    val signaturePaperOnAccent = Color(0xFFFFFFFF)
 }
