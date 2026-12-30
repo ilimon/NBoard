@@ -87,6 +87,7 @@ import com.codepotro.borno.data.prefs.KiebordPreferences
 import com.codepotro.borno.data.prefs.KiebordPreferencesRepository
 import com.codepotro.borno.feature.ime.clipboard.ClipboardEntry
 import com.codepotro.borno.feature.ime.clipboard.SandboxedClipboardManager
+import com.codepotro.borno.kiebord.R
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -596,7 +597,7 @@ fun ClipboardManagerScreen(
                                             }
                                         } else {
                                             val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as AndroidClipboardManager
-                                            cm.setPrimaryClip(ClipData.newPlainText("Kiebord", entry.text))
+                                            cm.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.app_name), entry.text))
                                             Toast.makeText(context, "Copied to clipboard", Toast.LENGTH_SHORT).show()
                                         }
                                     },
@@ -644,7 +645,7 @@ fun ClipboardManagerScreen(
                                             }
                                         } else {
                                             val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as AndroidClipboardManager
-                                            cm.setPrimaryClip(ClipData.newPlainText("Kiebord", entry.text))
+                                            cm.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.app_name), entry.text))
                                             Toast.makeText(context, "Copied to clipboard", Toast.LENGTH_SHORT).show()
                                         }
                                     },
@@ -682,7 +683,7 @@ fun ClipboardManagerScreen(
                                         }
                                     } else {
                                         val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as AndroidClipboardManager
-                                        cm.setPrimaryClip(ClipData.newPlainText("Kiebord", entry.text))
+                                        cm.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.app_name), entry.text))
                                         Toast.makeText(context, "Copied to clipboard", Toast.LENGTH_SHORT).show()
                                     }
                                 },
