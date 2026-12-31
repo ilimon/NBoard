@@ -1,5 +1,16 @@
 ﻿package com.codepotro.borno.kiebord.ui.settings
 
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.foundation.Canvas
+import android.graphics.Paint
 import android.content.Intent
 import android.net.Uri
 import android.provider.OpenableColumns
@@ -639,61 +650,56 @@ private fun MiniKeyboardPreview(
     showKeyShadows: Boolean,
     modifier: Modifier = Modifier
 ) {
-    val keyShape = RoundedCornerShape(3.dp)
-    val borderColor = scheme.keyBorder
-    val hasStroke = showKeyBorders && borderColor.alpha > 0.05f
-    val shadowColor = scheme.keyShadow
-    val hasShadow = showKeyShadows && shadowColor.alpha > 0.05f
-
-    fun keyStyle(bg: Color): Modifier = Modifier
-        .fillMaxHeight()
-        .then(
-            if (hasShadow) {
-                Modifier.shadow(1.dp, keyShape, clip = false, ambientColor = shadowColor, spotColor = shadowColor)
-            } else Modifier
-        )
-        .then(if (hasStroke) Modifier.border(0.75.dp, borderColor, keyShape) else Modifier)
-        .clip(keyShape)
-        .background(bg)
-
-    val spaceBg = scheme.themeSpec?.spaceKey?.background
-    val spaceColor = if (spaceBg != null) {
-        ThemeColorUtils.parseHexColor(spaceBg, scheme.keyBackground)
-    } else scheme.keyBackground
-
-    val actionBg = scheme.themeSpec?.actionKey?.background
-    val enterColor = when {
-        actionBg != null -> ThemeColorUtils.parseHexColor(actionBg, scheme.accentColor)
+    val spaceColor = scheme.themeSpec?.spaceKey?.background
+        ?.let { ThemeColorUtils.parseHexColor(it, scheme.keyBackground) }
+        ?: scheme.keyBackground
+    val actionBackground = scheme.themeSpec?.actionKey?.background
+    val actionColor = when {
+        actionBackground != null -> ThemeColorUtils.parseHexColor(actionBackground, scheme.accentColor)
         scheme.isAdaptive -> scheme.actionKeyBackground
         else -> scheme.accentColor
     }
+    val paint = remember { Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER } }
 
-    Column(
-        modifier = modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(3.dp)
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().weight(1f),
-            horizontalArrangement = Arrangement.spacedBy(3.dp)
-        ) {
-            repeat(10) {
-                Box(modifier = Modifier.weight(1f).then(keyStyle(scheme.keyBackground)))
+    // A tilted close-up of the lower right keys, cropped by the card.
+    Canvas(modifier = modifier.clipToBounds()) {
+        val unit = size.width / 6f
+        val keyHeight = unit * 1.12f
+        val gap = unit * 0.08f
+        val corner = CornerRadius(unit * 0.14f)
+
+        fun key(x: Float, y: Float, width: Float, color: Color, label: String = "", labelColor: Color = scheme.keyForeground) {
+            val topLeft = Offset(x * unit, y * keyHeight)
+            val keySize = Size(width * unit - gap, keyHeight - gap)
+            if (showKeyShadows && scheme.keyShadow.alpha > 0.05f) {
+                drawRoundRect(scheme.keyShadow, topLeft + Offset(0f, gap / 2), keySize, corner)
+            }
+            drawRoundRect(color, topLeft, keySize, corner)
+            if (showKeyBorders && scheme.keyBorder.alpha > 0.05f) {
+                drawRoundRect(scheme.keyBorder, topLeft, keySize, corner, style = Stroke(1.dp.toPx()))
+            }
+            if (label.isNotEmpty()) {
+                paint.color = labelColor.toArgb()
+                paint.textSize = unit * 0.46f
+                drawContext.canvas.nativeCanvas.drawText(
+                    label,
+                    topLeft.x + keySize.width / 2,
+                    topLeft.y + keySize.height / 2 - (paint.ascent() + paint.descent()) / 2,
+                    paint
+                )
             }
         }
-        Row(
-            modifier = Modifier.fillMaxWidth().weight(1f),
-            horizontalArrangement = Arrangement.spacedBy(3.dp)
-        ) {
-            repeat(9) {
-                Box(modifier = Modifier.weight(1f).then(keyStyle(scheme.keyBackground)))
+
+        rotate(degrees = -28f, pivot = center) {
+            translate(left = -unit * 0.4f, top = center.y - keyHeight * 2.1f) {
+                "rtyuiop".forEachIndexed { i, c -> key(i - 0.2f, 0f, 1f, scheme.keyBackground, c.toString()) }
+                "fghjkl".forEachIndexed { i, c -> key(i + 0.1f, 1f, 1f, scheme.keyBackground, c.toString()) }
+                "cvbnm".forEachIndexed { i, c -> key(i + 0.2f, 2f, 1f, scheme.keyBackground, c.toString()) }
+                key(5.2f, 2f, 1.5f, actionColor, "⌫", scheme.actionKeyForeground)
+                key(-0.3f, 3f, 4.5f, spaceColor)
+                key(4.2f, 3f, 1f, scheme.keyBackground, ".")
+                key(5.2f, 3f, 1.5f, actionColor, "↵", scheme.actionKeyForeground)
             }
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth().weight(1f),
-            horizontalArrangement = Arrangement.spacedBy(3.dp)
-        ) {
-            Box(modifier = Modifier.weight(3f).then(keyStyle(spaceColor)))
-            Box(modifier = Modifier.weight(1f).then(keyStyle(enterColor)))
         }
     }
 }
@@ -726,10 +732,11 @@ private fun AbstractThemeCard(
         label = "themeBorder"
     )
 
-    BoxWithConstraints(
-        modifier = modifier
+    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+    Box(
+        modifier = Modifier
             .fillMaxWidth()
-            .aspectRatio(1.15f)
+            .aspectRatio(1.6f)
             .shadow(
                 elevation = if (isSelected) 4.dp else 2.dp,
                 shape = cardShape,
@@ -765,31 +772,11 @@ private fun AbstractThemeCard(
             )
         }
 
-        val cardWidth = maxWidth
-        val cardHeight = maxHeight
-        val sideMargin = cardWidth * 0.10f
-        val bottomMargin = cardHeight * 0.10f
-
         MiniKeyboardPreview(
             scheme = scheme,
             showKeyBorders = showKeyBorders,
             showKeyShadows = showKeyShadows,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = sideMargin, end = sideMargin, bottom = bottomMargin + 24.dp)
-                .height(cardHeight * 0.55f)
-                .align(Alignment.BottomCenter)
-        )
-
-        Text(
-            text = themeOption.name,
-            fontSize = 12.sp,
-            color = colors.textSecondary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = Spacing.sm)
+            modifier = Modifier.fillMaxSize()
         )
 
         if (isSelected) {
@@ -811,6 +798,15 @@ private fun AbstractThemeCard(
                 )
             }
         }
+    }
+    Text(
+        text = themeOption.name,
+        fontSize = 14.sp,
+        color = colors.textSecondary,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.padding(top = Spacing.sm)
+    )
     }
 }
 
