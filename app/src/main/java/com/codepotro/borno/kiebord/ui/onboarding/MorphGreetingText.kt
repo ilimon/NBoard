@@ -77,7 +77,7 @@ fun MorphGreetingText(
     val context = LocalContext.current
     val typeface = remember(context) {
         try {
-            ResourcesCompat.getFont(context, R.font.keyboard_font) ?: android.graphics.Typeface.DEFAULT_BOLD
+            ResourcesCompat.getFont(context, R.font.reyk_semibold) ?: android.graphics.Typeface.DEFAULT_BOLD
         } catch (_: Exception) {
             android.graphics.Typeface.DEFAULT_BOLD
         }

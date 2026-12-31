@@ -1239,7 +1239,7 @@ private fun KeyboardMiniPreview(
 
     val context = LocalContext.current
     val typeface = remember(context) {
-        androidx.core.content.res.ResourcesCompat.getFont(context, com.codepotro.borno.theme.R.font.keyboard_font)
+        androidx.core.content.res.ResourcesCompat.getFont(context, com.codepotro.borno.theme.R.font.alinur_nakkhatra)
             ?: android.graphics.Typeface.DEFAULT
     }
 
