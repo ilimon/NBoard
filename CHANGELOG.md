@@ -5,6 +5,15 @@ All notable changes to NBoard Plus are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- App UI and landing page typography: Reyk Regular/SemiBold (Noah Burney,
+  SIL OFL) for Latin text and Alinur Nakkhatra (Md. Alinur Islam, Lipighor)
+  for Bangla, replacing Google Sans / Inter / Noto Sans Bengali. License
+  texts ship in `docs/assets/fonts/`; the landing footer carries the
+  Lipighor webfont backlink required by their EULA.
+
 ## [2.1.0] — 2026-12-30
 
 ### Added
