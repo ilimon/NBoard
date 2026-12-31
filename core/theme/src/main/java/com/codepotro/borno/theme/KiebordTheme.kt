@@ -12,10 +12,14 @@ import androidx.compose.ui.text.font.FontWeight
 import com.codepotro.borno.theme.R
 
 val KeyboardFontFamily = FontFamily(
-    Font(R.font.keyboard_font, FontWeight.Normal),
-    Font(R.font.keyboard_font, FontWeight.Medium),
-    Font(R.font.keyboard_font, FontWeight.SemiBold),
-    Font(R.font.keyboard_font, FontWeight.Bold)
+    Font(R.font.reyk_regular, FontWeight.Normal),
+    Font(R.font.alinur_nakkhatra, FontWeight.Normal),
+    Font(R.font.reyk_regular, FontWeight.Medium),
+    Font(R.font.alinur_nakkhatra, FontWeight.Medium),
+    Font(R.font.reyk_semibold, FontWeight.SemiBold),
+    Font(R.font.alinur_nakkhatra, FontWeight.SemiBold),
+    Font(R.font.reyk_semibold, FontWeight.Bold),
+    Font(R.font.alinur_nakkhatra, FontWeight.Bold)
 )
 
 val KiebordTypography = androidx.compose.material3.Typography().let { defaultTypography ->
