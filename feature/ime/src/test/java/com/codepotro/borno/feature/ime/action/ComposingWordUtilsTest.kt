@@ -128,4 +128,16 @@ class ComposingWordUtilsTest {
         // Cursor at end of word Dinosaor| followed by period
         assertEquals(".", ComposingWordUtils.textAfterComposingWord(".", 8, 8))
     }
+
+    @Test
+    fun textAfterComposingWord_withComposingTextValidatesMismatch() {
+        // Matching composing text strips the tail as before
+        assertEquals(" ", ComposingWordUtils.textAfterComposingWord("saor ", 8, 4, "Dinosaor"))
+        // Mismatched composing text returns the raw text instead of stripping
+        assertEquals("xyz ", ComposingWordUtils.textAfterComposingWord("xyz ", 8, 4, "Dinosaor"))
+        // Shorter text that is a true prefix of the remaining word yields empty
+        assertEquals("", ComposingWordUtils.textAfterComposingWord("sa", 8, 4, "Dinosaor"))
+        // Shorter text that does not match yields the raw text
+        assertEquals("xy", ComposingWordUtils.textAfterComposingWord("xy", 8, 4, "Dinosaor"))
+    }
 }

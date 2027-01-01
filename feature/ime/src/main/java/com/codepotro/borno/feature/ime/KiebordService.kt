@@ -4244,9 +4244,14 @@ class KiebordService : InputMethodService() {
         val remainingInComposing = if (composingBuffer.isNotEmpty()) {
             (composingBuffer.length - composingCursorOffset.coerceIn(0, composingBuffer.length)).coerceAtLeast(0)
         } else 0
-        val rawAfterCursor = ic.getTextAfterCursor(remainingInComposing + 1, 0)
+        val rawAfterCursor = ic.getTextAfterCursor(remainingInComposing + 8, 0)
         val textAfterWord = if (composingBuffer.isNotEmpty()) {
-            ComposingWordUtils.textAfterComposingWord(rawAfterCursor, composingBuffer.length, composingCursorOffset)
+            ComposingWordUtils.textAfterComposingWord(
+                textAfterCursor = rawAfterCursor,
+                composingLength = composingBuffer.length,
+                cursorOffset = composingCursorOffset,
+                composingText = composingBuffer
+            )
         } else {
             rawAfterCursor
         }
