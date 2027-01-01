@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Bangla UI font: Alinur Nakkhatra → **Anek Bangla** (Google Fonts,
+  SIL OFL), with real Regular/SemiBold weights mapped to match Reyk —
+  fixes the English/Bangla weight mismatch. License text ships in
+  `docs/assets/fonts/OFL-AnekBangla.txt`.
+
 ## [2.1.1] — 2027-01-01
 
 ### Security

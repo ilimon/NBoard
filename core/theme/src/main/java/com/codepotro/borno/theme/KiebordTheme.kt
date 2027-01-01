@@ -13,13 +13,13 @@ import com.codepotro.borno.theme.R
 
 val KeyboardFontFamily = FontFamily(
     Font(R.font.reyk_regular, FontWeight.Normal),
-    Font(R.font.alinur_nakkhatra, FontWeight.Normal),
+    Font(R.font.anek_bangla_regular, FontWeight.Normal),
     Font(R.font.reyk_regular, FontWeight.Medium),
-    Font(R.font.alinur_nakkhatra, FontWeight.Medium),
+    Font(R.font.anek_bangla_regular, FontWeight.Medium),
     Font(R.font.reyk_semibold, FontWeight.SemiBold),
-    Font(R.font.alinur_nakkhatra, FontWeight.SemiBold),
+    Font(R.font.anek_bangla_semibold, FontWeight.SemiBold),
     Font(R.font.reyk_semibold, FontWeight.Bold),
-    Font(R.font.alinur_nakkhatra, FontWeight.Bold)
+    Font(R.font.anek_bangla_semibold, FontWeight.Bold)
 )
 
 val KiebordTypography = androidx.compose.material3.Typography().let { defaultTypography ->
