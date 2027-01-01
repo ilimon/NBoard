@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.0] — 2027-01-01
+
+### Added
+- Theme import hardening: `.bornotheme` zip extraction capped at 256 entries,
+  16 MB per entry and 64 MB total (zip-bomb / disk-exhaustion protection);
+  embedded base64 wallpapers capped at 12M chars (~9 MB decoded) (#64)
+- Feature-grid icons redrawn on the landing page: book for Offline
+  dictionaries, I-beam cursor for Text editing, hand pointer for Fits your
+  hand (#67)
+
+### Changed
+- Rust core: clippy clean (zero warnings), canonical `Ord`/`PartialOrd`
+  for the f32-backed `State` type, 22 transitive dependency patch updates
+  in `Cargo.lock` (#63)
+- Typography and matra policy documented in AGENTS.md: Reyk + Anek Bangla
+  400/600 with identical weight mapping; matra keys use the Unicode-standard
+  U+25CC dotted-circle base (#66)
+- Upstream sync state now tracks both Aapan19/Kiebord and JayedAhsan/Kiebord
+  (#65)
+
+### Fixed
+- Test off-by-one in the zip entry-count cap unit test (#64)
+
 ## [2.2.0] — 2027-01-01
 
 ### Added
