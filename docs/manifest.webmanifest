@@ -1,0 +1,14 @@
+{
+  "name": "NBoard Plus",
+  "short_name": "NBoard",
+  "description": "Bangla-first Android keyboard with offline suggestions and no telemetry.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f1a24",
+  "theme_color": "#0f1a24",
+  "icons": [
+    { "src": "./assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./assets/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
