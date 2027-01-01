@@ -115,3 +115,15 @@ Design system values live in `design/tokens.json`; `python3 design/build.py`
 generates `core/theme` `DesignTokens.kt` (see `design/DESIGN.md`). The landing
 page uses its own design in `docs/styles/` + `docs/scripts/`. CI runs
 `design/build.py --check` in `guard.yml`.
+
+## Typography
+
+Font pair: **Reyk** (Latin, 400/600) + **Anek Bangla** (Bangla, 400/600), both
+OFL. Mapped in `KiebordTheme.kt` `KeyboardFontFamily`:
+Normal(400)→regular, Medium(500)→regular, SemiBold(600)→semibold, Bold(700)→semibold.
+Both fonts use identical weight mapping — no per-script weight divergence.
+Monospace (system) is kept only for Theme Designer hex codes.
+
+Matra keys use the Unicode-standard dotted circle (U+25CC) as base — this is
+correct rendering, not a bug. No alternate base-consonant labelling setting.
+
