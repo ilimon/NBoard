@@ -89,7 +89,7 @@ Real keyboard renders from the app — **49 built-in themes**, including the
 NBoard Exclusive set (Emerald, Meridian, Orbit, Orbit Retro) and the
 NBoard Ink / NBoard Paper signature pair.
 
-![NBoard Exclusive keyboard themes](docs/assets/images/keyboards/exclusive-grid.jpg)
+![NBoard Exclusive keyboard themes](docs/assets/images/keyboards/exclusive-grid.webp)
 
 See the [landing page](https://ilimon.github.io/NBoard/) for the full design, theme showcase and downloads.
 
