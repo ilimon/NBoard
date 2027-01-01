@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- Removed the last non-pair font: Hadi on spacebar layout labels and the
+  `SpacebarFont` helper. Spacebar labels now use the theme pair
+  (Reyk + Anek Bangla) everywhere; brand and design docs updated.
 - Bangla UI font: Alinur Nakkhatra → **Anek Bangla** (Google Fonts,
   SIL OFL), with real Regular/SemiBold weights mapped to match Reyk —
   fixes the English/Bangla weight mismatch. License text ships in

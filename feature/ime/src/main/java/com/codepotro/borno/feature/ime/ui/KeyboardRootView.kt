@@ -3515,7 +3515,7 @@ fun SpacebarLayoutSliderOverlay(
                     color = if (isLeftTarget) activeLabelColor else colorScheme.keyForeground.copy(alpha = 0.75f),
                     fontSize = (15.5f * scaleFactor).coerceIn(14f, 18f).sp,
                     fontWeight = if (isLeftTarget) FontWeight.SemiBold else FontWeight.Normal,
-                    fontFamily = SpacebarFont.forLabel(leftName, KiebordTheme.fontFamily),
+                    fontFamily = KiebordTheme.fontFamily,
                     maxLines = 1,
                     modifier = Modifier
                         .graphicsLayer {
@@ -3538,7 +3538,7 @@ fun SpacebarLayoutSliderOverlay(
                     color = if (isCenterTarget) activeLabelColor else colorScheme.keyForeground.copy(alpha = 0.75f),
                     fontSize = (15.5f * scaleFactor).coerceIn(14f, 18f).sp,
                     fontWeight = if (isCenterTarget) FontWeight.SemiBold else FontWeight.Normal,
-                    fontFamily = SpacebarFont.forLabel(centerName, KiebordTheme.fontFamily),
+                    fontFamily = KiebordTheme.fontFamily,
                     maxLines = 1,
                     modifier = Modifier
                         .graphicsLayer {
@@ -3561,7 +3561,7 @@ fun SpacebarLayoutSliderOverlay(
                     color = if (isRightTarget) activeLabelColor else colorScheme.keyForeground.copy(alpha = 0.75f),
                     fontSize = (15.5f * scaleFactor).coerceIn(14f, 18f).sp,
                     fontWeight = if (isRightTarget) FontWeight.SemiBold else FontWeight.Normal,
-                    fontFamily = SpacebarFont.forLabel(rightName, KiebordTheme.fontFamily),
+                    fontFamily = KiebordTheme.fontFamily,
                     maxLines = 1,
                     modifier = Modifier
                         .graphicsLayer {

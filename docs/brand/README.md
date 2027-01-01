@@ -23,7 +23,7 @@ The original spec (left stem, arch to the right) draws something close to a Lati
 - Boolean shapes are baked into evenodd paths (no SVG mask), so SVG and Android vectors match. They are fine polylines traced at 40× resolution.
 - mark.svg uses an ink keycap for light surfaces; mark-on-dark.svg is the paper one.
 - Notification and in-app PNGs are in drawable-xxxhdpi (plus -night variants). In plain drawable/, 96 px would be treated as 96 dp.
-- Wordmark is Inter SemiBold; the Bangla name is GNU FreeSans, slightly emboldened. Both are converted to paths. FreeSans draws its ন without the knot; reset the name in Noto Sans Bengali or Hind Siliguri if you want it to match.
+- Wordmark is Reyk SemiBold; the Bangla name is Anek Bangla SemiBold. Both are converted to paths.
 
 ## Wiring
 Copy feature/ime/src/main/res into the repo, then set in the app manifest:
