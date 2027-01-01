@@ -21,6 +21,10 @@ import java.util.zip.ZipOutputStream
  */
 object ThemeZipUtils {
 
+    internal const val MAX_ZIP_ENTRIES = 256
+    internal const val MAX_ENTRY_BYTES = 16 * 1024 * 1024
+    internal const val MAX_TOTAL_BYTES = 64 * 1024 * 1024
+
     /**
      * Inspects the leading bytes to determine whether the content is a ZIP archive.
      * Standard ZIP archives begin with magic bytes 0x50 0x4B 0x03 0x04 ("PK\u0003\u0004").
@@ -47,6 +51,8 @@ object ThemeZipUtils {
         val destCanonical = destDir.canonicalPath
         val extractedFiles = mutableListOf<File>()
 
+        var totalBytes = 0L
+        var entryCount = 0
         ZipInputStream(inputStream).use { zis ->
             var entry = zis.nextEntry
             while (entry != null) {
@@ -61,12 +67,27 @@ object ThemeZipUtils {
                     entry.name.split("/").any { it.startsWith(".") && it != "." && it != ".." }
 
                 if (!isHiddenOrMeta) {
+                    entryCount++
+                    if (entryCount > MAX_ZIP_ENTRIES) {
+                        throw SecurityException("Theme archive has too many entries (limit $MAX_ZIP_ENTRIES)")
+                    }
                     if (entry.isDirectory) {
                         targetFile.mkdirs()
                     } else {
                         targetFile.parentFile?.mkdirs()
+                        var entryBytes = 0L
                         FileOutputStream(targetFile).use { fos ->
-                            zis.copyTo(fos)
+                            val buffer = ByteArray(8192)
+                            var read = zis.read(buffer)
+                            while (read != -1) {
+                                entryBytes += read
+                                totalBytes += read
+                                if (entryBytes > MAX_ENTRY_BYTES || totalBytes > MAX_TOTAL_BYTES) {
+                                    throw SecurityException("Theme archive exceeds size limits")
+                                }
+                                fos.write(buffer, 0, read)
+                                read = zis.read(buffer)
+                            }
                         }
                         extractedFiles.add(targetFile)
                     }
