@@ -116,7 +116,7 @@ jobs:
       - name: Set up Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: aarch64-linux-android,armv7-linux-androideabi
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
 
       - name: Cache cargo-ndk
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
@@ -147,7 +147,7 @@ jobs:
       - name: Build Rust engine for Android
         run: |
           cd native/borno-engine
-          cargo ndk -t arm64-v8a -t armeabi-v7a \
+          cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 \
             -o ../../feature/ime/src/main/jniLibs build --release
 
       - name: Decode keystore from secret
