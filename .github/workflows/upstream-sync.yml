@@ -1,0 +1,47 @@
+name: Upstream Sync Monitor
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Compare upstream HEAD with recorded state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          upstream=$(gh api "repos/Aapan19/Kiebord/commits?per_page=1" --jq '.[0].sha')
+          recorded=$(cat .upstream-sync-state)
+          if [ "$upstream" = "$recorded" ]; then
+            echo "Up to date: $upstream"
+            exit 0
+          fi
+          echo "New upstream commits: $recorded -> $upstream"
+          existing=$(gh issue list --state open --search "Upstream sync available" --json number --jq '.[].number')
+          if [ -n "$existing" ]; then
+            echo "Sync issue already open; skipping duplicate."
+            exit 0
+          fi
+          cat > /tmp/sync-body.md <<'BODY'
+          New commits are available upstream.
+
+          Current recorded state: `$recorded`
+          Upstream HEAD: `$upstream`
+
+          Review steps:
+          1. `git fetch https://github.com/Aapan19/Kiebord.git main`
+          2. `git log --oneline main..FETCH_HEAD`
+          3. Port bug fixes and security fixes as PRs; skip version bumps and README churn.
+          4. Update `.upstream-sync-state` with the reviewed SHA.
+
+          See FORK.md -> Upstream sync policy.
+          BODY
+          gh issue create --title "Upstream sync available: Aapan19/Kiebord moved to ${upstream:0:10}" --body-file /tmp/sync-body.md
