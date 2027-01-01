@@ -59,13 +59,47 @@ class AutoSpaceUtilsTest {
     }
 
     @Test
-    fun `skips space when another word or letter follows cursor`() {
-        assertFalse(
+    fun `inserts space when a letter follows cursor mid-sentence`() {
+        assertTrue(
             AutoSpaceUtils.shouldAutoSpaceAfterSuggestion(
                 isPreferenceEnabled = true,
                 layoutNoAutoSpace = false,
                 candidateText = "receive",
                 textAfterCursor = "m"
+            )
+        )
+    }
+
+    @Test
+    fun `skips space when tab or non-breaking space follows cursor`() {
+        for (ws in listOf("\t", "\u00A0")) {
+            assertFalse(
+                AutoSpaceUtils.shouldAutoSpaceAfterSuggestion(
+                    isPreferenceEnabled = true,
+                    layoutNoAutoSpace = false,
+                    candidateText = "receive",
+                    textAfterCursor = ws
+                )
+            )
+        }
+    }
+
+    @Test
+    fun `ignores zero-width characters when checking what follows cursor`() {
+        assertTrue(
+            AutoSpaceUtils.shouldAutoSpaceAfterSuggestion(
+                isPreferenceEnabled = true,
+                layoutNoAutoSpace = false,
+                candidateText = "receive",
+                textAfterCursor = "\u200B\u200C\u200D\uFEFF"
+            )
+        )
+        assertFalse(
+            AutoSpaceUtils.shouldAutoSpaceAfterSuggestion(
+                isPreferenceEnabled = true,
+                layoutNoAutoSpace = false,
+                candidateText = "receive",
+                textAfterCursor = "\u200B."
             )
         )
     }
