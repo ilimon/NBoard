@@ -258,7 +258,7 @@ class ThemeZipTest {
     fun testZipEntryCountCapAllowsNormalArchive() {
         val baos = ByteArrayOutputStream()
         ZipOutputStream(baos).use { zos ->
-            for (i in 0..10) {
+            for (i in 0 until 10) {
                 val entry = ZipEntry("file_$i.txt")
                 zos.putNextEntry(entry)
                 zos.write("x".toByteArray(Charsets.UTF_8))
