@@ -7,12 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.1] — 2027-01-01
+
+### Security
+- Language pack install rejects unsafe pack ids (`..`, path separators,
+  hidden names) that could empty arbitrary directories, including the app's
+  own data folder (#46)
+
+### Fixed
+- Auto-space after suggestion works mid-sentence: the next real character
+  is inspected (zero-width characters skipped), the composing text is
+  validated before stripping, and a newline remains a hard stop (#46)
+
 ### Changed
 - App UI and landing page typography: Reyk Regular/SemiBold (Noah Burney,
   SIL OFL) for Latin text and Alinur Nakkhatra (Md. Alinur Islam, Lipighor)
   for Bangla, replacing Google Sans / Inter / Noto Sans Bengali. License
   texts ship in `docs/assets/fonts/`; the landing footer carries the
-  Lipighor webfont backlink required by their EULA.
+  Lipighor webfont backlink required by their EULA (#45)
 
 ## [2.1.0] — 2026-12-30
 
