@@ -34,7 +34,7 @@ mod test_cases {
                 "(biram\n\t\t(\"...\" (set overflow 1) \"..\")\n\t\t(\",,,\""
             );
         }
-        let tsv_content = fs::read_to_string(&tsv_path)
+        let tsv_content = fs::read_to_string(tsv_path)
             .unwrap_or_else(|_| panic!("Failed to read {}", tsv_path.display()));
 
         let mut engine = create_engine(&mim_content).expect("Failed to parse and compile bn-khipro-classic.mim");

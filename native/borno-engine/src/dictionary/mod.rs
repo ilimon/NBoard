@@ -100,11 +100,10 @@ pub fn get_en_binary_dict() -> Option<&'static BinaryDict<'static>> {
     ];
     for p in candidates {
         let path = Path::new(p);
-        if path.exists() {
-            if load_dictionary_path("en", path) {
+        if path.exists()
+            && load_dictionary_path("en", path) {
                 return get_dict_registry().read().ok().and_then(|r| r.get("en").copied());
             }
-        }
     }
     None
 }
@@ -122,11 +121,10 @@ pub fn get_bn_binary_dict() -> Option<&'static BinaryDict<'static>> {
     ];
     for p in candidates {
         let path = Path::new(p);
-        if path.exists() {
-            if load_dictionary_path("bn", path) {
+        if path.exists()
+            && load_dictionary_path("bn", path) {
                 return get_dict_registry().read().ok().and_then(|r| r.get("bn").copied());
             }
-        }
     }
     None
 }
@@ -272,8 +270,7 @@ pub fn get_suggestions(input: &str, lang_or_layout: &str, max_results: usize) ->
             }
 
             for init_pat in ["\u{0985}\u{0989}", "\u{0993}\u{0989}", "\u{0985}\u{098A}"] {
-                if input.starts_with(init_pat) {
-                    let rest = &input[init_pat.len()..];
+                if let Some(rest) = input.strip_prefix(init_pat) {
                     let base_init = format!("\u{0994}{}", rest);
                     ou_candidates.push(base_init.clone());
                     direct_ou_bases.push(base_init.clone());
@@ -357,8 +354,7 @@ pub fn get_suggestions(input: &str, lang_or_layout: &str, max_results: usize) ->
             }
 
             for init_pat in ["\u{0985}\u{0987}", "\u{0993}\u{0987}", "\u{0985}\u{0988}"] {
-                if input.starts_with(init_pat) {
-                    let rest = &input[init_pat.len()..];
+                if let Some(rest) = input.strip_prefix(init_pat) {
                     let base_init = format!("\u{0990}{}", rest);
                     oi_candidates.push(base_init.clone());
                     direct_oi_bases.push(base_init.clone());
@@ -503,8 +499,7 @@ pub fn get_suggestions(input: &str, lang_or_layout: &str, max_results: usize) ->
             }
 
             // Word-initial রি (র + ি) -> ঋ e.g. রিশি -> ঋষি, রিন -> ঋণ, রিতু -> ঋতু
-            if input.starts_with("\u{09B0}\u{09BF}") {
-                let rest = &input["\u{09B0}\u{09BF}".len()..];
+            if let Some(rest) = input.strip_prefix("\u{09B0}\u{09BF}") {
                 let base_init = format!("\u{098B}{}", rest);
                 ri_candidates.push(base_init.clone());
                 kar_normalized_stems.push(base_init);

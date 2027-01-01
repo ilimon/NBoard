@@ -405,16 +405,16 @@ fn parse_pos(expr: &SExpr) -> Result<Pos, String> {
             "@<" => Ok(Pos::Begin),
             "@+" | "@+1" => Ok(Pos::Relative(1)),
             _ => {
-                if s.starts_with("@-") {
-                    if let Ok(n) = s[2..].parse::<i32>() {
+                if let Some(rest) = s.strip_prefix("@-") {
+                    if let Ok(n) = rest.parse::<i32>() {
                         return Ok(Pos::Relative(-n));
                     }
-                } else if s.starts_with("@+") {
-                    if let Ok(n) = s[2..].parse::<i32>() {
+                } else if let Some(rest) = s.strip_prefix("@+") {
+                    if let Ok(n) = rest.parse::<i32>() {
                         return Ok(Pos::Relative(n));
                     }
-                } else if s.starts_with('@') {
-                    if let Ok(n) = s[1..].parse::<usize>() {
+                } else if let Some(rest) = s.strip_prefix('@') {
+                    if let Ok(n) = rest.parse::<usize>() {
                         return Ok(Pos::Absolute(n));
                     }
                 }
