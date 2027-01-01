@@ -507,6 +507,7 @@ class ThemeRepository private constructor(private val context: Context) {
 
     private fun saveBackgroundImage(ctx: Context?, base64: String): String? {
         if (ctx == null) return null
+        if (isWallpaperBase64TooLarge(base64)) return null
         return try {
             val bytes = ThemeColorUtils.decodeBase64Safe(base64)
             if (bytes.isEmpty()) return null
@@ -941,6 +942,11 @@ class ThemeRepository private constructor(private val context: Context) {
     }
 
     companion object {
+        internal const val MAX_WALLPAPER_BASE64_CHARS = 12 * 1024 * 1024
+
+        internal fun isWallpaperBase64TooLarge(base64: String): Boolean =
+            base64.length > MAX_WALLPAPER_BASE64_CHARS
+
         private const val TAG = "ThemeRepository"
 
         @Volatile

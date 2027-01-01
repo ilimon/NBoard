@@ -227,5 +227,64 @@ class ThemeZipTest {
             tempDir.deleteRecursively()
         }
     }
+
+    @Test
+    fun testZipEntryCountCapRejectsExcessEntries() {
+        val baos = ByteArrayOutputStream()
+        ZipOutputStream(baos).use { zos ->
+            for (i in 0..300) {
+                val entry = ZipEntry("file_$i.txt")
+                zos.putNextEntry(entry)
+                zos.write("x".toByteArray(Charsets.UTF_8))
+                zos.closeEntry()
+            }
+        }
+
+        val tempDir = Files.createTempDirectory("theme_zip_count_cap").toFile()
+        try {
+            var caught = false
+            try {
+                ThemeZipUtils.extractZipSafe(baos.toByteArray(), tempDir)
+            } catch (e: SecurityException) {
+                caught = true
+            }
+            assertTrue("Expected SecurityException for too many entries", caught)
+        } finally {
+            tempDir.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun testZipEntryCountCapAllowsNormalArchive() {
+        val baos = ByteArrayOutputStream()
+        ZipOutputStream(baos).use { zos ->
+            for (i in 0..10) {
+                val entry = ZipEntry("file_$i.txt")
+                zos.putNextEntry(entry)
+                zos.write("x".toByteArray(Charsets.UTF_8))
+                zos.closeEntry()
+            }
+        }
+
+        val tempDir = Files.createTempDirectory("theme_zip_count_ok").toFile()
+        try {
+            val extracted = ThemeZipUtils.extractZipSafe(baos.toByteArray(), tempDir)
+            assertEquals(10, extracted.size)
+        } finally {
+            tempDir.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun testWallpaperBase64SizeCap() {
+        val small = "a".repeat(1000)
+        assertFalse(ThemeRepository.isWallpaperBase64TooLarge(small))
+
+        val large = "a".repeat(ThemeRepository.MAX_WALLPAPER_BASE64_CHARS + 1)
+        assertTrue(ThemeRepository.isWallpaperBase64TooLarge(large))
+
+        val exact = "a".repeat(ThemeRepository.MAX_WALLPAPER_BASE64_CHARS)
+        assertFalse(ThemeRepository.isWallpaperBase64TooLarge(exact))
+    }
 }
 
