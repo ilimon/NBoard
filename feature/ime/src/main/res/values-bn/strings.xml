@@ -87,6 +87,6 @@
     <string name="tool_number_pad">নম্বর প্যাড</string>
     <string name="tool_emoji_row">ইমোজি সারি</string>
     <string name="tool_translate">অনুবাদ</string>
-    <string name="tool_share_borno">বোর্নো শেয়ার করুন</string>
+    <string name="tool_share_borno">এনবোর্ড প্লাস শেয়ার করুন</string>
     <string name="clip_screenshot">স্ক্রিনশট</string>
 </resources>

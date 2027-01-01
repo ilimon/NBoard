@@ -39,7 +39,7 @@ Branding assets live in `docs/brand/`.
 ### Branding
 - `applicationId`: `io.github.ilimon.nboard` (was `com.codepotro.borno.kiebord.plus`)
 - App name: "NBoard Plus" (was "KieBoard+")
-- Version: 1.0.0 (versionCode 1)
+- Version: 2.2.0 (versionCode 11)
 - Visual identity: NBoard Plus brand pack in `docs/brand/` (SVGs, palette,
   brand sheet). Android resources use vector drawables
   (`ic_launcher_foreground/background/monochrome`) + raster PNGs per density.
@@ -57,6 +57,13 @@ Branding assets live in `docs/brand/`.
 - **CI pipeline**: Kotlin + Rust tests on every push/PR
 - **Rust benchmarks**: Criterion benchmarks with recorded baseline
 - **Dependabot**: Automated dependency updates (Gradle + Cargo)
+- **Theme Studio & .bornotheme v2**: multi-stop gradients, image backgrounds
+  with blur, per-key overrides, custom icons; 21 starting presets
+- **Voice typing**, **one-handed / floating / resize** keyboard modes
+- **Suggestion text size** setting; **Reyk + Anek Bangla** typography with
+  matched Regular/SemiBold weights for Latin and Bangla
+- **Security**: language-pack ids validated on install (no path traversal);
+  **auto-space after suggestion** works mid-sentence
 
 ### Backport candidates (changes that could go upstream)
 - Cursor-aware suggestions (`ComposingWordUtils.suggestionPrefix`)
@@ -71,7 +78,22 @@ Branding assets live in `docs/brand/`.
 - Rebranding (applicationId, app name, version)
 - NBoard Plus visual identity (`docs/brand/`, launcher icons, in-app assets)
 - Release signing configuration
-- CHANGELOG.md for v1.0.0
+- CHANGELOG.md release notes
+
+## Upstream sync policy
+
+- **Tracked upstreams:** `Aapan19/Kiebord` (direct base) and
+  `JayedAhsan/Kiebord` (root).
+- **Cadence:** checked weekly by `.github/workflows/upstream-sync.yml` and
+  manually before every release.
+- **State:** `.upstream-sync-state` records the last reviewed upstream commit
+  SHA. The scheduled workflow opens an issue when new upstream commits appear.
+- **Manual review steps:**
+  1. `git fetch https://github.com/Aapan19/Kiebord.git main`
+  2. `git log --oneline main..FETCH_HEAD` to list unported commits
+  3. Review each commit; port bug fixes and security fixes as PRs (see
+     "Backport candidates" above); skip version bumps and README churn.
+  4. Update `.upstream-sync-state` with the reviewed SHA.
 
 ## Building
 
