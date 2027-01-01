@@ -19,7 +19,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           upstream=$(gh api "repos/Aapan19/Kiebord/commits?per_page=1" --jq '.[0].sha')
-          recorded=$(cat .upstream-sync-state)
+          recorded=$(head -1 .upstream-sync-state | awk '{print $1}')
           if [ "$upstream" = "$recorded" ]; then
             echo "Up to date: $upstream"
             exit 0
