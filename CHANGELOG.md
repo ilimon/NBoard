@@ -20,8 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Aapan19/Kiebord moves ahead (`.upstream-sync-state`)
 
 ### Changed
-- Bangla UI font: Alinur Nakkhatra → **Anek Bangla** (Google Fonts, SIL OFL)
-  with real Regular/SemiBold weights mapped to match Reyk; Hadi and
+- Bangla UI font switched to **Anek Bangla** (Google Fonts, SIL OFL) with
+  real Regular/SemiBold weights mapped to match Reyk; Hadi and
   `SpacebarFont` removed — Reyk + Anek Bangla is now the only typography
   in app and landing
 - Debug APK builds are manual-dispatch only; guard runs on push and PR;
