@@ -7,14 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.0] — 2027-01-01
+
+### Added
+- Landing page polish: mobile navigation with sticky header, verifiable
+  download block (APK sizes, release date, copy buttons for the verify
+  command and SHA-256), complete social/SEO metadata (OG/Twitter, manifest,
+  JSON-LD, robots.txt, sitemap.xml), accessible theme tabs with keyboard
+  navigation and live captions
+- Theme previews converted to WebP (about 60% smaller)
+- Upstream sync monitor: scheduled workflow opens an issue when
+  Aapan19/Kiebord moves ahead (`.upstream-sync-state`)
+
 ### Changed
-- Removed the last non-pair font: Hadi on spacebar layout labels and the
-  `SpacebarFont` helper. Spacebar labels now use the theme pair
-  (Reyk + Anek Bangla) everywhere; brand and design docs updated.
-- Bangla UI font: Alinur Nakkhatra → **Anek Bangla** (Google Fonts,
-  SIL OFL), with real Regular/SemiBold weights mapped to match Reyk —
-  fixes the English/Bangla weight mismatch. License text ships in
-  `docs/assets/fonts/OFL-AnekBangla.txt`.
+- Bangla UI font: Alinur Nakkhatra → **Anek Bangla** (Google Fonts, SIL OFL)
+  with real Regular/SemiBold weights mapped to match Reyk; Hadi and
+  `SpacebarFont` removed — Reyk + Anek Bangla is now the only typography
+  in app and landing
+- Debug APK builds are manual-dispatch only; guard runs on push and PR;
+  concurrency groups on all workflows
+- Release workflow hardened: SHA-pinned actions, tag-on-main verification,
+  cargo-ndk caching, unused x86_64 Rust target dropped
+- CONTRIBUTING.md rewritten for the fork (GPL-3.0, no CLA); FORK.md updated
+  with the upstream sync policy
+
+### Fixed
+- De-brand: "Share Borno" toolbar label → "Share NBoard Plus" (EN + BN)
+- About licenses: stale Hadi credit replaced with Reyk + Anek Bangla
 
 ## [2.1.1] — 2027-01-01
 
