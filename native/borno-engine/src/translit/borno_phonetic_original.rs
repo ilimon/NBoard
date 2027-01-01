@@ -137,7 +137,7 @@ impl BornoPhonetic {
                         output.push_str("ওয়ে");
                         i += 1;
                     } else {
-                        output.push_str("ও");
+                        output.push('ও');
                     }
                     last_type = PrevTokenType::Vowel;
                 }
@@ -161,11 +161,11 @@ impl BornoPhonetic {
             if token == "rri" {
                 let next_is_backtick = i + 1 < token_count && tokens[i + 1] == "`";
                 if next_is_backtick {
-                    output.push_str("ৃ");
+                    output.push('ৃ');
                 } else if last_type != PrevTokenType::Consonant || last_type == PrevTokenType::StartOfWord {
-                    output.push_str("ঋ");
+                    output.push('ঋ');
                 } else {
-                    output.push_str("ৃ");
+                    output.push('ৃ');
                 }
                 last_type = PrevTokenType::Vowel;
                 i += 1;
@@ -173,14 +173,13 @@ impl BornoPhonetic {
             }
 
             // In Borno Phonetic (!is_avro), capital 'A' after a non-start token produces chandrabindu ('ঁ')
-            if !is_avro && token == "A" {
-                if last_type != PrevTokenType::StartOfWord {
-                    output.push_str("ঁ");
+            if !is_avro && token == "A"
+                && last_type != PrevTokenType::StartOfWord {
+                    output.push('ঁ');
                     last_type = PrevTokenType::Symbol;
                     i += 1;
                     continue;
                 }
-            }
 
             if let Some(val) = symbol_map.get(token) {
                 output.push_str(val);
@@ -275,7 +274,7 @@ impl BornoPhonetic {
                         }
                     } else if token == "r" {
                         if output.ends_with("\u{09CD}র") {
-                            output.push_str("র");
+                            output.push('র');
                         } else {
                             output.push_str(HOSHONTO);
                             output.push_str(val);
@@ -285,10 +284,10 @@ impl BornoPhonetic {
                         output.push_str(val);
                     }
                 } else {
-                    if token == "r" { output.push_str("র"); }
-                    else if token == "R" { output.push_str("ড়"); }
-                    else if token == "y" || token == "Y" { output.push_str("য়"); }
-                    else if token == "z" || token == "Z" { output.push_str("য"); }
+                    if token == "r" { output.push('র'); }
+                    else if token == "R" { output.push('ড়'); }
+                    else if token == "y" || token == "Y" { output.push('য়'); }
+                    else if token == "z" || token == "Z" { output.push('য'); }
                 }
                 last_type = PrevTokenType::Consonant;
                 i += 1;
@@ -313,10 +312,8 @@ impl BornoPhonetic {
                     last_vowel_token = Some(token);
                 } else if last_type == PrevTokenType::Vowel {
                     if token == "o" {
-                        output.push_str("ও");
-                    } else if is_avro && (token == "a" || token == "A") && last_vowel_token != Some("a") && last_vowel_token != Some("A") {
-                        output.push_str("য়া");
-                    } else if !is_avro && (token == "a" || token == "A") && (last_vowel_token == Some("i") || last_vowel_token == Some("I")) && (prev_vowel_token == Some("a") || prev_vowel_token == Some("A")) {
+                        output.push('ও');
+                    } else if (is_avro && (token == "a" || token == "A") && last_vowel_token != Some("a") && last_vowel_token != Some("A")) || (!is_avro && (token == "a" || token == "A") && (last_vowel_token == Some("i") || last_vowel_token == Some("I")) && (prev_vowel_token == Some("a") || prev_vowel_token == Some("A"))) {
                         output.push_str("য়া");
                     } else if let Some(after) = after_vowel_map.get(token) {
                         output.push_str(after);
@@ -937,7 +934,7 @@ impl BornoPhonetic {
                     }
                 }
 
-                let is_followed_by_consonant = next.map_or(false, |nc| Self::is_bengali_consonant(nc));
+                let is_followed_by_consonant = next.is_some_and(Self::is_bengali_consonant);
                 if is_followed_by_consonant && paths.len() < 4 {
                     let mut alt_paths = Vec::with_capacity(paths.len() * 2);
                     for p in &paths {
@@ -1110,11 +1107,9 @@ impl BornoPhonetic {
         for i in 0..len {
             if chars[i] == 'r' && i + 1 < len {
                 let next = chars[i + 1];
-                let is_consonant = match next {
+                let is_consonant = matches!(next,
                     'k' | 'g' | 'c' | 'j' | 't' | 'T' | 'd' | 'D' | 'n' | 'N' |
-                    'p' | 'f' | 'b' | 'v' | 'm' | 'z' | 's' | 'S' | 'l' | 'h' => true,
-                    _ => false,
-                };
+                    'p' | 'f' | 'b' | 'v' | 'm' | 'z' | 's' | 'S' | 'l' | 'h');
                 if is_consonant {
                     let mut alt = chars.clone();
                     alt.insert(i + 1, 'r');
@@ -1240,9 +1235,9 @@ impl BornoPhonetic {
                 s.push('I');
                 push_alt(&s);
             }
-            if alt_rri.starts_with('a') {
+            if let Some(rest) = alt_rri.strip_prefix('a') {
                 let mut s = String::from("o");
-                s.push_str(&alt_rri[1..]);
+                s.push_str(rest);
                 push_alt(&s);
             }
         }
@@ -1399,7 +1394,7 @@ mod tests {
     }
 
     #[test]
-    fn test_eZ_y_fola() {
+    fn test_e_z_y_fola() {
         assert_eq!(BornoPhonetic::convert("eZap"), "এ্যাপ");
         assert_eq!(BornoPhonetic::convert_avro("eZap"), "এ্যাপ");
         assert_eq!(BornoPhonetic::convert("EZap"), "এ্যাপ");

@@ -194,9 +194,9 @@ impl<'a> BinaryDict<'a> {
                 let start = child_starts[curr as usize] as usize;
                 let count = degrees[curr as usize] as usize;
                 let mut found = None;
-                for e in start..start + count {
-                    if edge_labels_raw[e] == unit {
-                        found = Some((e + 1) as u32);
+                for (i, &label) in edge_labels_raw[start..start + count].iter().enumerate() {
+                    if label == unit {
+                        found = Some((start + i + 1) as u32);
                         break;
                     }
                 }
@@ -210,7 +210,7 @@ impl<'a> BinaryDict<'a> {
         for (head_word, cands) in &data.bigrams {
             if let Some(&head_node) = word_to_node.get(head_word.as_str()) {
                 let mut sorted_cands = cands.clone();
-                sorted_cands.sort_by(|a, b| b.1.cmp(&a.1));
+                sorted_cands.sort_by_key(|x| std::cmp::Reverse(x.1));
                 let mut followers = Vec::new();
                 for (nw, f) in sorted_cands.into_iter().take(24) {
                     if let Some(&nw_node) = word_to_node.get(nw.as_str()) {
@@ -780,7 +780,7 @@ impl<'a> BinaryDict<'a> {
         let is_all_upper = trimmed.chars().all(|c| !c.is_alphabetic() || c.is_uppercase())
             && trimmed.chars().any(|c| c.is_alphabetic());
         let is_title_case = !is_all_upper
-            && trimmed.chars().next().map_or(false, |c| c.is_uppercase());
+            && trimmed.chars().next().is_some_and(|c| c.is_uppercase());
 
         let search_input = trimmed.to_lowercase();
         let typed: Vec<u16> = search_input.encode_utf16().collect();
@@ -840,12 +840,12 @@ impl<'a> BinaryDict<'a> {
         impl Eq for State {}
         impl PartialOrd for State {
             fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-                self.bound.partial_cmp(&other.bound)
+                Some(self.cmp(other))
             }
         }
         impl Ord for State {
             fn cmp(&self, other: &Self) -> Ordering {
-                self.partial_cmp(other).unwrap_or(Ordering::Equal)
+                self.bound.partial_cmp(&other.bound).unwrap_or(Ordering::Equal)
             }
         }
 

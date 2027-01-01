@@ -467,12 +467,11 @@ impl GestureDecoder {
             }
             if let Some(f) = folding {
                 for (&folded, &base) in &f.fold_to_base {
-                    if (base == start_ch || base.to_ascii_lowercase() == start_ch) && target_len < 7 {
-                        if !key_map.contains_key(&folded) {
+                    if (base == start_ch || base.to_ascii_lowercase() == start_ch) && target_len < 7
+                        && !key_map.contains_key(&folded) {
                             start_targets[target_len] = folded as u16;
                             target_len += 1;
                         }
-                    }
                 }
             }
             for &st in &start_targets[..target_len] {
@@ -586,9 +585,7 @@ impl GestureDecoder {
             let j_start = if i > window { i - window } else { 1 };
             let j_end = (i + window).min(m.min(MAX_LEN - 1));
 
-            for j in 1..j_start {
-                curr[j] = f32::INFINITY;
-            }
+            curr[1..j_start].fill(f32::INFINITY);
 
             for j in j_start..=j_end {
                 let pt_b = &seq_b[j - 1];
@@ -600,9 +597,7 @@ impl GestureDecoder {
                 curr[j] = dist + min_prev;
             }
 
-            for j in (j_end + 1)..=m.min(MAX_LEN - 1) {
-                curr[j] = f32::INFINITY;
-            }
+            curr[j_end + 1..=m.min(MAX_LEN - 1)].fill(f32::INFINITY);
 
             prev = curr;
         }
@@ -651,14 +646,13 @@ impl GestureDecoder {
             if ch == '\'' || ch == '\u{2019}' {
                 continue;
             }
-            if let Some(pos) = lookup_key_pos(key_map, folding, ch) {
+            {
+                let pos = lookup_key_pos(key_map, folding, ch)?;
                 ideal_pts.push(GesturePoint {
                     x: pos.0,
                     y: pos.1,
                     timestamp_ms: 0,
                 });
-            } else {
-                return None;
             }
         }
 

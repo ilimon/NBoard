@@ -53,11 +53,10 @@ impl DictMetadata {
                             self.date = ts;
                         }
                     }
-                    "license" => {
-                        if !val.is_empty() {
+                    "license"
+                        if !val.is_empty() => {
                             self.license = val.to_string();
                         }
-                    }
                     _ => {}
                 }
             }
@@ -150,7 +149,7 @@ impl CombinedParser {
 
         // Sort bigrams by frequency descending
         for list in bigrams.values_mut() {
-            list.sort_by(|a, b| b.1.cmp(&a.1));
+            list.sort_by_key(|x| std::cmp::Reverse(x.1));
         }
 
         CombinedDictData {

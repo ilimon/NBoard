@@ -318,7 +318,7 @@ impl KeyProximity {
 
     /// Checks if two characters are physical keyboard neighbors or confusable.
     pub fn are_neighbors(&self, a: char, b: char) -> bool {
-        self.neighbors.get(&a).map_or(false, |s| s.contains(&b))
+        self.neighbors.get(&a).is_some_and(|s| s.contains(&b))
     }
 
     /// Returns iterator over neighboring or confusable characters for a given key.

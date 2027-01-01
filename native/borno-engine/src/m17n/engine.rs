@@ -175,9 +175,9 @@ impl M17nEngine {
     }
 
     fn step_longest_match(&mut self, rem: &str) -> Option<usize> {
-        let state_def = match self.im.states.get(&self.state) {
-            Some(s) => s.clone(),
-            None => return None,
+        let state_def = {
+            let s = self.im.states.get(&self.state)?;
+            s.clone()
         };
 
         struct MatchCandidate {
@@ -198,7 +198,7 @@ impl M17nEngine {
                             if let KeySeq::Chars(seq) = &rule.key_seq {
                                 if rem.starts_with(seq) {
                                     let seq_len = seq.chars().count();
-                                    if best.as_ref().map_or(true, |b| seq_len > b.rule_len) {
+                                    if best.as_ref().is_none_or(|b| seq_len > b.rule_len) {
                                         best = Some(MatchCandidate {
                                             rule_len: seq_len,
                                             rule_actions: rule.actions.clone(),
@@ -407,8 +407,8 @@ impl M17nEngine {
             } else {
                 0
             }
-        } else if var.starts_with("@-") {
-            if let Ok(n) = var[2..].parse::<usize>() {
+        } else if let Some(rest) = var.strip_prefix("@-") {
+            if let Ok(n) = rest.parse::<usize>() {
                 if self.cursor >= n && self.cursor <= self.preedit.len() {
                     self.preedit[self.cursor - n] as i32
                 } else {

@@ -167,7 +167,7 @@ pub extern "system" fn Java_com_codepotro_borno_feature_ime_NativeEngine_decodeG
         return empty;
     }
 
-    let points: Vec<gesture::decoder::GesturePoint> = xs.into_iter().zip(ys.into_iter()).map(|(x, y)| gesture::decoder::GesturePoint {
+    let points: Vec<gesture::decoder::GesturePoint> = xs.into_iter().zip(ys).map(|(x, y)| gesture::decoder::GesturePoint {
         x,
         y,
         timestamp_ms: 0,
@@ -196,7 +196,7 @@ pub extern "system" fn Java_com_codepotro_borno_feature_ime_NativeEngine_decodeG
         return empty;
     }
 
-    let keys: Vec<gesture::decoder::KeyCenter> = chars_vec.into_iter().zip(kxs.into_iter()).zip(kys.into_iter()).map(|((c, x), y)| gesture::decoder::KeyCenter {
+    let keys: Vec<gesture::decoder::KeyCenter> = chars_vec.into_iter().zip(kxs).zip(kys).map(|((c, x), y)| gesture::decoder::KeyCenter {
         char_code: c,
         x,
         y,
@@ -367,7 +367,7 @@ pub extern "system" fn Java_com_codepotro_borno_feature_ime_NativeEngine_transli
         Err(_) => return env.new_string("").unwrap().into_raw(),
     };
 
-    let result = m17n::transliterate_m17n(&id_str, &input_str).unwrap_or_else(|| input_str);
+    let result = m17n::transliterate_m17n(&id_str, &input_str).unwrap_or(input_str);
     env.new_string(result).unwrap().into_raw()
 }
 
