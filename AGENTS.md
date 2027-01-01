@@ -91,6 +91,17 @@ in `scripts/tests/`, run with `python3 -m unittest discover -s scripts/tests`).
 Certificate SHA-256:
 `94:31:83:76:1F:A7:0D:F7:9C:67:00:A8:62:6A:F7:62:2C:20:63:7C:E0:92:6F:C4:FA:61:B7:CC:26:CD:4C:BE`
 
+Build gotchas (v2.2.0 postmortem — do not repeat):
+- `dtolnay/rust-toolchain` requires a ref (`@stable`), never a commit SHA —
+  SHA pins install a toolchain without Android std targets (E0463).
+- The `x86_64-linux-android` Rust target IS required: Gradle `buildRustCore`
+  compiles Rust for x86_64 even though release APK splits are ARM-only.
+  Do not remove it from the workflow toolchain targets or `cargo ndk`.
+- The tag-on-main ancestry check needs `fetch-depth: 0` on the build-release
+  checkout; depth-1 clones produce false negatives.
+- Workflow dispatch (`gh workflow run`) is not permitted for this integration;
+  use the GitHub UI to run workflows manually.
+
 ## Permissions today
 INTERNET, ACCESS_NETWORK_STATE, RECORD_AUDIO, VIBRATE, READ_MEDIA_IMAGES, READ_EXTERNAL_STORAGE (to API 32). Any addition needs approval.
 
