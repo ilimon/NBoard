@@ -19,7 +19,7 @@ App settings UI, onboarding, keyboard chrome defaults, README and store art. The
 - `outline` for control borders; `border` for decorative dividers.
 
 ## Type, space, shape
-- Inter with Noto Sans Bengali. Only the six type roles.
+- Reyk with Anek Bangla. Only the six type roles.
 - Only the spacing and radius steps. `lg` cards, `md` controls, `sm` keys, `pill` buttons.
 
 ## Components
