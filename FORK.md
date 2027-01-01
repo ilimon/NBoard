@@ -39,7 +39,7 @@ Branding assets live in `docs/brand/`.
 ### Branding
 - `applicationId`: `io.github.ilimon.nboard` (was `com.codepotro.borno.kiebord.plus`)
 - App name: "NBoard Plus" (was "KieBoard+")
-- Version: 2.2.0 (versionCode 11)
+- Version: 2.3.0 (versionCode 12)
 - Visual identity: NBoard Plus brand pack in `docs/brand/` (SVGs, palette,
   brand sheet). Android resources use vector drawables
   (`ic_launcher_foreground/background/monochrome`) + raster PNGs per density.
