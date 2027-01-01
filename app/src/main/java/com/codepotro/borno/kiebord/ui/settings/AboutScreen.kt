@@ -319,11 +319,18 @@ fun AboutScreen(
                 url = "https://developers.google.com/ml-kit/terms"
             ),
             OpenSourceLib(
-                name = "Hadi font",
-                author = "Codepotro (Jayed Ahsan Saad & Codepotro Font Designers)",
+                name = "Reyk",
+                author = "Noah Burney",
                 license = "SIL Open Font License 1.1",
-                description = "Display font used only for the layout name on the spacebar.",
-                url = "https://codepotro.com"
+                description = "Latin UI typeface (Regular and SemiBold).",
+                url = "https://github.com/nwah/Reyk"
+            ),
+            OpenSourceLib(
+                name = "Anek Bangla",
+                author = "Google Fonts",
+                license = "SIL Open Font License 1.1",
+                description = "Bangla UI typeface (Regular and SemiBold).",
+                url = "https://fonts.google.com/specimen/Anek+Bangla"
             ),
             OpenSourceLib(
                 name = "Material Symbols & Google Icons",
