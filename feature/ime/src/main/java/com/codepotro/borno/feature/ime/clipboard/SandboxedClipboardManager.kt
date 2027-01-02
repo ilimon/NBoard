@@ -17,11 +17,8 @@ data class ClipboardEntry(
     val text: String,
     val timestamp: Long = System.currentTimeMillis(),
     val isPinned: Boolean = false,
-    val isOtp: Boolean = false,
-    val imageName: String? = null
-) {
-    val isImage: Boolean get() = imageName != null
-}
+    val isOtp: Boolean = false
+)
 
 class SandboxedClipboardManager internal constructor(
     private val filesDir: File,
@@ -58,13 +55,7 @@ class SandboxedClipboardManager internal constructor(
     var quickPasteClip by mutableStateOf<ClipboardEntry?>(null)
 
     private val storageFile by lazy { File(filesDir, "kiebord_clipboard_v1.json") }
-    internal val imageDir by lazy { File(filesDir, "clipboard_images") }
     private var lastDeleteKeyTime = 0L
-    private var watcher: ScreenshotWatcher? = null
-
-    /** Null when the manager has no Android context (unit tests). */
-    fun screenshotWatcher(): ScreenshotWatcher? =
-        appContext?.let { ctx -> watcher ?: ScreenshotWatcher(ctx, this).also { watcher = it } }
     private val ioScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO)
     private val fileWriteMutex = Mutex()
 
@@ -78,7 +69,7 @@ class SandboxedClipboardManager internal constructor(
 
     private var historyEnabledState by mutableStateOf(true)
 
-    /** When false nothing new is saved (text or screenshots); clips already saved stay until deleted. */
+    /** When false nothing new is saved; clips already saved stay until deleted. */
     val historyEnabled: Boolean get() = historyEnabledState
 
     init {
@@ -155,12 +146,7 @@ class SandboxedClipboardManager internal constructor(
             val sessionTexts = sessionClips.mapTo(HashSet()) { it.text }
             val merged = ArrayList<ClipboardEntry>(sessionClips.size + persisted.size)
             merged.addAll(sessionClips)
-            val sessionIds = sessionClips.mapTo(HashSet()) { it.id }
             for (entry in persisted) {
-                if (entry.isImage) {
-                    if (entry.id !in sessionIds) merged.add(entry)
-                    continue
-                }
                 if (entry.text in sessionTexts) {
                     if (entry.isPinned) {
                         val idx = merged.indexOfFirst { it.text == entry.text }
@@ -172,32 +158,14 @@ class SandboxedClipboardManager internal constructor(
                     merged.add(entry)
                 }
             }
-            val trimmed = enforceUnpinnedLimit(merged)
             clips.clear()
-            clips.addAll(trimmed)
-            quickPasteClip?.let { qp -> if (trimmed.none { it.id == qp.id }) quickPasteClip = null }
+            clips.addAll(merged)
+            quickPasteClip?.let { qp -> if (clips.none { it.id == qp.id }) quickPasteClip = null }
             diskLoaded = true
             if (sessionClips.isNotEmpty()) {
                 saveClipsToDisk()
             }
             return true
-        }
-    }
-
-    /** Keeps the newest 30 unpinned screenshots. Text clips and pinned items have no limit. */
-    private fun enforceUnpinnedLimit(list: List<ClipboardEntry>): List<ClipboardEntry> {
-        val keep = list.filter { it.isImage && !it.isPinned }
-            .sortedByDescending { it.timestamp }
-            .take(MAX_UNPINNED_IMAGES)
-            .map { it.id }
-            .toSet()
-        return list.filter { entry ->
-            if (entry.isImage && !entry.isPinned && entry.id !in keep) {
-                deleteImageFile(entry)
-                false
-            } else {
-                true
-            }
         }
     }
 
@@ -210,8 +178,6 @@ class SandboxedClipboardManager internal constructor(
             ctx.getSharedPreferences("kiebord_fast_cache", Context.MODE_PRIVATE)
                 .edit().putBoolean(KEY_HISTORY_ENABLED, enabled).apply()
         }
-        // Screenshots taken while history was off must not be picked up afterwards.
-        if (enabled) appContext?.let { ScreenshotWatcher.skipExisting(it) }
     }
 
     private fun loadHistoryEnabledFromPrefs() {
@@ -319,45 +285,7 @@ class SandboxedClipboardManager internal constructor(
         return entry
     }
 
-    fun addImage(
-        imageName: String,
-        timestamp: Long = System.currentTimeMillis(),
-        notifyQuickPaste: Boolean = true
-    ): ClipboardEntry? {
-        if (!File(imageDir, imageName).exists()) return null
-        if (!historyEnabled) {
-            File(imageDir, imageName).delete()
-            return null
-        }
-        val entry = ClipboardEntry(text = "", timestamp = timestamp, imageName = imageName)
-        val index = clips.indexOfFirst { it.timestamp < timestamp }.let { if (it < 0) clips.size else it }
-        clips.add(index, entry)
-        val trimmed = enforceUnpinnedLimit(clips.toList())
-        if (trimmed.size != clips.size) {
-            clips.clear()
-            clips.addAll(trimmed)
-        }
-        if (notifyQuickPaste && clips.any { it.id == entry.id }) {
-            quickPasteClip = entry
-        }
-        saveClipsToDisk()
-        return entry
-    }
-
-    fun imageFile(entry: ClipboardEntry): File? = entry.imageName?.let { File(imageDir, it) }
-
-    fun imageMime(entry: ClipboardEntry): String = when (entry.imageName?.substringAfterLast('.', "")) {
-        "png" -> "image/png"
-        "webp" -> "image/webp"
-        else -> "image/jpeg"
-    }
-
-    private fun deleteImageFile(entry: ClipboardEntry) {
-        val name = entry.imageName ?: return
-        runCatching { File(imageDir, name).delete() }
-    }
-
-    /** Two quick backspaces close the screenshot paste pop-up (text is deleted as usual). */
+    /** Two quick backspaces close the paste pop-up (text is deleted as usual). */
     fun onDeleteKey(now: Long = System.currentTimeMillis()) {
         if (quickPasteClip != null && now - lastDeleteKeyTime <= DOUBLE_DELETE_WINDOW_MS) {
             quickPasteClip = null
@@ -378,24 +306,23 @@ class SandboxedClipboardManager internal constructor(
         }
     }
 
-    /** Replaces the text of a text clip, keeping its pin and position. Returns false if nothing changed. */
+    /** Replaces the text of a clip, keeping its pin and position. Returns false if nothing changed. */
     fun updateClipText(id: String, newText: String): Boolean {
         val trimmed = newText.trim()
         val index = clips.indexOfFirst { it.id == id }
         if (index < 0 || trimmed.isEmpty()) return false
         val old = clips[index]
-        if (old.isImage || old.text == trimmed) return false
+        if (old.text == trimmed) return false
         // If the edited text equals another clip, keep one copy (pinned if either was pinned).
-        val dupIndex = clips.indexOfFirst { it.id != id && !it.isImage && it.text == trimmed }
+        val dupIndex = clips.indexOfFirst { it.id != id && it.text == trimmed }
         val pinned = old.isPinned || (dupIndex >= 0 && clips[dupIndex].isPinned)
         clips[index] = old.copy(text = trimmed, isPinned = pinned, isOtp = isPotentialOtp(trimmed))
-        if (dupIndex >= 0) clips.removeAt(if (dupIndex > index) dupIndex else dupIndex)
+        if (dupIndex >= 0) clips.removeAt(dupIndex)
         saveClipsToDisk()
         return true
     }
 
     fun deleteClip(entry: ClipboardEntry) {
-        if (entry.isImage) deleteImageFile(entry)
         clips.removeAll { it.id == entry.id }
         if (quickPasteClip?.id == entry.id) {
             quickPasteClip = null
@@ -408,7 +335,6 @@ class SandboxedClipboardManager internal constructor(
         if (ids.isEmpty()) return
         val idSet = ids.toSet()
         val deletedTexts = clips.filter { it.id in idSet }.map { it.text.trim() }.toSet()
-        clips.filter { it.id in idSet && it.isImage }.forEach { deleteImageFile(it) }
         clips.removeAll { it.id in idSet }
         if (quickPasteClip?.id in idSet) {
             quickPasteClip = null
@@ -419,7 +345,6 @@ class SandboxedClipboardManager internal constructor(
 
     fun clearAllUnpinned() {
         val unpinnedTexts = clips.filter { !it.isPinned }.map { it.text.trim() }.toSet()
-        clips.filter { !it.isPinned && it.isImage }.forEach { deleteImageFile(it) }
         clips.removeAll { !it.isPinned }
         if (quickPasteClip?.isPinned == false) {
             quickPasteClip = null
@@ -429,7 +354,6 @@ class SandboxedClipboardManager internal constructor(
     }
 
     fun clearAll() {
-        clips.filter { it.isImage }.forEach { deleteImageFile(it) }
         clips.clear()
         quickPasteClip = null
         clearSystemClipboardIfMatching { true }
@@ -441,9 +365,8 @@ class SandboxedClipboardManager internal constructor(
         replaceExisting: Boolean
     ): BornoImportResult = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
         if (replaceExisting) {
-            clips.removeAll { !it.isImage }
+            clips.clear()
             quickPasteClip = null
-            var pinnedCount = 0
             val deduplicated = mutableListOf<ClipboardEntry>()
             val seenTexts = mutableSetOf<String>()
 
@@ -451,7 +374,6 @@ class SandboxedClipboardManager internal constructor(
                 val trimmed = item.text.trim()
                 if (trimmed.isEmpty()) continue
                 if (seenTexts.add(trimmed)) {
-                    if (item.isPinned) pinnedCount++
                     deduplicated.add(
                         ClipboardEntry(
                             text = trimmed,
@@ -464,7 +386,6 @@ class SandboxedClipboardManager internal constructor(
                     val idx = deduplicated.indexOfFirst { it.text == trimmed }
                     if (idx >= 0 && !deduplicated[idx].isPinned) {
                         deduplicated[idx] = deduplicated[idx].copy(isPinned = true)
-                        pinnedCount++
                     }
                 }
             }
@@ -535,7 +456,7 @@ class SandboxedClipboardManager internal constructor(
         outputStream: java.io.OutputStream
     ): Result<Int> = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
         runCatching {
-            val snapshot = clips.filter { !it.isImage }
+            val snapshot = clips.toList()
             val success = BornoClipboardBackupHelper.writeBornoBackup(snapshot, outputStream)
             if (!success) {
                 throw java.io.IOException("Failed to write clipboard backup to output stream.")
@@ -546,10 +467,9 @@ class SandboxedClipboardManager internal constructor(
 
     fun purgeOldClips() {
         val pinned = clips.filter { it.isPinned }
-        val recentUnpinned = clips.filter { !it.isPinned && !it.isImage }.take(5)
-        val unpinnedImages = clips.filter { !it.isPinned && it.isImage }
+        val recentUnpinned = clips.filter { !it.isPinned }.take(5)
         clips.clear()
-        clips.addAll((pinned + recentUnpinned + unpinnedImages).distinctBy { it.id })
+        clips.addAll((pinned + recentUnpinned).distinctBy { it.id })
         saveClipsToDisk()
     }
 
@@ -599,7 +519,6 @@ class SandboxedClipboardManager internal constructor(
         val expired = clips.filter { !it.isPinned && it.timestamp < cutoff }
         if (expired.isNotEmpty()) {
             val expiredIds = expired.map { it.id }.toSet()
-            expired.filter { it.isImage }.forEach { deleteImageFile(it) }
             val expiredTexts = expired.map { it.text.trim() }.toSet()
             clips.removeAll { it.id in expiredIds }
             if (quickPasteClip?.id in expiredIds) {
@@ -642,9 +561,6 @@ class SandboxedClipboardManager internal constructor(
                 sb.append("    \"timestamp\": ").append(entry.timestamp).append(",\n")
                 sb.append("    \"isPinned\": ").append(entry.isPinned).append(",\n")
                 sb.append("    \"isOtp\": ").append(entry.isOtp)
-                if (entry.imageName != null) {
-                    sb.append(",\n    \"image\": \"").append(BornoClipboardBackupHelper.escapeJson(entry.imageName)).append("\"")
-                }
                 sb.append("\n")
                 sb.append("  }")
                 if (i < snapshot.size - 1) sb.append(",")
@@ -712,16 +628,14 @@ class SandboxedClipboardManager internal constructor(
                 }
                 val isPinned = map["isPinned"] as? Boolean ?: (map["isPinned"] == 1 || map["isPinned"] == "1")
                 val isOtp = map["isOtp"] as? Boolean ?: (map["isOtp"] == 1 || map["isOtp"] == "1")
-                val imageName = (map["image"] as? String)?.takeIf { it.isNotBlank() && File(imageDir, it).exists() }
-                if (text.isNotBlank() || imageName != null) {
+                if (text.isNotBlank()) {
                     loaded.add(
                         ClipboardEntry(
                             id = id,
                             text = text,
                             timestamp = timestamp,
                             isPinned = isPinned,
-                            isOtp = isOtp,
-                            imageName = imageName
+                            isOtp = isOtp
                         )
                     )
                 }
@@ -733,7 +647,6 @@ class SandboxedClipboardManager internal constructor(
     }
 
     companion object {
-        internal const val MAX_UNPINNED_IMAGES = 30
         private const val KEY_HISTORY_ENABLED = "clipboard_history_enabled"
         private const val EXTRA_IS_SENSITIVE = "android.content.extra.IS_SENSITIVE"
         private const val DOUBLE_DELETE_WINDOW_MS = 800L
