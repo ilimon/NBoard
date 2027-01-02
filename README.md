@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="/store/feature-graphic.png" alt="NBoard Plus" width="100%" />
+<img src="store/feature-graphic.png" alt="NBoard Plus" width="100%" />
 
 # NBoard Plus
 
@@ -83,13 +83,25 @@ See [`FORK.md`](FORK.md) for the complete fork history, backport candidates, and
 
 ---
 
+## NBoard Plus vs KieBoard+ vs Kiebord
+
+| App | Maintainer | Key difference |
+| :--- | :--- | :--- |
+| **[NBoard Plus](https://github.com/ilimon/NBoard)** | ilimon | Maintained, telemetry-free fork with NBoard branding, a separate app ID, signed releases, and additional typing and privacy fixes. |
+| **[KieBoard+](https://github.com/Aapan19/Kiebord)** | Aapan19 | Kotlin + Jetpack Compose redesign with Rust `borno-engine`; the parent of NBoard Plus. |
+| **[Kiebord](https://github.com/JayedAhsan/Kiebord)** | Jayed Ahsan Saad (Codepotro) | Original Bangla typing project, including the BornoTSF architecture, transliteration engine, and dictionaries. |
+
+---
+
 ## Keyboard & Theme Previews
 
 Real keyboard renders from the app — **49 built-in themes**, including the
 NBoard Exclusive set (Emerald, Meridian, Orbit, Orbit Retro) and the
 NBoard Ink / NBoard Paper signature pair.
 
-![NBoard Exclusive keyboard themes](docs/assets/images/keyboards/exclusive-grid.webp)
+![NBoard Plus Emerald QWERTY keyboard theme](docs/assets/screens/nboard-emerald-qwerty.png)
+
+![Borno Easy Bangla typing with suggestions](docs/assets/screens/nboard-light-green-bangla-borno-easy.png)
 
 See the [landing page](https://ilimon.github.io/NBoard/) for the full design, theme showcase and downloads.
 
@@ -306,6 +318,7 @@ All upstream copyright notices, GPL headers, and attribution notices are preserv
 
 **Enjoying NBoard Plus?** ⭐ **[Star on GitHub](https://github.com/ilimon/NBoard)**
 
-<sub>Built with Kotlin, Jetpack Compose, and Rust. Bangla-first. Open source. No telemetry.</sub>
+<sub>© ilimon · Built with Kotlin, Jetpack Compose, and Rust. Bangla-first. Open source. No telemetry.<br>
+Fork of [KieBoard+](https://github.com/Aapan19/Kiebord) by Aapan19 and [Kiebord](https://github.com/JayedAhsan/Kiebord) by Jayed Ahsan Saad (Codepotro).</sub>
 
 </div>
