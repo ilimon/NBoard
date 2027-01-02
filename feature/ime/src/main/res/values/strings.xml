@@ -50,11 +50,13 @@
     <string name="te_select">Select</string>
     <string name="te_select_all">Select all</string>
     <string name="clip_title">Clipboard</string>
+    <string name="clip_search">Search clips</string>
+    <string name="clip_clear_all">Clear all</string>
     <string name="clip_filter_all">All</string>
     <string name="clip_filter_pinned">Pinned</string>
     <string name="clip_filter_recent">Recent</string>
     <string name="clip_settings">Clipboard settings</string>
-    <string name="clip_empty">Copied text and screenshots will appear here</string>
+    <string name="clip_empty">Copied text will appear here</string>
     <string name="clip_empty_pinned">No pinned clips yet</string>
     <string name="clip_otp_code">OTP Code</string>
     <string name="clip_otp">OTP</string>
