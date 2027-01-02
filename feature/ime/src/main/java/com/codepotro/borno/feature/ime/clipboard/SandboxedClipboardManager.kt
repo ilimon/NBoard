@@ -7,6 +7,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -58,6 +60,7 @@ class SandboxedClipboardManager internal constructor(
     private var lastDeleteKeyTime = 0L
     private val ioScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO)
     private val fileWriteMutex = Mutex()
+    private var saveJob: Job? = null
 
     private var lastSyncedText: String? = null
     private var lastSyncedTimestamp: Long = 0L
@@ -587,7 +590,9 @@ class SandboxedClipboardManager internal constructor(
 
     private fun saveClipsToDisk() {
         if (!diskLoaded && !reloadAfterUnlock()) return
-        ioScope.launch {
+        saveJob?.cancel()
+        saveJob = ioScope.launch {
+            delay(300)
             fileWriteMutex.withLock {
                 // Take the snapshot while holding the lock, so a save queued earlier can never
                 // overwrite the file with an older list after a newer save has finished.
