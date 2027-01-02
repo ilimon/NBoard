@@ -103,7 +103,7 @@ Build gotchas (v2.2.0 postmortem — do not repeat):
   use the GitHub UI to run workflows manually.
 
 ## Permissions today
-INTERNET, ACCESS_NETWORK_STATE, RECORD_AUDIO, VIBRATE, READ_MEDIA_IMAGES, READ_EXTERNAL_STORAGE (to API 32). Any addition needs approval.
+INTERNET, ACCESS_NETWORK_STATE, RECORD_AUDIO, VIBRATE. Any addition needs approval.
 
 ## Known conflict
 `.github/PULL_REQUEST_TEMPLATE.md` still asks contributors to accept an upstream CLA covering closed-source use, which contradicts "No CLA required". Do not tick those boxes or edit the template without the owner's decision.

@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.4.0] — 2027-01-02
+
+### Removed
+- Screenshot auto-copy and image clipboard entirely (#70): deleted
+  `ScreenshotWatcher` (MediaStore ContentObserver), `ClipboardPermissionActivity`,
+  `ClipboardImage` composable, and all image support in `SandboxedClipboardManager`.
+  Removed `READ_MEDIA_IMAGES` and `READ_EXTERNAL_STORAGE` permissions from the
+  manifest. This also removes continuous MediaStore scanning overhead.
+
+### Added
+- Clipboard panel header shows clip count `(N)` when clips exist (#71)
+- Clear-all button in clipboard panel header (visible when unpinned clips exist),
+  with a confirmation dialog that states pinned clips are kept (#71)
+
+### Fixed
+- Reverted 300ms debounced clipboard save (#71): call sites are discrete user
+  actions (copy, pin, delete, edit), not high-frequency; the debounce risked
+  losing clipboard changes if the keyboard was destroyed within the delay window
+
+### Changed
+- Landing page version bumped to v2.3.0 download links and verify command (#69)
+- AGENTS.md permissions list corrected: `READ_MEDIA_IMAGES` and
+  `READ_EXTERNAL_STORAGE` no longer requested (removed in #70)
+
 ## [2.3.0] — 2027-01-01
 
 ### Added
