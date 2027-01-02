@@ -50,8 +50,9 @@
     <string name="te_select">নির্বাচন</string>
     <string name="te_select_all">সব নির্বাচন</string>
     <string name="clip_title">ক্লিপবোর্ড</string>
-    <string name="clip_search">ক্লিপ খুঁজুন</string>
     <string name="clip_clear_all">সব মুছুন</string>
+    <string name="clip_clear_all_confirm_title">সব ক্লিপ মুছুন?</string>
+    <string name="clip_clear_all_confirm_message">সব আনপিন করা ক্লিপ মুছে যাবে। পিন করা ক্লিপ রাখা হবে।</string>
     <string name="clip_filter_all">সব</string>
     <string name="clip_filter_pinned">পিন করা</string>
     <string name="clip_filter_recent">সাম্প্রতিক</string>

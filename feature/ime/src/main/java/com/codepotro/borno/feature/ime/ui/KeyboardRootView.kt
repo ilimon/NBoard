@@ -115,6 +115,7 @@ import com.codepotro.borno.data.layout.PredefinedLayouts
 import com.codepotro.borno.feature.ime.clipboard.SandboxedClipboardManager
 import com.codepotro.borno.feature.ime.gesture.KeyCentroid
 import com.codepotro.borno.feature.ime.ui.clipboard.ClipboardPanelView
+import com.codepotro.borno.feature.ime.ui.clipboard.ClearAllConfirmDialog
 import com.codepotro.borno.feature.ime.ui.kaomoji.KaomojiPanelView
 import com.codepotro.borno.feature.ime.ui.emoji.EmojiPanelView
 import com.codepotro.borno.feature.ime.ui.emoji.EmojiRowBar
@@ -747,6 +748,7 @@ fun KeyboardRootView(
         true
     }
     var isClipboardOpen by remember { mutableStateOf(false) }
+    var showClearAllConfirm by remember { mutableStateOf(false) }
     var undoActionPillState by remember { mutableStateOf<UndoRedoPillState?>(null) }
     val quickPasteClip = clipboardManager?.quickPasteClip
 
@@ -1350,7 +1352,7 @@ fun KeyboardRootView(
                     isTranslatorOpen = false
                     onStartClipboardEdit(clip)
                 },
-                onClearAll = { clipboardManager?.clearAllUnpinned() },
+                onClearAll = { showClearAllConfirm = true },
                 onOpenSettings = {
                     isClipboardOpen = false
                     onOpenClipboardSettings()
@@ -3272,6 +3274,18 @@ fun KeyboardRootView(
                     .padding(top = popupHeadroomDp)
                     .height(committedKeyboardHeight)
                     .align(if (oneHandedSide == "LEFT") Alignment.TopEnd else Alignment.TopStart)
+            )
+        }
+
+        // 9. Clear All Clipboard Confirmation Dialog
+        if (showClearAllConfirm) {
+            ClearAllConfirmDialog(
+                onConfirm = {
+                    showClearAllConfirm = false
+                    clipboardManager?.clearAllUnpinned()
+                },
+                onDismiss = { showClearAllConfirm = false },
+                modifier = Modifier.matchParentSize()
             )
         }
     }
