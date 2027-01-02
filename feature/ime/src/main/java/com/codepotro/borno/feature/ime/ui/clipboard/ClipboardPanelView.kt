@@ -65,7 +65,6 @@ import com.codepotro.borno.feature.ime.clipboard.ClipboardEntry
 import com.codepotro.borno.feature.ime.clipboard.ClipboardScrollPositionStore
 import com.codepotro.borno.theme.KiebordTheme
 import com.codepotro.borno.theme.ThemeColorUtils
-import java.io.File
 import com.codepotro.borno.theme.effectivePanelForeground
 import com.codepotro.borno.theme.effectiveToolbarChipBackground
 import com.codepotro.borno.theme.effectiveToolbarChipForeground
@@ -91,10 +90,7 @@ fun ClipboardPanelView(
     height: Dp,
     modifier: Modifier = Modifier,
     onSyncRequest: (() -> Unit)? = null,
-    scrollPositionStore: ClipboardScrollPositionStore = ClipboardScrollPositionStore.Default,
-    imageFile: (ClipboardEntry) -> File? = { null },
-    hasImageAccess: Boolean = true,
-    onRequestImageAccess: () -> Unit = {}
+    scrollPositionStore: ClipboardScrollPositionStore = ClipboardScrollPositionStore.Default
 ) {
     LaunchedEffect(Unit) {
         onSyncRequest?.invoke()
@@ -284,33 +280,6 @@ fun ClipboardPanelView(
 
             Spacer(modifier = Modifier.height(4.dp))
 
-            if (!hasImageAccess) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 6.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(colorScheme.keyBackground)
-                        .clickable(onClick = onRequestImageAccess)
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = stringResource(R.string.clip_allow_photo),
-                        color = colorScheme.keyForeground.copy(alpha = 0.8f),
-                        fontSize = 12.sp,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = stringResource(R.string.common_allow),
-                        color = colorScheme.accentColor,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            }
-
             // 2. Main Content: 2-column Staggered Grid (Recent above Pinned)
             if (clips.isEmpty()) {
                 Box(
@@ -401,7 +370,6 @@ fun ClipboardPanelView(
                                     onClick = { onClipClick(entry) },
                                     onLongClick = { previewEntry = entry },
                                     onTogglePin = { onTogglePin(entry) },
-                                    imageFile = imageFile(entry),
                                     isCompact = isCompact
                                 )
                             }
@@ -424,7 +392,6 @@ fun ClipboardPanelView(
                                     onClick = { onClipClick(entry) },
                                     onLongClick = { previewEntry = entry },
                                     onTogglePin = { onTogglePin(entry) },
-                                    imageFile = imageFile(entry),
                                     isCompact = isCompact
                                 )
                             }
@@ -482,21 +449,12 @@ fun ClipboardPanelView(
                                 .fillMaxSize()
                                 .verticalScroll(rememberScrollState())
                         ) {
-                            if (entry.isImage) {
-                                ClipboardImage(
-                                    file = imageFile(entry),
-                                    maxDim = 900,
-                                    crop = false,
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-                            } else {
-                                Text(
-                                    text = entry.text,
-                                    color = surfaceCardFg,
-                                    fontSize = 14.sp,
-                                    lineHeight = 19.sp
-                                )
-                            }
+                            Text(
+                                text = entry.text,
+                                color = surfaceCardFg,
+                                fontSize = 14.sp,
+                                lineHeight = 19.sp
+                            )
 
                             if (entry.isOtp) {
                                 Spacer(modifier = Modifier.height(8.dp))
@@ -557,45 +515,43 @@ fun ClipboardPanelView(
                             }
                         }
 
-                        // Edit Button (text clips only): the keyboard then types into an edit box above the keys.
-                        if (!entry.isImage) {
-                            Button(
-                                onClick = {
-                                    onEditClip(entry)
-                                    previewEntry = null
-                                },
-                                shape = RoundedCornerShape(6.dp),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = surfaceCardBg,
-                                    contentColor = surfaceCardFg
-                                ),
-                                border = BorderStroke(1.dp, surfaceCardBorder),
-                                contentPadding = actionContentPadding,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .weight(1f)
+                        // Edit Button: the keyboard then types into an edit box above the keys.
+                        Button(
+                            onClick = {
+                                onEditClip(entry)
+                                previewEntry = null
+                            },
+                            shape = RoundedCornerShape(6.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = surfaceCardBg,
+                                contentColor = surfaceCardFg
+                            ),
+                            border = BorderStroke(1.dp, surfaceCardBorder),
+                            contentPadding = actionContentPadding,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .weight(1f)
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.Center
                             ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.Center
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Outlined.Edit,
-                                        contentDescription = null,
-                                        tint = surfaceCardFg,
-                                        modifier = Modifier.size(actionIconSize)
-                                    )
-                                    Spacer(modifier = Modifier.width(if (isCompact) 4.dp else 6.dp))
-                                    Text(
-                                        text = stringResource(R.string.clip_edit),
-                                        fontSize = actionFontSize,
-                                        fontWeight = FontWeight.SemiBold,
-                                        maxLines = 1,
-                                        softWrap = false,
-                                        overflow = TextOverflow.Ellipsis,
-                                        color = surfaceCardFg
-                                    )
-                                }
+                                Icon(
+                                    imageVector = Icons.Outlined.Edit,
+                                    contentDescription = null,
+                                    tint = surfaceCardFg,
+                                    modifier = Modifier.size(actionIconSize)
+                                )
+                                Spacer(modifier = Modifier.width(if (isCompact) 4.dp else 6.dp))
+                                Text(
+                                    text = stringResource(R.string.clip_edit),
+                                    fontSize = actionFontSize,
+                                    fontWeight = FontWeight.SemiBold,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    overflow = TextOverflow.Ellipsis,
+                                    color = surfaceCardFg
+                                )
                             }
                         }
 
@@ -692,45 +648,12 @@ private fun ClipboardCard(
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     onTogglePin: () -> Unit,
-    imageFile: File? = null,
     isCompact: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val colorScheme = KiebordTheme.colorScheme
     val cardBg = colorScheme.effectiveToolbarChipBackground
     val cardFg = colorScheme.effectiveToolbarChipForeground
-
-    if (entry.isImage) {
-        Box(
-            modifier = modifier
-                .fillMaxWidth()
-                .height(120.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(cardBg)
-                .border(BorderStroke(1.dp, cardFg.copy(alpha = 0.14f)), RoundedCornerShape(14.dp))
-                .combinedClickable(onClick = onClick, onLongClick = onLongClick)
-        ) {
-            ClipboardImage(file = imageFile, maxDim = 400, crop = true, modifier = Modifier.fillMaxSize())
-            Box(
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(4.dp)
-                    .size(26.dp)
-                    .clip(CircleShape)
-                    .background(Color(0x66000000))
-                    .clickable { onTogglePin() },
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = if (entry.isPinned) Icons.Filled.PushPin else Icons.Outlined.PushPin,
-                    contentDescription = if (entry.isPinned) "Unpin" else "Pin",
-                    tint = if (entry.isPinned) colorScheme.accentColor else Color.White,
-                    modifier = Modifier.size(15.dp)
-                )
-            }
-        }
-        return
-    }
 
     Box(
         modifier = modifier

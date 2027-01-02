@@ -28,7 +28,6 @@
     <string name="key_space">স্পেস</string>
     <string name="incognito_mode">ইনকগনিটো মোড</string>
     <string name="all_tools">সব টুল</string>
-    <string name="paste_screenshot">স্ক্রিনশট পেস্ট করুন</string>
     <string name="quick_paste">দ্রুত পেস্ট</string>
     <string name="sugg_scroll_up">উপরে স্ক্রল</string>
     <string name="sugg_scroll_down">নীচে স্ক্রল</string>
@@ -55,7 +54,6 @@
     <string name="clip_filter_pinned">পিন করা</string>
     <string name="clip_filter_recent">সাম্প্রতিক</string>
     <string name="clip_settings">ক্লিপবোর্ড সেটিংস</string>
-    <string name="clip_allow_photo">স্ক্রিনশট দেখাতে ফটো অ্যাক্সেসের অনুমতি দিন</string>
     <string name="clip_empty">কপি করা লেখা ও স্ক্রিনশট এখানে দেখা যাবে</string>
     <string name="clip_empty_pinned">এখনও কোনো পিন করা ক্লিপ নেই</string>
     <string name="clip_otp_code">ওটিপি কোড</string>

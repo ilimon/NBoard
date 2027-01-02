@@ -142,7 +142,7 @@ fun ClipboardSettingsScreen(
         clipboardManager.updateAutoDeletePolicy(autoDeleteEnabled, clamped)
     }
 
-    val allClips = clipboardManager.clips.filter { !it.isImage }
+    val allClips = clipboardManager.clips
 
     Column(
         modifier = Modifier
@@ -405,7 +405,7 @@ fun ClipboardManagerScreen(
         selectedIds = emptySet()
     }
 
-    val allClips = clipboardManager.clips.filter { !it.isImage }
+    val allClips = clipboardManager.clips
     val searchedClips = if (searchQuery.isBlank()) {
         allClips.toList()
     } else {
