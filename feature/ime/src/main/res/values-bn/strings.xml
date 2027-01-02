@@ -50,11 +50,14 @@
     <string name="te_select">নির্বাচন</string>
     <string name="te_select_all">সব নির্বাচন</string>
     <string name="clip_title">ক্লিপবোর্ড</string>
+    <string name="clip_clear_all">সব মুছুন</string>
+    <string name="clip_clear_all_confirm_title">সব ক্লিপ মুছুন?</string>
+    <string name="clip_clear_all_confirm_message">সব আনপিন করা ক্লিপ মুছে যাবে। পিন করা ক্লিপ রাখা হবে।</string>
     <string name="clip_filter_all">সব</string>
     <string name="clip_filter_pinned">পিন করা</string>
     <string name="clip_filter_recent">সাম্প্রতিক</string>
     <string name="clip_settings">ক্লিপবোর্ড সেটিংস</string>
-    <string name="clip_empty">কপি করা লেখা ও স্ক্রিনশট এখানে দেখা যাবে</string>
+    <string name="clip_empty">কপি করা লেখা এখানে দেখা যাবে</string>
     <string name="clip_empty_pinned">এখনও কোনো পিন করা ক্লিপ নেই</string>
     <string name="clip_otp_code">ওটিপি কোড</string>
     <string name="clip_otp">ওটিপি</string>

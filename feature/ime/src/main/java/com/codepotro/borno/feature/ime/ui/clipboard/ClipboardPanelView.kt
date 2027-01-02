@@ -165,7 +165,11 @@ fun ClipboardPanelView(
                 Spacer(modifier = Modifier.width(if (isCompact) 6.dp else 10.dp))
 
                 Text(
-                    text = stringResource(R.string.clip_title),
+                    text = if (clips.isEmpty()) {
+                        stringResource(R.string.clip_title)
+                    } else {
+                        "${stringResource(R.string.clip_title)} (${clips.size})"
+                    },
                     color = panelFg,
                     fontSize = headerTitleSize,
                     fontWeight = FontWeight.SemiBold,
@@ -253,6 +257,26 @@ fun ClipboardPanelView(
                 }
 
                 Spacer(modifier = Modifier.width(if (isCompact) 4.dp else 8.dp))
+
+                // Clear all unpinned clips
+                if (clips.any { !it.isPinned }) {
+                    Box(
+                        modifier = Modifier
+                            .size(headerEditSize)
+                            .clip(CircleShape)
+                            .background(panelFg.copy(alpha = 0.11f))
+                            .clickable(onClick = onClearAll),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Delete,
+                            contentDescription = stringResource(R.string.clip_clear_all),
+                            tint = panelFg,
+                            modifier = Modifier.size(if (isCompact) 16.dp else 18.dp)
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(if (isCompact) 4.dp else 8.dp))
+                }
 
                 // Edit button (launches settings view)
                 Box(
